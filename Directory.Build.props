@@ -1,0 +1,10 @@
+<Project>
+
+	<PropertyGroup>
+		<ModName>RimWorldAI Conversations</ModName>
+		<ModFileName>AIConversations</ModFileName>
+		<Repository>https://github.com/igoforth/RWAI_Conversations</Repository>
+		<ModVersion>0.0.1.0</ModVersion>
+	</PropertyGroup>
+
+</Project>

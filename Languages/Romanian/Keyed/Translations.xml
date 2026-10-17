@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Conversations_ColonistsTalk>Coloniștii vorbesc</RWAI_Conversations_ColonistsTalk>
+    <RWAI_Conversations_ColonistsTalkInfo>Când doi coloniști au o discuție profundă, își spun vorbe frumoase, se jignesc sau se insultă, ori pur și simplu discută unde îi poți vedea, modelul de limbaj scrie ceea ce își spun. Cuvintele apar deasupra capetelor lor și în jurnalul social, iar modul în care decurge conversația determină gândurile pe care le lasă și dacă se încheie cu o ignorare sau cu o luptă. Când modelul nu poate răspunde la timp, jocul desfășoară interacțiunea așa cum o face de obicei.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_DecideOutcomes>Conversațiile decid romancele și cererile în căsătorie</RWAI_Conversations_DecideOutcomes>
+    <RWAI_Conversations_DecideOutcomesInfo>Când această opțiune este activată, la o încercare de flirt sau la o cerere în căsătorie se răspunde direct în conversație, având ca ghid șansele proprii ale jocului, iar răspunsul nu poate fi niciodată unul pe care jocul nu l-ar permite. Când este dezactivată, jocul stabilește aleatoriu rezultatul, iar conversația este scrisă în funcție de acesta. Relațiile romantice și cererile în căsătorie vor fi dublate vocal într-o versiune ulterioară; această setare este păstrată până atunci.</RWAI_Conversations_DecideOutcomesInfo>
+    <RWAI_Conversations_Rate>Cât de des vorbesc</RWAI_Conversations_Rate>
+    <RWAI_Conversations_RateInfo>Câte conversații i se cer modelului în fiecare minut, raportat la ceea ce poate gestiona în timp ce scrie și amintiri și artă. Scăzut lasă mai mult loc pentru celelalte sarcini și costă mai puțin pe un plan plătit; Ridicat exprimă mai mult din discuțiile coloniei.</RWAI_Conversations_RateInfo>
+    <RWAI_Conversations_RateLow>Scăzut</RWAI_Conversations_RateLow>
+    <RWAI_Conversations_RateNormal>Normal</RWAI_Conversations_RateNormal>
+    <RWAI_Conversations_RateHigh>Ridicat</RWAI_Conversations_RateHigh>
+    <RWAI_Conversations_StatusOn>Coloniștii vorbesc, frecvență {0}</RWAI_Conversations_StatusOn>
+    <RWAI_Conversations_StatusOff>Coloniștii nu vorbesc</RWAI_Conversations_StatusOff>
+</LanguageData>

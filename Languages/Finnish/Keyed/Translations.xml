@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Conversations_ColonistsTalk>Siirtolaiset puhuvat</RWAI_Conversations_ColonistsTalk>
+    <RWAI_Conversations_ColonistsTalkInfo>Kun kaksi siirtolaista käy syvällisen keskustelun, vaihtaa ystävällisiä sanoja, väheksyy tai loukkaa toisiaan tai juttelee näköetäisyydelläsi, kielimalli kirjoittaa mitä he sanovat. Sanat näkyvät heidän päänsä päällä sekä sosiaalisessa lokissa, ja keskustelun kulku määrittää sen jättämät ajatukset sekä sen, päättyykö se viileisiin väleihin tai tappeluun. Kun kielimalli ei ehdi vastata ajoissa, peli suorittaa vuorovaikutuksen kuten aina ennenkin.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_DecideOutcomes>Keskustelut ratkaisevat romanssit ja kosinnat</RWAI_Conversations_DecideOutcomes>
+    <RWAI_Conversations_DecideOutcomesInfo>Kun tämä on päällä, romanssi- tai kosintayritykseen vastataan itse keskustelussa pelin omien todennäköisyyksien mukaisesti, eikä vastaus voi koskaan olla sellainen, jota peli ei sallisi. Kun se on pois päältä, peli arpoo tuloksen ja keskustelu kirjoitetaan sen ympärille. Romanssit ja kosinnat äänitetään myöhemmässä versiossa; tämä asetuksen säilytetään siihen asti.</RWAI_Conversations_DecideOutcomesInfo>
+    <RWAI_Conversations_Rate>Kuinka usein he puhuvat</RWAI_Conversations_Rate>
+    <RWAI_Conversations_RateInfo>Kuinka montaa keskustelua mallilta pyydetään minuutissa suhteessa siihen, mihin se pystyy samalla kun se myös kirjoittaa muistoja ja taidetta. Matala jättää enemmän tilaa muulle työlle ja maksaa vähemmän maksullisella sopimuksella; korkea äänittää enemmän siirtokunnan puhetta.</RWAI_Conversations_RateInfo>
+    <RWAI_Conversations_RateLow>Mataala</RWAI_Conversations_RateLow>
+    <RWAI_Conversations_RateNormal>Normaali</RWAI_Conversations_RateNormal>
+    <RWAI_Conversations_RateHigh>Korkea</RWAI_Conversations_RateHigh>
+    <RWAI_Conversations_StatusOn>Siirtolaiset puhuvat, taajuus {0}</RWAI_Conversations_StatusOn>
+    <RWAI_Conversations_StatusOff>Siirtolaiset eivät puhu</RWAI_Conversations_StatusOff>
+</LanguageData>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Conversations_ColonistsTalk>I coloni parlano</RWAI_Conversations_ColonistsTalk>
+    <RWAI_Conversations_ColonistsTalkInfo>Quando due coloni hanno una conversazione profonda, si scambiano parole gentili, si snobbano, si insultano a vicenda o chiacchierano dove puoi vederli, il modello linguistico scrive ciò che dicono. Le parole appaiono sopra le loro teste e nel registro sociale, e l'andamento della conversazione determina i pensieri che lascia e se finisce con un atteggiamento distaccato o con una rissa. Quando il modello non può rispondere in tempo, il gioco gestisce l'interazione come fa sempre.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_DecideOutcomes>Le conversazioni decidono le relazioni amorose e le proposte di matrimonio</RWAI_Conversations_DecideOutcomes>
+    <RWAI_Conversations_DecideOutcomesInfo>Quando questa opzione è attiva, una avance romantica o una proposta di matrimonio riceve risposta direttamente nella conversazione, usando le probabilità del gioco come guida, e la risposta non potrà mai essere diversa da quelle consentite dal gioco stesso. Quando è disattiva, il gioco determina l'esito casualmente e la conversazione viene adattata di conseguenza. Il doppiaggio per storie d'amore e proposte verrà aggiunto in una versione successiva; questa impostazione rimarrà disponibile fino ad allora.</RWAI_Conversations_DecideOutcomesInfo>
+    <RWAI_Conversations_Rate>Quanto spesso parlano</RWAI_Conversations_Rate>
+    <RWAI_Conversations_RateInfo>Quante conversazioni vengono richieste al modello ogni minuto, rispetto a quelle che riesce a gestire mentre scrive anche ricordi e arte. Un valore basso lascia più spazio agli altri compiti e costa meno su un piano a pagamento; un valore alto dà voce a una parte maggiore dei discorsi della colonia.</RWAI_Conversations_RateInfo>
+    <RWAI_Conversations_RateLow>Basso</RWAI_Conversations_RateLow>
+    <RWAI_Conversations_RateNormal>Normale</RWAI_Conversations_RateNormal>
+    <RWAI_Conversations_RateHigh>Alto</RWAI_Conversations_RateHigh>
+    <RWAI_Conversations_StatusOn>I coloni parlano, frequenza {0}</RWAI_Conversations_StatusOn>
+    <RWAI_Conversations_StatusOff>I coloni non parlano</RWAI_Conversations_StatusOff>
+</LanguageData>

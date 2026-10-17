@@ -1,0 +1,200 @@
+using AICore;
+using AICore.Perception;
+using HarmonyLib;
+using RimWorld;
+using Verse;
+
+namespace AIConversations;
+
+// The hold (CONVERSATION.md 3.1). A prefix on TryInteractWith asks the scheduler; when it admits, a scope stays open
+// until the finalizer, and inside it the def's thoughts (AddInteractionThought) and the fight roll
+// (CheckSocialFightStart) are skipped and AICore's log hook leaves the Interaction event alone. Everything else in
+// TryInteractWith runs: the XP, the icon bubble, both pawns' interaction times and the PlayLogEntry_Interaction, which
+// the conversation is keyed to. TryInteractRandomly marks the chat loop's own picks; a directed call of the same def
+// (an insulting spree's JobDriver_Insult) is not held. Game thread only.
+internal static class HoldScope
+{
+    private static int randomDepth;
+
+    public static PendingConversation? Current { get; private set; }
+
+    public static bool InRandomPick => randomDepth > 0;
+
+    // The pair and def the dev action asked for next, held whether or not the chat loop picked it.
+    public static (Pawn Initiator, Pawn Recipient, InteractionDef Def)? Forced { get; set; }
+
+    public static void EnterRandom() => randomDepth++;
+
+    public static void ExitRandom() => randomDepth = Math.Max(0, randomDepth - 1);
+
+    public static void Open(PendingConversation conversation)
+    {
+        Current = conversation;
+        InteractionCapture.Held = true;
+    }
+
+    public static void Close()
+    {
+        Current = null;
+        InteractionCapture.Held = false;
+    }
+
+    public static bool Holds(Pawn a, Pawn b) => Current is { } hold && ((hold.Initiator == a && hold.Recipient == b) || (hold.Initiator == b && hold.Recipient == a));
+}
+
+// While set, the thoughtToMake a conversation's thought would bring (KindWordsMood, InsultedMood) is not gained.
+internal static class ThoughtFollowUp
+{
+    public static ThoughtDef? Suppressed { get; set; }
+}
+
+[HarmonyPatch(typeof(Pawn_InteractionsTracker), "TryInteractRandomly")]
+public static class Pawn_InteractionsTracker_TryInteractRandomly_Patch
+{
+    public static void Prefix() => HoldScope.EnterRandom();
+
+    public static void Finalizer() => HoldScope.ExitRandom();
+}
+
+[HarmonyPatch(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.TryInteractWith))]
+public static class Pawn_InteractionsTracker_TryInteractWith_Patch
+{
+    public static void Prefix(Pawn_InteractionsTracker __instance, Pawn ___pawn, Pawn recipient, InteractionDef intDef, out bool __state)
+    {
+        __state = false;
+        if (AIConversationsMod.Conversations is not { } conversations || ___pawn is null || recipient is null || intDef is null) return;
+        if (HoldScope.Current is not null || !UnityData.IsInMainThread || Current.ProgramState != ProgramState.Playing) return;
+        var forced = HoldScope.Forced is { } asked && asked.Initiator == ___pawn && asked.Recipient == recipient && asked.Def == intDef;
+        if (!forced && !HoldScope.InRandomPick) return;
+        try
+        {
+            // only what TryInteractWith would go through with: a refused interaction never takes a token
+            if (___pawn == recipient || !__instance.CanInteractNowWith(recipient, intDef)) return;
+            if (conversations.Offer(___pawn, recipient, intDef, forced) is not { } conversation) return;
+            HoldScope.Open(conversation);
+            __state = true;
+        }
+        catch (Exception ex)
+        {
+            AIConversationsMod.Log.Error($"The conversation hold failed for {intDef.defName}: {ex}");
+        }
+    }
+
+    public static void Postfix(bool __result, Pawn ___pawn, Pawn recipient, bool __state)
+    {
+        if (!__state || HoldScope.Current is not { } conversation || AIConversationsMod.Conversations is not { } conversations) return;
+        HoldScope.Close();
+        try
+        {
+            if (!__result)
+            {
+                conversations.Withdraw(conversation);
+                return;
+            }
+            conversation.Entry = Find.PlayLog.AllEntries.Count > 0 && Find.PlayLog.AllEntries[0] is PlayLogEntry_Interaction entry
+                && entry.initiator == ___pawn && entry.recipient == recipient ? entry : null;
+            conversations.Begin(conversation);
+        }
+        catch (Exception ex)
+        {
+            AIConversationsMod.Log.Error($"Starting conversation {conversation.Key} failed: {ex}");
+            conversation.Done = true;
+            Conversations.Fallback(conversation, "it could not start");
+        }
+    }
+
+    // Closes the scope whatever happened; an exception inside TryInteractWith gives back what the hold kept.
+    public static void Finalizer(Exception __exception, bool __state)
+    {
+        if (!__state || HoldScope.Current is not { } conversation) return;
+        HoldScope.Close();
+        if (__exception is null || AIConversationsMod.Conversations is not { } conversations) return;
+        conversations.Withdraw(conversation);
+        Conversations.Fallback(conversation, "the interaction threw");
+    }
+}
+
+[HarmonyPatch(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.AddInteractionThought))]
+public static class Pawn_InteractionsTracker_AddInteractionThought_Patch
+{
+    public static bool Prefix(Pawn pawn, Pawn otherPawn)
+    {
+        if (!HoldScope.Holds(pawn, otherPawn)) return true;
+        HoldScope.Current!.ThoughtsHeld = true;
+        return false;
+    }
+}
+
+[HarmonyPatch(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.CheckSocialFightStart))]
+public static class Pawn_InteractionsTracker_CheckSocialFightStart_Patch
+{
+    public static bool Prefix(Pawn ___pawn, Pawn initiator, ref bool __result)
+    {
+        if (!HoldScope.Holds(___pawn, initiator)) return true;
+        HoldScope.Current!.FightHeld = true;
+        __result = false;
+        return false;
+    }
+}
+
+// The cold shoulder: the chat loop's candidate check (no def) refuses a pair while either side holds one.
+[HarmonyPatch(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.CanInteractNowWith))]
+public static class Pawn_InteractionsTracker_CanInteractNowWith_Patch
+{
+    public static void Postfix(Pawn ___pawn, Pawn recipient, InteractionDef interactionDef, ref bool __result)
+    {
+        if (!__result || interactionDef is not null || recipient is null || AIConversationsMod.Conversations is not { } conversations) return;
+        if (conversations.Cold(___pawn, recipient)) __result = false;
+    }
+}
+
+[HarmonyPatch(typeof(MemoryThoughtHandler), nameof(MemoryThoughtHandler.TryGainMemory), [typeof(ThoughtDef), typeof(Pawn), typeof(Precept)])]
+public static class MemoryThoughtHandler_TryGainMemoryDef_Patch
+{
+    public static bool Prefix(ThoughtDef def) => ThoughtFollowUp.Suppressed is null || def != ThoughtFollowUp.Suppressed;
+}
+
+// The log keeps vanilla's sentence and shows the lines under it.
+[HarmonyPatch(typeof(PlayLogEntry_Interaction), "ToGameStringFromPOV_Worker")]
+public static class PlayLogEntry_Interaction_ToGameStringFromPOV_Worker_Patch
+{
+    public static void Postfix(PlayLogEntry_Interaction __instance, ref string __result)
+    {
+        if (__instance is null || AIConversationsMod.Conversations?.LogText(__instance.LogID) is not { } lines) return;
+        __result += lines;
+    }
+}
+
+[HarmonyPatch(typeof(MapInterface), nameof(MapInterface.MapInterfaceOnGUI_BeforeMainTabs))]
+public static class MapInterface_MapInterfaceOnGUI_BeforeMainTabs_Patch
+{
+    public static void Postfix()
+    {
+        if (AIConversationsMod.Conversations is not { } conversations || Current.ProgramState != ProgramState.Playing) return;
+        try
+        {
+            conversations.Overlay.Draw(conversations.Waiting());
+        }
+        catch (Exception ex)
+        {
+            AIConversationsMod.LogOnce("overlay", $"Drawing conversation bubbles failed: {ex}");
+        }
+    }
+}
+
+[HarmonyPatch(typeof(UIRoot), nameof(UIRoot.UIRootUpdate))]
+public static class UIRoot_UIRootUpdate_Conversations_Patch
+{
+    public static void Postfix()
+    {
+        if (AIConversationsMod.Conversations is not { } conversations) return;
+        try
+        {
+            conversations.Tick();
+        }
+        catch (Exception ex)
+        {
+            AIConversationsMod.LogOnce("tick", $"The conversation tick failed: {ex}");
+        }
+    }
+}

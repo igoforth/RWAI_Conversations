@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Conversations_ColonistsTalk>Разговоры поселенцев</RWAI_Conversations_ColonistsTalk>
+    <RWAI_Conversations_ColonistsTalkInfo>Когда два поселенца общаются по душам, обмениваются любезностями, насмехаются, оскорбляют друг друга или просто разговаривают в поле вашего зрения, языковая модель пишет то, что они говорят. Слова появляются над их головами и в журнале общения, а исход разговора определяет их мысли и то, закончится ли всё отчуждением или дракой. Если модель не успевает ответить вовремя, игра проводит взаимодействие как обычно.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_DecideOutcomes>Разговоры определяют романы и предложения руки и сердца</RWAI_Conversations_DecideOutcomes>
+    <RWAI_Conversations_DecideOutcomesInfo>Когда эта функция включена, ответ на попытку флирта или предложение руки и сердца дается прямо в диалоге, ориентируясь на шансы самой игры, и ответ никогда не будет таким, который игра бы не разрешила. Когда она выключена, игра сама определяет исход, и диалог строится вокруг него. Романтические отношения и предложения будут озвучены в следующей версии; эта настройка сохранится до тех пор.</RWAI_Conversations_DecideOutcomesInfo>
+    <RWAI_Conversations_Rate>Как часто они говорят</RWAI_Conversations_Rate>
+    <RWAI_Conversations_RateInfo>Количество диалогов, запрашиваемых у модели в минуту, относительно того, сколько она способна обработать, одновременно записывая воспоминания и создавая арт. Низкое значение оставляет больше ресурсов для других задач и снижает расходы на платном тарифе; высокое — позволяет озвучивать больше разговоров в поселении.</RWAI_Conversations_RateInfo>
+    <RWAI_Conversations_RateLow>Низкий</RWAI_Conversations_RateLow>
+    <RWAI_Conversations_RateNormal>Обычный</RWAI_Conversations_RateNormal>
+    <RWAI_Conversations_RateHigh>Высокий</RWAI_Conversations_RateHigh>
+    <RWAI_Conversations_StatusOn>Общение поселенцев, частота {0}</RWAI_Conversations_StatusOn>
+    <RWAI_Conversations_StatusOff>Поселенцы не разговаривают</RWAI_Conversations_StatusOff>
+</LanguageData>

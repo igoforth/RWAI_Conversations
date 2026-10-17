@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Conversations_ColonistsTalk>يتحدث المستوطنون</RWAI_Conversations_ColonistsTalk>
+    <RWAI_Conversations_ColonistsTalkInfo>عندما يجرى مستوطنان حديثًا عميقًا، أو يتبادلان الكلمات اللطيفة، أو يزدرى أو يهين أحدهما الآخر، أو يتجاذبان أطراف الحديث حيث يمكنك رؤيتهما، يكتب نموذج اللغة ما يقولانه. تظهر الكلمات فوق رأسيهما وفي السجل الاجتماعي، وتحدد مجريات الحديث الأفكار التي تتركها وما إذا كانت ستنتهي بالتجاهل أو بشجار. عندما لا يستجيب النموذج في الوقت المناسب، تعمل اللعبة بالتفاعل كما تفعل دائمًا.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_DecideOutcomes>المحادثات هي التي تحدد العلاقات الرومانسية وطلبات الزواج</RWAI_Conversations_DecideOutcomes>
+    <RWAI_Conversations_DecideOutcomesInfo>عند تفعيل هذا الخيار، سيتم الرد على محاولة الغزل أو طلب الزواج في المحادثة نفسها، باستعمال احتمالات اللعبة الأصلية كدليل، ولا يمكن أن تكون الإجابة شيئًا لا تسمح به اللعبة. وعند إيقافه، تُجري اللعبة القرعة لتحديد النتيجة وتتم كتابة المحادثة بناءً عليها. ستتم إضافة الأداء الصوتي للمغازلات وطلبات الزواج في إصدار لاحق؛ وسيتم الاحتفاظ بهذا الإعداد حتى ذلك الحين.</RWAI_Conversations_DecideOutcomesInfo>
+    <RWAI_Conversations_Rate>معدل تحدثهم</RWAI_Conversations_Rate>
+    <RWAI_Conversations_RateInfo>عدد المحادثات التي يُطلب من النموذج آداؤها كل دقيقة، بناءً على ما يمكنه مواكبته أثناء كتابة الذكريات والفنون أيضاً. الإعداد المنخفض يترك مجالاً أكبر للأعمال الأخرى ويقلل التكلفة في الاشتراك المدفوع؛ بينما المنخفض يعبر عن قدر أكبر من أحاديث المستعمرة.</RWAI_Conversations_RateInfo>
+    <RWAI_Conversations_RateLow>منخفض</RWAI_Conversations_RateLow>
+    <RWAI_Conversations_RateNormal>عادي</RWAI_Conversations_RateNormal>
+    <RWAI_Conversations_RateHigh>عالي</RWAI_Conversations_RateHigh>
+    <RWAI_Conversations_StatusOn>يتحدث المستوطنون، بمعدل {0}</RWAI_Conversations_StatusOn>
+    <RWAI_Conversations_StatusOff>المستعمرون لا يتحدثون</RWAI_Conversations_StatusOff>
+</LanguageData>

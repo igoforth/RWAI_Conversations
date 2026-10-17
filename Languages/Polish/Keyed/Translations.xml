@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Conversations_ColonistsTalk>Rozmowy kolonistów</RWAI_Conversations_ColonistsTalk>
+    <RWAI_Conversations_ColonistsTalkInfo>Gdy dwaj koloniści prowadzą głęboką rozmowę, wymieniają miłe słowa, lekceważą się lub obrażają albo rozmawiają w widocznym miejscu, model językowy tworzy ich wypowiedzi. Słowa pojawiają się nad ich głowami oraz w dzienniku relacji społecznych, a przebieg rozmowy decyduje o powstałych myślach oraz o tym, czy zakończy się ona chłodnym traktowaniem, czy walką. Gdy model nie odpowie na czas, gra przeprowadza interakcję w tradycyjny sposób.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_DecideOutcomes>Rozmowy decydują o romansach i oświadczynach</RWAI_Conversations_DecideOutcomes>
+    <RWAI_Conversations_DecideOutcomesInfo>Gdy ta opcja jest włączona, próba romansu lub oświadczyny są rozstrzygane bezpośrednio w trakcie rozmowy, na podstawie szans z samej gry, a odpowiedź nigdy nie będzie taka, na jaką gra by nie pozwoliła. Gdy opcja jest wyłączona, gra losuje wynik, a rozmowa jest do niego dostosowywana. Romansowanie i oświadczyny otrzymają dubbing w późniejszej wersji; to ustawienie zostanie zachowane do tego czasu.</RWAI_Conversations_DecideOutcomesInfo>
+    <RWAI_Conversations_Rate>Jak często rozmawiają</RWAI_Conversations_Rate>
+    <RWAI_Conversations_RateInfo>Liczba konwersacji, o które model jest proszony w każdej minucie, w stosunku do tego, z czym jest w stanie nadążyć, podczas gdy pisze również wspomnienia i tworzy grafikę. Niska wartość pozostawia więcej miejsca na inną pracę i kosztuje mniej w płatnym planie; Wysoka wartość pozwala na wyrażenie większej ilości rozmów kolonii.</RWAI_Conversations_RateInfo>
+    <RWAI_Conversations_RateLow>Niski</RWAI_Conversations_RateLow>
+    <RWAI_Conversations_RateNormal>Normalny</RWAI_Conversations_RateNormal>
+    <RWAI_Conversations_RateHigh>Wysoki</RWAI_Conversations_RateHigh>
+    <RWAI_Conversations_StatusOn>Rozmowy kolonisów, częstotliwość {0}</RWAI_Conversations_StatusOn>
+    <RWAI_Conversations_StatusOff>Koloniści nie rozmawiają</RWAI_Conversations_StatusOff>
+</LanguageData>

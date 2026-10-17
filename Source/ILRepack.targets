@@ -1,0 +1,23 @@
+<Project>
+    <!-- Stage the mod assembly in <RimWorldVersion>/Assemblies. AIConversations has no NuGet dependencies of its own to merge;
+         AICore.dll, the game assemblies and Harmony are resolved from LibraryPath and never merged. -->
+    <Target Name="ILRepacker" AfterTargets="Build">
+        <ItemGroup>
+            <ILRepackInput Include="$(OutputPath)$(AssemblyName).dll" />
+            <ILRepackLib Include="$(OutputPath)" />
+            <ILRepackLib Include="$(RimWorldAssemblyDir)" />
+            <ILRepackLib Include="$(MSBuildThisFileDirectory)../../AICore/Source/$(OutputPath)" />
+            <ILRepackLib Include="$(MSBuildThisFileDirectory)../../AICore/Core/$(OutputPath)" />
+            <ILRepackLib Include="$(PkgLib_Harmony)/lib/$(TargetFramework)" Condition="'$(PkgLib_Harmony)' != ''" />
+        </ItemGroup>
+        <MakeDir Directories="$(ModAssembliesDir)" />
+        <ILRepack
+            Parallel="true"
+            Internalize="true"
+            InputAssemblies="@(ILRepackInput)"
+            LibraryPath="@(ILRepackLib)"
+            TargetKind="SameAsPrimaryAssembly"
+            OutputFile="$(ModAssembliesDir)$(AssemblyName).dll" />
+        <Message Importance="high" Text="Merged $(AssemblyName).dll -> $(ModAssembliesDir)" />
+    </Target>
+</Project>

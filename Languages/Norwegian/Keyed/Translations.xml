@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Conversations_ColonistsTalk>Kolonister snakker</RWAI_Conversations_ColonistsTalk>
+    <RWAI_Conversations_ColonistsTalkInfo>Når to kolonister har en dyp samtale, utveksler vennlige ord, avviser eller fornærmer hverandre, eller prater der du kan se dem, skriver språkmodellen det de sier. Ordene vises over hodene deres og i den sosiale loggen, og hvordan samtalen gikk avgjør hvilke tanker den etterlater og om den ender med en kald skulder eller en slåsskamp. Når modellen ikke kan svare i tide, spilles interaksjonen av som den pleier.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_DecideOutcomes>Samtaler avgjør romanser og frierier</RWAI_Conversations_DecideOutcomes>
+    <RWAI_Conversations_DecideOutcomesInfo>Når dette er på, blir et romanseforsøk eller et ekteskapsforslag besvart i selve samtalen, med spillets egne odds som veiledning, og svaret kan aldri bli noe spillet ikke ville tillatt. Når det er av, triller spillet terning om utfallet, og samtalen skrives rundt det. Romanser og forslag får stemmeskuespill i en senere versjon; denne innstillingen beholdes inntil da.</RWAI_Conversations_DecideOutcomesInfo>
+    <RWAI_Conversations_Rate>Hvor ofte de snakker</RWAI_Conversations_Rate>
+    <RWAI_Conversations_RateInfo>Hvor mange samtaler modellen blir bedt om hvert minutt, i forhold til hva den kan holde følge med mens den også skriver minner og kunst. Lav gir mer plass til det andre arbeidet og koster mindre på en betalt abonnement; Høy gir stemme til mer av koloniens prat.</RWAI_Conversations_RateInfo>
+    <RWAI_Conversations_RateLow>Lav</RWAI_Conversations_RateLow>
+    <RWAI_Conversations_RateNormal>Normal</RWAI_Conversations_RateNormal>
+    <RWAI_Conversations_RateHigh>Høy</RWAI_Conversations_RateHigh>
+    <RWAI_Conversations_StatusOn>Kolonister snakker, frekvens {0}</RWAI_Conversations_StatusOn>
+    <RWAI_Conversations_StatusOff>Kolonister snakker ikke</RWAI_Conversations_StatusOff>
+</LanguageData>
