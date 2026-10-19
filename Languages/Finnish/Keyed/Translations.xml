@@ -11,4 +11,59 @@
     <RWAI_Conversations_RateHigh>Korkea</RWAI_Conversations_RateHigh>
     <RWAI_Conversations_StatusOn>Siirtolaiset puhuvat, taajuus {0}</RWAI_Conversations_StatusOn>
     <RWAI_Conversations_StatusOff>Siirtolaiset eivät puhu</RWAI_Conversations_StatusOff>
+    <RWAI_ConvNight>Yöllä</RWAI_ConvNight>
+    <RWAI_ConvEarlyMorning>Varhain aamulla</RWAI_ConvEarlyMorning>
+    <RWAI_ConvMorning>Aamupäivällä</RWAI_ConvMorning>
+    <RWAI_ConvMidday>Puolenpäivän aikaan</RWAI_ConvMidday>
+    <RWAI_ConvAfternoon>Iltapäivällä</RWAI_ConvAfternoon>
+    <RWAI_ConvEvening>Illalla</RWAI_ConvEvening>
+    <RWAI_ConvWhen>{0}.</RWAI_ConvWhen>
+    <RWAI_ConvWhenSeason>{0} ({1}).</RWAI_ConvWhenSeason>
+    <RWAI_ConvWhenWeather>{0}, {1}.</RWAI_ConvWhenWeather>
+    <RWAI_ConvWhenSeasonWeather>{0} {1}lla, {2}.</RWAI_ConvWhenSeasonWeather>
+    <RWAI_ConvOutdoors>Ulkoilmassa.</RWAI_ConvOutdoors>
+    <RWAI_ConvOutdoorsAt>Ulkona paikassa {0}.</RWAI_ConvOutdoorsAt>
+    <RWAI_ConvRoom>Tila: {0}.</RWAI_ConvRoom>
+    <RWAI_ConvRoomOf>Paikan {1} {0}.</RWAI_ConvRoomOf>
+    <RWAI_ConvIndoorsAt>Sisätiloissa paikassa {0}.</RWAI_ConvIndoorsAt>
+    <RWAI_ConvMentalState>{0} on tilassa: {1}.</RWAI_ConvMentalState>
+    <RWAI_ConvDrafted>{0} on värvätty taisteluun.</RWAI_ConvDrafted>
+    <RWAI_ConvDoing>{0} on {1}.</RWAI_ConvDoing>
+    <RWAI_ConvMood>{0} on {1}.</RWAI_ConvMood>
+    <RWAI_ConvMoodThoughts>{0} on {1}: {2}.</RWAI_ConvMoodThoughts>
+    <RWAI_ConvConditions>Henkilöllä {0} on {1}.</RWAI_ConvConditions>
+    <RWAI_ConvMoodBreaking>romahduksen Partaalla</RWAI_ConvMoodBreaking>
+    <RWAI_ConvMoodStressed>stressaantunut</RWAI_ConvMoodStressed>
+    <RWAI_ConvMoodOnEdge>kireällä</RWAI_ConvMoodOnEdge>
+    <RWAI_ConvMoodSteady>vakaa</RWAI_ConvMoodSteady>
+    <RWAI_ConvMoodContent>tyytyväinen</RWAI_ConvMoodContent>
+    <RWAI_ConvMoodHappy>iloinen</RWAI_ConvMoodHappy>
+    <RWAI_ConvOpinionHates>vihaa</RWAI_ConvOpinionHates>
+    <RWAI_ConvOpinionDislikes>ei pidä henkilöstä</RWAI_ConvOpinionDislikes>
+    <RWAI_ConvOpinionCool>viileä</RWAI_ConvOpinionCool>
+    <RWAI_ConvOpinionNeutral>neutraali</RWAI_ConvOpinionNeutral>
+    <RWAI_ConvOpinionWarm>lämmin</RWAI_ConvOpinionWarm>
+    <RWAI_ConvOpinionFriend>ystävä</RWAI_ConvOpinionFriend>
+    <RWAI_ConvOpinionClose>läheinen</RWAI_ConvOpinionClose>
+    <RWAI_ConvStance>{0} henkilöstä {1}: {2} (mielipide {3})</RWAI_ConvStance>
+    <RWAI_ConvGetsOn>tulee helposti toimeen</RWAI_ConvGetsOn>
+    <RWAI_ConvGrates>ärsyttää henkilöä {0}</RWAI_ConvGrates>
+    <RWAI_ConvFondMemory>lämmin muisto: {0}</RWAI_ConvFondMemory>
+    <RWAI_ConvSoreMemory>kipeä muisto: {0}</RWAI_ConvSoreMemory>
+    <RWAI_ConvComma>,</RWAI_ConvComma>
+    <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
+    <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
+    <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvNearby>lähistöllä</RWAI_ConvNearby>
+    <RWAI_ConvCardAge>{0}-vuotias</RWAI_ConvCardAge>
+    <RWAI_ConvCardGrewUp>kasvoi nimikkeellä {0}</RWAI_ConvCardGrewUp>
+    <RWAI_ConvCardThen>sitten {0}</RWAI_ConvCardThen>
+    <RWAI_ConvCardOf>ryhmän {1} {0}</RWAI_ConvCardOf>
+    <RWAI_ConvCardFrom>{0} ryhmittymästä {1}</RWAI_ConvCardFrom>
+    <RWAI_ConvEventTalked>{0} keskustelivat ({1})</RWAI_ConvEventTalked>
+    <RWAI_ConvEventTalkedSaid>{0} keskustelivat ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
+    <RWAI_ConvEventDied>{0} kuoli</RWAI_ConvEventDied>
+    <RWAI_ConvEventDiedOf>{0} kuoli ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventDowned>{0} tuupertui</RWAI_ConvEventDowned>
+    <RWAI_ConvEventDownedBy>{0} tuupertui ({1})</RWAI_ConvEventDownedBy>
 </LanguageData>

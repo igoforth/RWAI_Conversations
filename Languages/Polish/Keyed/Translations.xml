@@ -11,4 +11,59 @@
     <RWAI_Conversations_RateHigh>Wysoki</RWAI_Conversations_RateHigh>
     <RWAI_Conversations_StatusOn>Rozmowy kolonisów, częstotliwość {0}</RWAI_Conversations_StatusOn>
     <RWAI_Conversations_StatusOff>Koloniści nie rozmawiają</RWAI_Conversations_StatusOff>
+    <RWAI_ConvNight>Nocą</RWAI_ConvNight>
+    <RWAI_ConvEarlyMorning>Wczesnym rankiem</RWAI_ConvEarlyMorning>
+    <RWAI_ConvMorning>Rano</RWAI_ConvMorning>
+    <RWAI_ConvMidday>O południu</RWAI_ConvMidday>
+    <RWAI_ConvAfternoon>Po południu</RWAI_ConvAfternoon>
+    <RWAI_ConvEvening>Wieczorem</RWAI_ConvEvening>
+    <RWAI_ConvWhen>Jest {0}.</RWAI_ConvWhen>
+    <RWAI_ConvWhenSeason>{0}, {1}.</RWAI_ConvWhenSeason>
+    <RWAI_ConvWhenWeather>{0}, {1}.</RWAI_ConvWhenWeather>
+    <RWAI_ConvWhenSeasonWeather>{0} – {1}, {2}.</RWAI_ConvWhenSeasonWeather>
+    <RWAI_ConvOutdoors>Na zewnątrz.</RWAI_ConvOutdoors>
+    <RWAI_ConvOutdoorsAt>Na zewnątrz w {0}.</RWAI_ConvOutdoorsAt>
+    <RWAI_ConvRoom>{0}.</RWAI_ConvRoom>
+    <RWAI_ConvRoomOf>{0} w {1}.</RWAI_ConvRoomOf>
+    <RWAI_ConvIndoorsAt>Wewnątrz w {0}.</RWAI_ConvIndoorsAt>
+    <RWAI_ConvMentalState>{0} przeżywa załamanie psychiczne: {1}.</RWAI_ConvMentalState>
+    <RWAI_ConvDrafted>{0} jest wcielony(-a) do wojska.</RWAI_ConvDrafted>
+    <RWAI_ConvDoing>{0} robi następującą rzecz: {1}.</RWAI_ConvDoing>
+    <RWAI_ConvMood>{0} jest w stanie: {1}.</RWAI_ConvMood>
+    <RWAI_ConvMoodThoughts>{0} jest {1}: {2}.</RWAI_ConvMoodThoughts>
+    <RWAI_ConvConditions>{0} ma następujące urazy lub choroby: {1}.</RWAI_ConvConditions>
+    <RWAI_ConvMoodBreaking>bliski załamania</RWAI_ConvMoodBreaking>
+    <RWAI_ConvMoodStressed>zestresowany</RWAI_ConvMoodStressed>
+    <RWAI_ConvMoodOnEdge>napięty</RWAI_ConvMoodOnEdge>
+    <RWAI_ConvMoodSteady>stabilny</RWAI_ConvMoodSteady>
+    <RWAI_ConvMoodContent>zadowolony</RWAI_ConvMoodContent>
+    <RWAI_ConvMoodHappy>w bardzo dobrym nastroju</RWAI_ConvMoodHappy>
+    <RWAI_ConvOpinionHates>nienawidzi</RWAI_ConvOpinionHates>
+    <RWAI_ConvOpinionDislikes>nie lubi</RWAI_ConvOpinionDislikes>
+    <RWAI_ConvOpinionCool>chłodne</RWAI_ConvOpinionCool>
+    <RWAI_ConvOpinionNeutral>neutralny</RWAI_ConvOpinionNeutral>
+    <RWAI_ConvOpinionWarm>ciepły</RWAI_ConvOpinionWarm>
+    <RWAI_ConvOpinionFriend>przyjaciel</RWAI_ConvOpinionFriend>
+    <RWAI_ConvOpinionClose>bliski</RWAI_ConvOpinionClose>
+    <RWAI_ConvStance>{0} o {1}: {2} (opinia {3})</RWAI_ConvStance>
+    <RWAI_ConvGetsOn>łatwo dogaduje się</RWAI_ConvGetsOn>
+    <RWAI_ConvGrates>działa {0} na nerwy</RWAI_ConvGrates>
+    <RWAI_ConvFondMemory>miłe wspomnienie: {0}</RWAI_ConvFondMemory>
+    <RWAI_ConvSoreMemory>bolesne wspomnienie: {0}</RWAI_ConvSoreMemory>
+    <RWAI_ConvComma>,</RWAI_ConvComma>
+    <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
+    <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
+    <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvNearby>obok</RWAI_ConvNearby>
+    <RWAI_ConvCardAge>Wiek: {0} lat</RWAI_ConvCardAge>
+    <RWAI_ConvCardGrewUp>wychowywał(a) się jako {0}</RWAI_ConvCardGrewUp>
+    <RWAI_ConvCardThen>potem jako {0}</RWAI_ConvCardThen>
+    <RWAI_ConvCardOf>{0} frakcji {1}</RWAI_ConvCardOf>
+    <RWAI_ConvCardFrom>{0} z frakcji {1}</RWAI_ConvCardFrom>
+    <RWAI_ConvEventTalked>{0} rozmawiali ({1})</RWAI_ConvEventTalked>
+    <RWAI_ConvEventTalkedSaid>{0} rozmawiali ({1}): „{2}”</RWAI_ConvEventTalkedSaid>
+    <RWAI_ConvEventDied>Postać {0} zginęła</RWAI_ConvEventDied>
+    <RWAI_ConvEventDiedOf>{0} zmarł/a ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventDowned>{0} padł(a) na ziemię</RWAI_ConvEventDowned>
+    <RWAI_ConvEventDownedBy>{0} został(a) powalony/a ({1})</RWAI_ConvEventDownedBy>
 </LanguageData>

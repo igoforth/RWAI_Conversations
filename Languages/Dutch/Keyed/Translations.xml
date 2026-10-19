@@ -11,4 +11,59 @@
     <RWAI_Conversations_RateHigh>Hoog</RWAI_Conversations_RateHigh>
     <RWAI_Conversations_StatusOn>Kolonisten praten, frequentie {0}</RWAI_Conversations_StatusOn>
     <RWAI_Conversations_StatusOff>Kolonisten praten niet</RWAI_Conversations_StatusOff>
+    <RWAI_ConvNight>Nacht</RWAI_ConvNight>
+    <RWAI_ConvEarlyMorning>Vroeg in de ochtend</RWAI_ConvEarlyMorning>
+    <RWAI_ConvMorning>Ochtend</RWAI_ConvMorning>
+    <RWAI_ConvMidday>Rond het middaguur</RWAI_ConvMidday>
+    <RWAI_ConvAfternoon>'s Namiddags</RWAI_ConvAfternoon>
+    <RWAI_ConvEvening>'s Avonds</RWAI_ConvEvening>
+    <RWAI_ConvWhen>{0}.</RWAI_ConvWhen>
+    <RWAI_ConvWhenSeason>{0} in {1}.</RWAI_ConvWhenSeason>
+    <RWAI_ConvWhenWeather>{0}, {1}.</RWAI_ConvWhenWeather>
+    <RWAI_ConvWhenSeasonWeather>{0} in {1}, {2}.</RWAI_ConvWhenSeasonWeather>
+    <RWAI_ConvOutdoors>Buiten.</RWAI_ConvOutdoors>
+    <RWAI_ConvOutdoorsAt>Buiten bij {0}.</RWAI_ConvOutdoorsAt>
+    <RWAI_ConvRoom>De {0}.</RWAI_ConvRoom>
+    <RWAI_ConvRoomOf>De {0} van {1}.</RWAI_ConvRoomOf>
+    <RWAI_ConvIndoorsAt>Binnenshuis bij {0}.</RWAI_ConvIndoorsAt>
+    <RWAI_ConvMentalState>{0} heeft een {1}.</RWAI_ConvMentalState>
+    <RWAI_ConvDrafted>{0} is ingelijfd.</RWAI_ConvDrafted>
+    <RWAI_ConvDoing>{0} is {1}.</RWAI_ConvDoing>
+    <RWAI_ConvMood>{0} is {1}.</RWAI_ConvMood>
+    <RWAI_ConvMoodThoughts>{0} is {1}: {2}.</RWAI_ConvMoodThoughts>
+    <RWAI_ConvConditions>{0} heeft {1}.</RWAI_ConvConditions>
+    <RWAI_ConvMoodBreaking>nabij een inzinking</RWAI_ConvMoodBreaking>
+    <RWAI_ConvMoodStressed>gestresst</RWAI_ConvMoodStressed>
+    <RWAI_ConvMoodOnEdge>gespannen</RWAI_ConvMoodOnEdge>
+    <RWAI_ConvMoodSteady>neutraal</RWAI_ConvMoodSteady>
+    <RWAI_ConvMoodContent>tevreden</RWAI_ConvMoodContent>
+    <RWAI_ConvMoodHappy>blij</RWAI_ConvMoodHappy>
+    <RWAI_ConvOpinionHates>haat</RWAI_ConvOpinionHates>
+    <RWAI_ConvOpinionDislikes>heeft een hekel aan</RWAI_ConvOpinionDislikes>
+    <RWAI_ConvOpinionCool>koel</RWAI_ConvOpinionCool>
+    <RWAI_ConvOpinionNeutral>neutraal</RWAI_ConvOpinionNeutral>
+    <RWAI_ConvOpinionWarm>warm</RWAI_ConvOpinionWarm>
+    <RWAI_ConvOpinionFriend>vriend</RWAI_ConvOpinionFriend>
+    <RWAI_ConvOpinionClose>hecht</RWAI_ConvOpinionClose>
+    <RWAI_ConvStance>{0} over {1}: {2} (mening {3})</RWAI_ConvStance>
+    <RWAI_ConvGetsOn>kan het gemakkelijk vinden</RWAI_ConvGetsOn>
+    <RWAI_ConvGrates>werkt {0} op de zenuwen</RWAI_ConvGrates>
+    <RWAI_ConvFondMemory>dierbare herinnering: {0}</RWAI_ConvFondMemory>
+    <RWAI_ConvSoreMemory>pijnlijke herinnering: {0}</RWAI_ConvSoreMemory>
+    <RWAI_ConvComma>,</RWAI_ConvComma>
+    <RWAI_ConvSemicolon>...</RWAI_ConvSemicolon>
+    <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
+    <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvNearby>in de buurt</RWAI_ConvNearby>
+    <RWAI_ConvCardAge>{0} jaar oud</RWAI_ConvCardAge>
+    <RWAI_ConvCardGrewUp>groeide op als {0}</RWAI_ConvCardGrewUp>
+    <RWAI_ConvCardThen>daarna {0}</RWAI_ConvCardThen>
+    <RWAI_ConvCardOf>{0} van {1}</RWAI_ConvCardOf>
+    <RWAI_ConvCardFrom>een {0} van {1}</RWAI_ConvCardFrom>
+    <RWAI_ConvEventTalked>{0} spraken ({1})</RWAI_ConvEventTalked>
+    <RWAI_ConvEventTalkedSaid>{0} spraken ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
+    <RWAI_ConvEventDied>{0} is overleden</RWAI_ConvEventDied>
+    <RWAI_ConvEventDiedOf>{0} is overleden ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventDowned>{0} raakte uitgeschakeld</RWAI_ConvEventDowned>
+    <RWAI_ConvEventDownedBy>{0} raakte uitgeschakeld ({1})</RWAI_ConvEventDownedBy>
 </LanguageData>

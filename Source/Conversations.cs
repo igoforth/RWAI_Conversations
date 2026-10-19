@@ -177,7 +177,7 @@ internal sealed class Conversations(ConversationSettings settings)
         var recipient = conversation.Recipient;
         var spec = conversation.Spec;
         var seed = conversation.Entry?.ToGameStringFromPOV(initiator).StripTags()
-            ?? $"{initiator.LabelShort} and {recipient.LabelShort}: {conversation.Def.label}.";
+            ?? SituationReader.Frame("RWAI_ConvLabeled", "{0}: {1}", new[] { initiator.LabelShort, recipient.LabelShort }.ToCommaList(useAnd: true), conversation.Def.label) + SituationReader.Phrases.FullStop;
         var scene = SituationReader.Scene(initiator);
         conversation.Place = SituationReader.Place(scene);
         var listeners = initiator.Spawned
@@ -203,12 +203,13 @@ internal sealed class Conversations(ConversationSettings settings)
         };
         var fight = conversation.Escalations.Contains(ConversationEscalation.SocialFight) ? new ConversationFight(conversation.FightPrior, DecisionOdds.Floor(DecisionKind.SocialFight)) : null;
         var trigger = new ConversationTrigger("interaction", spec.Def, conversation.Def.label ?? spec.Def, spec.Tier, spec.Severity, seed, null, null, conversation.Sides, conversation.Escalations, fight);
-        var sceneText = SituationText.Scene(scene);
+        var phrases = SituationReader.Phrases;
+        var sceneText = SituationText.Scene(scene, phrases);
         var sharedSeqs = SituationReader.SharedSeqs(conversation.Session, initiator, recipient, conversation.TriggerTick);
-        var listenerWire = listenerPawns.Select(p => new ConversationListener(p.thingIDNumber, p.LabelShort, SituationReader.Activity(p) ?? "nearby")).ToList();
+        var listenerWire = listenerPawns.Select(p => new ConversationListener(p.thingIDNumber, p.LabelShort, SituationReader.Activity(p) ?? KeyedText.Text("RWAI_ConvNearby") ?? "nearby")).ToList();
         var lines = LineBounds.Dyad;
         var tick = conversation.TriggerTick;
-        _ = Task.Run(() => Submit(conversation, trigger, speakers, listenerWire, sceneText, sharedSeqs, lines, names, tick));
+        _ = Task.Run(() => Submit(conversation, trigger, speakers, listenerWire, sceneText, sharedSeqs, lines, names, tick, phrases));
     }
 
     private static ConversationSpeaker Speaker(Pawn pawn, Pawn other, IEnumerable<Pawn> listeners) => new(
@@ -217,11 +218,11 @@ internal sealed class Conversations(ConversationSettings settings)
         pawn.gender == Gender.None ? null : pawn.gender.GetLabel(),
         pawn.ageTracker.AgeBiologicalYears,
         SituationReader.Card(pawn),
-        SituationText.Speaker(SituationReader.Speaker(pawn, listeners.Prepend(other))));
+        SituationText.Speaker(SituationReader.Speaker(pawn, listeners.Prepend(other)), SituationReader.Phrases));
 
     // On a worker: the shared events' payloads, then the job. A conversation the timeout already settled is not sent.
     private void Submit(PendingConversation conversation, ConversationTrigger trigger, List<ConversationSpeaker> speakers, List<ConversationListener> listeners,
-        string scene, IReadOnlyList<long> sharedSeqs, LineBounds lines, List<NamedText> names, long tick)
+        string scene, IReadOnlyList<long> sharedSeqs, LineBounds lines, List<NamedText> names, long tick, SituationPhrases phrases)
     {
         try
         {
@@ -229,7 +230,7 @@ internal sealed class Conversations(ConversationSettings settings)
             if (sharedSeqs.Count > 0)
             {
                 var events = conversation.Session.Query.EventsBySeq(sharedSeqs).OrderByDescending(e => e.Seq);
-                shared = SituationText.Events(events.Select(e => SituationReader.Describe(e, tick)).OfType<string>(), scene.Length);
+                shared = SituationText.Events(events.Select(e => SituationReader.Describe(e, tick)).OfType<string>(), SituationText.Measure(scene), phrases);
             }
             if (conversation.Done) return;
             var job = new Job.Conversation(conversation.Key, trigger, speakers, listeners, scene, shared, lines, names);

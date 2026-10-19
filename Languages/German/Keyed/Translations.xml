@@ -11,4 +11,59 @@
     <RWAI_Conversations_RateHigh>Hoch</RWAI_Conversations_RateHigh>
     <RWAI_Conversations_StatusOn>Kolonisten sprechen, Rate {0}</RWAI_Conversations_StatusOn>
     <RWAI_Conversations_StatusOff>Kolonisten sprechen nicht</RWAI_Conversations_StatusOff>
+    <RWAI_ConvNight>Nachts</RWAI_ConvNight>
+    <RWAI_ConvEarlyMorning>Frühmorgens</RWAI_ConvEarlyMorning>
+    <RWAI_ConvMorning>Vormittags</RWAI_ConvMorning>
+    <RWAI_ConvMidday>Gegen Mittag</RWAI_ConvMidday>
+    <RWAI_ConvAfternoon>Am Nachmittag</RWAI_ConvAfternoon>
+    <RWAI_ConvEvening>Am Abend</RWAI_ConvEvening>
+    <RWAI_ConvWhen>{0}.</RWAI_ConvWhen>
+    <RWAI_ConvWhenSeason>{0} im {1}.</RWAI_ConvWhenSeason>
+    <RWAI_ConvWhenWeather>{0}, {1}.</RWAI_ConvWhenWeather>
+    <RWAI_ConvWhenSeasonWeather>{0} im {1}, {2}.</RWAI_ConvWhenSeasonWeather>
+    <RWAI_ConvOutdoors>Draußen.</RWAI_ConvOutdoors>
+    <RWAI_ConvOutdoorsAt>Draußen bei {0}.</RWAI_ConvOutdoorsAt>
+    <RWAI_ConvRoom>Raum: {0}.</RWAI_ConvRoom>
+    <RWAI_ConvRoomOf>{1}, Raum: {0}.</RWAI_ConvRoomOf>
+    <RWAI_ConvIndoorsAt>Drinnen in {0}.</RWAI_ConvIndoorsAt>
+    <RWAI_ConvMentalState>{0} ist in folgendem Zustand: {1}.</RWAI_ConvMentalState>
+    <RWAI_ConvDrafted>{0} ist im Militärdienst.</RWAI_ConvDrafted>
+    <RWAI_ConvDoing>{0} ist dabei, {1}.</RWAI_ConvDoing>
+    <RWAI_ConvMood>{0} ist {1}.</RWAI_ConvMood>
+    <RWAI_ConvMoodThoughts>{0} ist {1}: {2}.</RWAI_ConvMoodThoughts>
+    <RWAI_ConvConditions>{0} hat {1}.</RWAI_ConvConditions>
+    <RWAI_ConvMoodBreaking>kurz vor einem Zusammenbruch</RWAI_ConvMoodBreaking>
+    <RWAI_ConvMoodStressed>gestresst</RWAI_ConvMoodStressed>
+    <RWAI_ConvMoodOnEdge>nervös und gereizt</RWAI_ConvMoodOnEdge>
+    <RWAI_ConvMoodSteady>stabil</RWAI_ConvMoodSteady>
+    <RWAI_ConvMoodContent>zufrieden</RWAI_ConvMoodContent>
+    <RWAI_ConvMoodHappy>glücklich</RWAI_ConvMoodHappy>
+    <RWAI_ConvOpinionHates>hasst</RWAI_ConvOpinionHates>
+    <RWAI_ConvOpinionDislikes>mag nicht</RWAI_ConvOpinionDislikes>
+    <RWAI_ConvOpinionCool>kühl</RWAI_ConvOpinionCool>
+    <RWAI_ConvOpinionNeutral>neutral</RWAI_ConvOpinionNeutral>
+    <RWAI_ConvOpinionWarm>warmherzig</RWAI_ConvOpinionWarm>
+    <RWAI_ConvOpinionFriend>Freund</RWAI_ConvOpinionFriend>
+    <RWAI_ConvOpinionClose>eng befreundet</RWAI_ConvOpinionClose>
+    <RWAI_ConvStance>{0} über {1}: {2} (Meinung {3})</RWAI_ConvStance>
+    <RWAI_ConvGetsOn>versteht sich von Natur aus gut</RWAI_ConvGetsOn>
+    <RWAI_ConvGrates>geht {0} auf die Nerven</RWAI_ConvGrates>
+    <RWAI_ConvFondMemory>schöne Erinnerung: {0}</RWAI_ConvFondMemory>
+    <RWAI_ConvSoreMemory>schmerzhafte Erinnerung: {0}</RWAI_ConvSoreMemory>
+    <RWAI_ConvComma>,</RWAI_ConvComma>
+    <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
+    <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
+    <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvNearby>in der Nähe</RWAI_ConvNearby>
+    <RWAI_ConvCardAge>{0} Jahre alt</RWAI_ConvCardAge>
+    <RWAI_ConvCardGrewUp>wuchs als {0} auf</RWAI_ConvCardGrewUp>
+    <RWAI_ConvCardThen>dann {0}</RWAI_ConvCardThen>
+    <RWAI_ConvCardOf>{0} von {1}</RWAI_ConvCardOf>
+    <RWAI_ConvCardFrom>ein {0} von {1}</RWAI_ConvCardFrom>
+    <RWAI_ConvEventTalked>{0} haben gesprochen ({1})</RWAI_ConvEventTalked>
+    <RWAI_ConvEventTalkedSaid>{0} sprachen miteinander ({1}): „{2}“</RWAI_ConvEventTalkedSaid>
+    <RWAI_ConvEventDied>{0} ist gestorben</RWAI_ConvEventDied>
+    <RWAI_ConvEventDiedOf>{0} ist gestorben ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventDowned>{0} wurde kampfunfähig</RWAI_ConvEventDowned>
+    <RWAI_ConvEventDownedBy>{0} wurde kampfunfähig ({1})</RWAI_ConvEventDownedBy>
 </LanguageData>

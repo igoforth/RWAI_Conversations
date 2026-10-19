@@ -13,4 +13,115 @@
     <RWAI_Conversations_StatusOn>Colonists talk, rate {0}</RWAI_Conversations_StatusOn>
     <RWAI_Conversations_StatusOff>Colonists do not talk</RWAI_Conversations_StatusOff>
 
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. The time of day, opening a sentence: the hours of night. -->
+    <RWAI_ConvNight>Night</RWAI_ConvNight>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. The time of day, opening a sentence: before 8 in the morning. -->
+    <RWAI_ConvEarlyMorning>Early morning</RWAI_ConvEarlyMorning>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. The time of day, opening a sentence: morning before noon. -->
+    <RWAI_ConvMorning>Morning</RWAI_ConvMorning>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. The time of day, opening a sentence: around noon. -->
+    <RWAI_ConvMidday>Midday</RWAI_ConvMidday>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. The time of day, opening a sentence. -->
+    <RWAI_ConvAfternoon>Afternoon</RWAI_ConvAfternoon>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. The time of day, opening a sentence. -->
+    <RWAI_ConvEvening>Evening</RWAI_ConvEvening>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A sentence with only the time of day; {0} is the time of day word (Evening). -->
+    <RWAI_ConvWhen>{0}.</RWAI_ConvWhen>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. When it happens: {0} is the time of day (Evening), {1} the season as the game names it (spring, permanent summer). -->
+    <RWAI_ConvWhenSeason>{0} in {1}.</RWAI_ConvWhenSeason>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. When it happens: {0} is the time of day (Evening), {1} the weather as the game names it (rain). -->
+    <RWAI_ConvWhenWeather>{0}, {1}.</RWAI_ConvWhenWeather>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. When it happens: {0} is the time of day (Evening), {1} the season (spring), {2} the weather (rain). Example: Evening in spring, rain. -->
+    <RWAI_ConvWhenSeasonWeather>{0} in {1}, {2}.</RWAI_ConvWhenSeasonWeather>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Where it happens: out of doors, not in a room. -->
+    <RWAI_ConvOutdoors>Outdoors.</RWAI_ConvOutdoors>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Where it happens: out of doors at a place; {0} is the colony's or settlement's name. -->
+    <RWAI_ConvOutdoorsAt>Outdoors at {0}.</RWAI_ConvOutdoorsAt>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Where it happens: {0} is a room's kind as the game names it (dining room, bedroom). -->
+    <RWAI_ConvRoom>The {0}.</RWAI_ConvRoom>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Where it happens: {0} is a room's kind (dining room), {1} the colony's or settlement's name. Example: The dining room of Blue Ocean. -->
+    <RWAI_ConvRoomOf>The {0} of {1}.</RWAI_ConvRoomOf>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Where it happens: inside a building at a place; {0} is the colony's name. -->
+    <RWAI_ConvIndoorsAt>Indoors at {0}.</RWAI_ConvIndoorsAt>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. {0} is a person's name, {1} a mental break as the game names it (sad wander, berserk). -->
+    <RWAI_ConvMentalState>{0} is in a {1}.</RWAI_ConvMentalState>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. {0} is a person's name; drafted means called up as a soldier under the player's direct control. -->
+    <RWAI_ConvDrafted>{0} is drafted.</RWAI_ConvDrafted>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What a person is doing: {0} is the name, {1} the game's job description (eating a simple meal). -->
+    <RWAI_ConvDoing>{0} is {1}.</RWAI_ConvDoing>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's mood: {0} is the name, {1} one of the mood words (stressed, content, happy). -->
+    <RWAI_ConvMood>{0} is {1}.</RWAI_ConvMood>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's mood and why: {0} is the name, {1} a mood word (on edge), {2} the strongest thoughts on the person's mind. -->
+    <RWAI_ConvMoodThoughts>{0} is {1}: {2}.</RWAI_ConvMoodThoughts>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's injuries or illnesses: {0} is the name, {1} the list of conditions (cut (left arm), flu). -->
+    <RWAI_ConvConditions>{0} has {1}.</RWAI_ConvConditions>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's mood: so bad they are about to have a mental breakdown. -->
+    <RWAI_ConvMoodBreaking>close to breaking</RWAI_ConvMoodBreaking>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's mood: under heavy stress, near a breakdown. -->
+    <RWAI_ConvMoodStressed>stressed</RWAI_ConvMoodStressed>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's mood: tense and irritable, the lowest mood short of stress. -->
+    <RWAI_ConvMoodOnEdge>on edge</RWAI_ConvMoodOnEdge>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's mood: neither good nor bad. -->
+    <RWAI_ConvMoodSteady>steady</RWAI_ConvMoodSteady>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's mood: satisfied, in a good mood (the adjective, as in 'content with life'). -->
+    <RWAI_ConvMoodContent>content</RWAI_ConvMoodContent>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's mood: very good. -->
+    <RWAI_ConvMoodHappy>happy</RWAI_ConvMoodHappy>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. How one person regards another: strong hatred. -->
+    <RWAI_ConvOpinionHates>hates</RWAI_ConvOpinionHates>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. How one person regards another: dislike. -->
+    <RWAI_ConvOpinionDislikes>dislikes</RWAI_ConvOpinionDislikes>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. How one person regards another: slightly unfriendly, emotionally cool toward them (not temperature). -->
+    <RWAI_ConvOpinionCool>cool</RWAI_ConvOpinionCool>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. How one person regards another: no feeling either way. -->
+    <RWAI_ConvOpinionNeutral>neutral</RWAI_ConvOpinionNeutral>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. How one person regards another: slightly friendly, emotionally warm toward them (not temperature). -->
+    <RWAI_ConvOpinionWarm>warm</RWAI_ConvOpinionWarm>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. How one person regards another: a friend. -->
+    <RWAI_ConvOpinionFriend>friend</RWAI_ConvOpinionFriend>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. How one person regards another: a close friend, very attached (not the verb 'to close'). -->
+    <RWAI_ConvOpinionClose>close</RWAI_ConvOpinionClose>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. How one person regards another: {0} is the person, {1} the other person, {2} an opinion word (friend, dislikes), {3} the opinion number from -100 to 100. Example: Ada about Bo: friend (opinion 34). -->
+    <RWAI_ConvStance>{0} about {1}: {2} (opinion {3})</RWAI_ConvStance>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Two people's personalities are naturally compatible; they get along easily with each other (not boarding a vehicle). -->
+    <RWAI_ConvGetsOn>gets on easily</RWAI_ConvGetsOn>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. The other person irritates and annoys {0} (a person's name) by their very nature. -->
+    <RWAI_ConvGrates>grates on {0}</RWAI_ConvGrates>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. The strongest good memory one person has of another; {0} is that memory as the game names it (kind words). -->
+    <RWAI_ConvFondMemory>fond memory: {0}</RWAI_ConvFondMemory>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. The strongest bad memory one person has of another, one that still hurts; {0} is that memory as the game names it (insulted). -->
+    <RWAI_ConvSoreMemory>sore memory: {0}</RWAI_ConvSoreMemory>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. The comma that separates items of a list in this language, alone (a full-width comma in Chinese or Japanese). -->
+    <RWAI_ConvComma>,</RWAI_ConvComma>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. The semicolon that separates clauses in this language, alone (a full-width one in Chinese or Japanese). -->
+    <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. The full stop that ends a sentence in this language, alone (。 in Chinese and Japanese). -->
+    <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label followed by what it labels: {0} is the label (a time, a name), {1} the text. -->
+    <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What a bystander is doing when the game reports nothing: just standing nearby. -->
+    <RWAI_ConvNearby>nearby</RWAI_ConvNearby>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's age: {0} is the number of years. -->
+    <RWAI_ConvCardAge>{0} years old</RWAI_ConvCardAge>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's childhood: {0} is their childhood backstory title (vatgrown child). -->
+    <RWAI_ConvCardGrewUp>grew up as {0}</RWAI_ConvCardGrewUp>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's adulthood, following the childhood: {0} is their adult backstory title (mercenary). -->
+    <RWAI_ConvCardThen>then {0}</RWAI_ConvCardThen>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's role in the player's colony: {0} is the kind of person (colonist), {1} the colony's faction name. Example: colonist of New Hope. -->
+    <RWAI_ConvCardOf>{0} of {1}</RWAI_ConvCardOf>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. An outsider's role: {0} is the kind of person (trader, pirate), {1} the faction they come from. Example: a trader from the Iron Bloods. -->
+    <RWAI_ConvCardFrom>a {0} from {1}</RWAI_ConvCardFrom>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} are the people (Ada and Bo), {1} the kind of talk (deep talk, insult). -->
+    <RWAI_ConvEventTalked>{0} talked ({1})</RWAI_ConvEventTalked>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} are the people (Ada and Bo), {1} the kind of talk (deep talk), {2} the first thing said, in quotes. -->
+    <RWAI_ConvEventTalkedSaid>{0} talked ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} is the person who died. -->
+    <RWAI_ConvEventDied>{0} died</RWAI_ConvEventDied>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} is the person who died, {1} the cause of death. -->
+    <RWAI_ConvEventDiedOf>{0} died ({1})</RWAI_ConvEventDiedOf>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} is a person who was incapacitated (fell, knocked down, unable to move). -->
+    <RWAI_ConvEventDowned>{0} went down</RWAI_ConvEventDowned>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} is a person who was incapacitated, {1} the cause. -->
+    <RWAI_ConvEventDownedBy>{0} went down ({1})</RWAI_ConvEventDownedBy>
+
 </LanguageData>

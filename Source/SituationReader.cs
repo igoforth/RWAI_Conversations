@@ -10,7 +10,9 @@ using Verse;
 namespace AIConversations;
 
 // The game's side of the situation block: reads pawns, the room and the map on the game thread into the plain facts
-// SituationText renders. Every read is a field or a cached projection; the shared events' payloads are read later, on
+// SituationText renders, with the game's own translated labels (weather, season, room role, needs, pain, conditions,
+// thoughts, mental states, relations) and the sentence frames of the RWAI_Conv* keys (Phrases), so the whole block is
+// in the game's language. Every read is a field or a cached projection; the shared events' payloads are read later, on
 // a worker, from the seqs picked here.
 internal static class SituationReader
 {
@@ -19,6 +21,71 @@ internal static class SituationReader
     public const int SharedEvents = 3;
     public const float PainThreshold = 0.2f;
     public const int MaxListeners = 4;
+
+    private static LoadedLanguage? phrasesLanguage;
+    private static SituationPhrases phrases = SituationPhrases.English;
+
+    // The situation block's words and frames in the active language, built once per language; a frame whose
+    // placeholders do not match the English one reads as the English.
+    public static SituationPhrases Phrases
+    {
+        get
+        {
+            var active = LanguageDatabase.activeLanguage;
+            if (active is null || ReferenceEquals(active, phrasesLanguage)) return phrases;
+            var e = SituationPhrases.English;
+            phrases = new SituationPhrases
+            {
+                LowerLabels = KeyedText.LowerLabels,
+                Night = Word("RWAI_ConvNight", e.Night),
+                EarlyMorning = Word("RWAI_ConvEarlyMorning", e.EarlyMorning),
+                Morning = Word("RWAI_ConvMorning", e.Morning),
+                Midday = Word("RWAI_ConvMidday", e.Midday),
+                Afternoon = Word("RWAI_ConvAfternoon", e.Afternoon),
+                Evening = Word("RWAI_ConvEvening", e.Evening),
+                When = KeyedText.Frame("RWAI_ConvWhen", e.When),
+                WhenSeason = KeyedText.Frame("RWAI_ConvWhenSeason", e.WhenSeason),
+                WhenWeather = KeyedText.Frame("RWAI_ConvWhenWeather", e.WhenWeather),
+                WhenSeasonWeather = KeyedText.Frame("RWAI_ConvWhenSeasonWeather", e.WhenSeasonWeather),
+                Outdoors = Word("RWAI_ConvOutdoors", e.Outdoors),
+                OutdoorsAt = KeyedText.Frame("RWAI_ConvOutdoorsAt", e.OutdoorsAt),
+                Room = KeyedText.Frame("RWAI_ConvRoom", e.Room),
+                RoomOf = KeyedText.Frame("RWAI_ConvRoomOf", e.RoomOf),
+                IndoorsAt = KeyedText.Frame("RWAI_ConvIndoorsAt", e.IndoorsAt),
+                MentalState = KeyedText.Frame("RWAI_ConvMentalState", e.MentalState),
+                Drafted = KeyedText.Frame("RWAI_ConvDrafted", e.Drafted),
+                Doing = KeyedText.Frame("RWAI_ConvDoing", e.Doing),
+                Mood = KeyedText.Frame("RWAI_ConvMood", e.Mood),
+                MoodThoughts = KeyedText.Frame("RWAI_ConvMoodThoughts", e.MoodThoughts),
+                Conditions = KeyedText.Frame("RWAI_ConvConditions", e.Conditions),
+                MoodBreaking = Word("RWAI_ConvMoodBreaking", e.MoodBreaking),
+                MoodStressed = Word("RWAI_ConvMoodStressed", e.MoodStressed),
+                MoodOnEdge = Word("RWAI_ConvMoodOnEdge", e.MoodOnEdge),
+                MoodSteady = Word("RWAI_ConvMoodSteady", e.MoodSteady),
+                MoodContent = Word("RWAI_ConvMoodContent", e.MoodContent),
+                MoodHappy = Word("RWAI_ConvMoodHappy", e.MoodHappy),
+                OpinionHates = Word("RWAI_ConvOpinionHates", e.OpinionHates),
+                OpinionDislikes = Word("RWAI_ConvOpinionDislikes", e.OpinionDislikes),
+                OpinionCool = Word("RWAI_ConvOpinionCool", e.OpinionCool),
+                OpinionNeutral = Word("RWAI_ConvOpinionNeutral", e.OpinionNeutral),
+                OpinionWarm = Word("RWAI_ConvOpinionWarm", e.OpinionWarm),
+                OpinionFriend = Word("RWAI_ConvOpinionFriend", e.OpinionFriend),
+                OpinionClose = Word("RWAI_ConvOpinionClose", e.OpinionClose),
+                Stance = KeyedText.Frame("RWAI_ConvStance", e.Stance),
+                GetsOn = Word("RWAI_ConvGetsOn", e.GetsOn),
+                Grates = KeyedText.Frame("RWAI_ConvGrates", e.Grates),
+                FondMemory = KeyedText.Frame("RWAI_ConvFondMemory", e.FondMemory),
+                SoreMemory = KeyedText.Frame("RWAI_ConvSoreMemory", e.SoreMemory),
+                ListSeparator = TextFrame.Separator(e.ListSeparator, KeyedText.Text("RWAI_ConvComma")),
+                ClauseSeparator = TextFrame.Separator(e.ClauseSeparator, KeyedText.Text("RWAI_ConvSemicolon")),
+                FullStop = KeyedText.Text("RWAI_ConvFullStop")?.Trim() is { Length: > 0 } stop ? stop : e.FullStop,
+            };
+            phrasesLanguage = active;
+            return phrases;
+        }
+    }
+
+    private static string Word(string key, string english) => KeyedText.Text(key) is { Length: > 0 } text ? text : english;
 
     public static SceneFacts Scene(Pawn initiator)
     {
@@ -46,7 +113,7 @@ internal static class SituationReader
     };
 
     // The place line the event stores: the scene without what lies near.
-    public static string Place(SceneFacts scene) => SituationText.Scene(scene with { Nearby = null });
+    public static string Place(SceneFacts scene) => SituationText.Scene(scene with { Nearby = null }, Phrases);
 
     public static SpeakerFacts Speaker(Pawn pawn, IEnumerable<Pawn> others)
     {
@@ -66,9 +133,11 @@ internal static class SituationReader
                 .Take(SituationText.MaxThoughts)
                 .Select(t => t.Thought.LabelCap.ToString().StripTags()));
         }
-        var hungry = pawn.needs?.food is { } food && food.CurCategory >= HungerCategory.Hungry;
-        var tired = pawn.needs?.rest is { } rest && rest.CurCategory >= RestCategory.Tired;
-        var inPain = pawn.health?.hediffSet is { } set && set.PainTotal >= PainThreshold;
+        // the needs past their thresholds, in the words of the needs and health tabs
+        List<string> needs = [];
+        if (pawn.needs?.food is { } food && food.CurCategory >= HungerCategory.Hungry) needs.Add(food.CurCategory.GetLabel());
+        if (pawn.needs?.rest is { } rest && rest.CurCategory >= RestCategory.Tired) needs.Add(rest.CurCategory.GetLabel());
+        if (pawn.health?.hediffSet is { } set && set.PainTotal >= PainThreshold) needs.Add(HealthCardUtility.GetPainLabel(pawn).First);
         return new SpeakerFacts(
             name,
             Activity(pawn),
@@ -76,9 +145,7 @@ internal static class SituationReader
             pawn.MentalState?.def?.label,
             moodFacts,
             thoughts,
-            hungry,
-            tired,
-            inPain,
+            needs,
             Health(pawn),
             [.. others.Where(o => o != pawn).Select(o => Stance(pawn, o))]);
     }
@@ -96,7 +163,7 @@ internal static class SituationReader
         }
     }
 
-    // The visible injuries and conditions worth a line, worst first.
+    // The visible injuries and conditions worth a line, worst first, each "label (part)".
     private static List<string> Health(Pawn pawn)
     {
         var hediffs = pawn.health?.hediffSet?.hediffs;
@@ -105,9 +172,9 @@ internal static class SituationReader
             .Where(h => h.Visible && (h is Hediff_Injury || h.def.makesSickThought || h.def.isBad) && h.Severity > 0)
             .OrderByDescending(h => h.PainOffset + (h.def.lethalSeverity > 0 ? h.Severity / h.def.lethalSeverity : 0))
             .Take(2)
-            .Select(h => h.Part is { } part ? $"{h.LabelCap.StripTags()} ({part.Label})" : h.LabelCap.StripTags())
+            .Select(h => h.Part is { } part ? $"{h.Label.StripTags()} ({part.Label})" : h.Label.StripTags())
             .ToList();
-        return worst.Count == 0 ? [] : [$"{pawn.LabelShort} has {string.Join(", ", worst)}"];
+        return worst;
     }
 
     public static StanceFacts Stance(Pawn pawn, Pawn other)
@@ -144,20 +211,27 @@ internal static class SituationReader
 
     public static bool Selected(Pawn pawn) => Find.Selector?.IsSelected(pawn) == true;
 
-    // A thin card for a pawn with no profile yet: age, gender, traits, the backstory titles, faction and kind.
+    // A thin card for a pawn with no profile yet: age, gender, traits, the backstory titles, faction and kind, in the
+    // game's labels and the RWAI_ConvCard* frames.
     public static string ThinCard(Pawn pawn)
     {
-        var text = new StringBuilder();
-        text.Append(pawn.LabelShort).Append(": ");
-        List<string> facts = [pawn.ageTracker.AgeBiologicalYears.ToString(CultureInfo.InvariantCulture) + " years old"];
+        var p = Phrases;
+        List<string> facts = [Frame("RWAI_ConvCardAge", "{0} years old", pawn.ageTracker.AgeBiologicalYears.ToString(CultureInfo.InvariantCulture))];
         if (pawn.gender != Gender.None) facts.Add(pawn.gender.GetLabel());
-        if (pawn.story?.traits?.allTraits is { Count: > 0 } traits) facts.Add(string.Join(", ", traits.Select(t => t.LabelCap.StripTags())));
-        if (pawn.story?.Childhood?.TitleCapFor(pawn.gender) is { Length: > 0 } childhood) facts.Add("grew up as " + childhood.StripTags());
-        if (pawn.story?.Adulthood?.TitleCapFor(pawn.gender) is { Length: > 0 } adulthood) facts.Add("then " + adulthood.StripTags());
-        if (pawn.Faction is { } faction) facts.Add(pawn.Faction == Faction.OfPlayer ? $"{pawn.KindLabel} of {faction.Name}" : $"a {pawn.KindLabel} from {faction.Name}");
-        text.AppendJoin("; ", facts).Append(".\n");
-        return text.ToString();
+        if (pawn.story?.traits?.allTraits is { Count: > 0 } traits) facts.Add(string.Join(p.ListSeparator, traits.Select(t => t.LabelCap.StripTags())));
+        if (pawn.story?.Childhood?.TitleCapFor(pawn.gender) is { Length: > 0 } childhood) facts.Add(Frame("RWAI_ConvCardGrewUp", "grew up as {0}", childhood.StripTags()));
+        if (pawn.story?.Adulthood?.TitleCapFor(pawn.gender) is { Length: > 0 } adulthood) facts.Add(Frame("RWAI_ConvCardThen", "then {0}", adulthood.StripTags()));
+        if (pawn.Faction is { } faction)
+        {
+            facts.Add(pawn.Faction == Faction.OfPlayer
+                ? Frame("RWAI_ConvCardOf", "{0} of {1}", pawn.KindLabel, faction.Name)
+                : Frame("RWAI_ConvCardFrom", "a {0} from {1}", pawn.KindLabel, faction.Name));
+        }
+        return Frame("RWAI_ConvLabeled", "{0}: {1}", pawn.LabelShort, string.Join(p.ClauseSeparator, facts)) + p.FullStop + "\n";
     }
+
+    // A keyed frame filled in: the active language's when it takes the English one's placeholders, else the English.
+    public static string Frame(string key, string english, params object[] args) => TextFrame.Format(KeyedText.Frame(key, english), args);
 
     // The card a job voices the pawn with: its profile when it has one, else the thin card (and the pawn is offered to
     // the profile backlog as dealt with).
@@ -180,24 +254,33 @@ internal static class SituationReader
         return [.. session.Projection.EventsForPawn(a.thingIDNumber, since, 100).Where(e => theirs.Contains(e.Seq)).Take(SharedEvents).Select(e => e.Seq)];
     }
 
-    // One line for a shared event, from its payload, with the names as they read now.
+    // One line for a shared event, from its payload, with the names as they read now, in the game's language: the
+    // game's "ago" and its list with "and", the interaction def's label, and the RWAI_ConvEvent* frames.
     public static string? Describe(StoredEvent stored, long nowTick)
     {
-        var ago = GameTime.Ago(nowTick - stored.Tick);
+        var ago = "TimeAgo".Translate(((int)Math.Clamp(nowTick - stored.Tick, 0, int.MaxValue)).ToStringTicksToPeriodVague()).Resolve();
         string? what = stored.DecodePayload() switch
         {
-            EventPayload.Conversation c => $"{Names(c.Speakers)} talked ({c.Def ?? c.Trigger})" + (c.Lines.Count > 0 ? $": \"{GameNames.Render(c.Lines[0].Text)}\"" : ""),
-            EventPayload.Interaction i => i.Recipient is { } r ? $"{i.Initiator.Name} and {r.Name}: {i.Label}" : $"{i.Initiator.Name}: {i.Label}",
-            EventPayload.Death d => $"{d.Pawn.Name} died" + (d.Cause is null ? "" : $" ({d.Cause})"),
-            EventPayload.Downed d => $"{d.Pawn.Name} went down" + (d.Cause is null ? "" : $" ({d.Cause})"),
-            EventPayload.MentalState m => $"{m.Pawn.Name}: {m.Label}",
+            EventPayload.Conversation c => Talked(c),
+            EventPayload.Interaction i => Frame("RWAI_ConvLabeled", "{0}: {1}", i.Recipient is { } r ? Names([i.Initiator, r]) : i.Initiator.Name, i.Label),
+            EventPayload.Death d => d.Cause is null ? Frame("RWAI_ConvEventDied", "{0} died", d.Pawn.Name) : Frame("RWAI_ConvEventDiedOf", "{0} died ({1})", d.Pawn.Name, d.Cause),
+            EventPayload.Downed d => d.Cause is null ? Frame("RWAI_ConvEventDowned", "{0} went down", d.Pawn.Name) : Frame("RWAI_ConvEventDownedBy", "{0} went down ({1})", d.Pawn.Name, d.Cause),
+            EventPayload.MentalState m => Frame("RWAI_ConvLabeled", "{0}: {1}", m.Pawn.Name, m.Label),
             EventPayload.Incident i => i.LetterLabel ?? i.Label,
-            EventPayload.Tale t => $"{t.Label}: {Names(t.Pawns)}",
+            EventPayload.Tale t => Frame("RWAI_ConvLabeled", "{0}: {1}", t.Label, Names(t.Pawns)),
             EventPayload.Letter l => l.Label,
             _ => null,
         };
-        return what is null ? null : $"{ago}: {what}";
+        return what is null ? null : Frame("RWAI_ConvLabeled", "{0}: {1}", ago.CapitalizeFirst(), what);
     }
 
-    private static string Names(IEnumerable<PawnRef> pawns) => string.Join(" and ", pawns.Select(p => p.Name));
+    private static string Talked(EventPayload.Conversation c)
+    {
+        var label = (c.Def is null ? null : DefDatabase<InteractionDef>.GetNamedSilentFail(c.Def)?.label) ?? c.Def ?? c.Trigger;
+        return c.Lines.Count > 0
+            ? Frame("RWAI_ConvEventTalkedSaid", "{0} talked ({1}): \"{2}\"", Names(c.Speakers), label, GameNames.Render(c.Lines[0].Text))
+            : Frame("RWAI_ConvEventTalked", "{0} talked ({1})", Names(c.Speakers), label);
+    }
+
+    private static string Names(IEnumerable<PawnRef> pawns) => pawns.Select(p => p.Name).ToCommaList(useAnd: true);
 }

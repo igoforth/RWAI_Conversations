@@ -11,4 +11,59 @@
     <RWAI_Conversations_RateHigh>Yüksek</RWAI_Conversations_RateHigh>
     <RWAI_Conversations_StatusOn>Koloniler konuşuyor, oran: {0}</RWAI_Conversations_StatusOn>
     <RWAI_Conversations_StatusOff>Koloni sakinleri konuşmaz</RWAI_Conversations_StatusOff>
+    <RWAI_ConvNight>Gece</RWAI_ConvNight>
+    <RWAI_ConvEarlyMorning>Sabahın erken saatlerinde</RWAI_ConvEarlyMorning>
+    <RWAI_ConvMorning>Sabah</RWAI_ConvMorning>
+    <RWAI_ConvMidday>Öğle saatlerinde</RWAI_ConvMidday>
+    <RWAI_ConvAfternoon>Öğleden sonra</RWAI_ConvAfternoon>
+    <RWAI_ConvEvening>Akşam üstü</RWAI_ConvEvening>
+    <RWAI_ConvWhen>{0}.</RWAI_ConvWhen>
+    <RWAI_ConvWhenSeason>{1} mevsiminde {0}.</RWAI_ConvWhenSeason>
+    <RWAI_ConvWhenWeather>{0}, {1}.</RWAI_ConvWhenWeather>
+    <RWAI_ConvWhenSeasonWeather>{1} mevsiminde {0}, hava {2}.</RWAI_ConvWhenSeasonWeather>
+    <RWAI_ConvOutdoors>Dışarıda.</RWAI_ConvOutdoors>
+    <RWAI_ConvOutdoorsAt>{0} konumunda, dışarıda.</RWAI_ConvOutdoorsAt>
+    <RWAI_ConvRoom>{0}.</RWAI_ConvRoom>
+    <RWAI_ConvRoomOf>{1} kolonisinin {0} alanı.</RWAI_ConvRoomOf>
+    <RWAI_ConvIndoorsAt>{0} kolonisinde, kapalı alanda.</RWAI_ConvIndoorsAt>
+    <RWAI_ConvMentalState>{0}, bir {1} durumu yaşıyor.</RWAI_ConvMentalState>
+    <RWAI_ConvDrafted>{0} savaşa çağrıldı.</RWAI_ConvDrafted>
+    <RWAI_ConvDoing>{0}, {1} işini yapıyor.</RWAI_ConvDoing>
+    <RWAI_ConvMood>{0} {1} durumda.</RWAI_ConvMood>
+    <RWAI_ConvMoodThoughts>{0} {1}: {2}.</RWAI_ConvMoodThoughts>
+    <RWAI_ConvConditions>{0} kişisinin şu rahatsızlıkları var: {1}.</RWAI_ConvConditions>
+    <RWAI_ConvMoodBreaking>cinnet geçirmeye çok yakın</RWAI_ConvMoodBreaking>
+    <RWAI_ConvMoodStressed>stresli</RWAI_ConvMoodStressed>
+    <RWAI_ConvMoodOnEdge>gergin</RWAI_ConvMoodOnEdge>
+    <RWAI_ConvMoodSteady>dengeli</RWAI_ConvMoodSteady>
+    <RWAI_ConvMoodContent>memnun</RWAI_ConvMoodContent>
+    <RWAI_ConvMoodHappy>mutlu</RWAI_ConvMoodHappy>
+    <RWAI_ConvOpinionHates>nefret ediyor</RWAI_ConvOpinionHates>
+    <RWAI_ConvOpinionDislikes>sevmiyor</RWAI_ConvOpinionDislikes>
+    <RWAI_ConvOpinionCool>mesafeli</RWAI_ConvOpinionCool>
+    <RWAI_ConvOpinionNeutral>nötr</RWAI_ConvOpinionNeutral>
+    <RWAI_ConvOpinionWarm>sıcak</RWAI_ConvOpinionWarm>
+    <RWAI_ConvOpinionFriend>arkadaşı</RWAI_ConvOpinionFriend>
+    <RWAI_ConvOpinionClose>yakın</RWAI_ConvOpinionClose>
+    <RWAI_ConvStance>{0}, {1} hakkında: {2} (düşünce {3})</RWAI_ConvStance>
+    <RWAI_ConvGetsOn>kolayca anlaşır</RWAI_ConvGetsOn>
+    <RWAI_ConvGrates>{0} kişisini gıcık ediyor</RWAI_ConvGrates>
+    <RWAI_ConvFondMemory>güzel anı: {0}</RWAI_ConvFondMemory>
+    <RWAI_ConvSoreMemory>can sıkan hafıza: {0}</RWAI_ConvSoreMemory>
+    <RWAI_ConvComma>,</RWAI_ConvComma>
+    <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
+    <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
+    <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvNearby>yakınlarda</RWAI_ConvNearby>
+    <RWAI_ConvCardAge>{0} yaşında</RWAI_ConvCardAge>
+    <RWAI_ConvCardGrewUp>{0} olarak büyüdü</RWAI_ConvCardGrewUp>
+    <RWAI_ConvCardThen>sonra {0}</RWAI_ConvCardThen>
+    <RWAI_ConvCardOf>{1} grubunun {0} kişisi</RWAI_ConvCardOf>
+    <RWAI_ConvCardFrom>{1} grubundan bir {0}</RWAI_ConvCardFrom>
+    <RWAI_ConvEventTalked>{0} konuştu ({1})</RWAI_ConvEventTalked>
+    <RWAI_ConvEventTalkedSaid>{0} konuştu ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
+    <RWAI_ConvEventDied>{0} öldü</RWAI_ConvEventDied>
+    <RWAI_ConvEventDiedOf>{0} öldü ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventDowned>{0} yere serildi</RWAI_ConvEventDowned>
+    <RWAI_ConvEventDownedBy>{0} iş göremez hale geldi ({1})</RWAI_ConvEventDownedBy>
 </LanguageData>

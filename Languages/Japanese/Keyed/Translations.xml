@@ -11,4 +11,59 @@
     <RWAI_Conversations_RateHigh>高</RWAI_Conversations_RateHigh>
     <RWAI_Conversations_StatusOn>入植者の会話頻度: {0}</RWAI_Conversations_StatusOn>
     <RWAI_Conversations_StatusOff>入植者は話さない</RWAI_Conversations_StatusOff>
+    <RWAI_ConvNight>夜</RWAI_ConvNight>
+    <RWAI_ConvEarlyMorning>早朝</RWAI_ConvEarlyMorning>
+    <RWAI_ConvMorning>午前の</RWAI_ConvMorning>
+    <RWAI_ConvMidday>昼頃</RWAI_ConvMidday>
+    <RWAI_ConvAfternoon>午後、</RWAI_ConvAfternoon>
+    <RWAI_ConvEvening>夕方、</RWAI_ConvEvening>
+    <RWAI_ConvWhen>{0}。</RWAI_ConvWhen>
+    <RWAI_ConvWhenSeason>{1}の{0}。</RWAI_ConvWhenSeason>
+    <RWAI_ConvWhenWeather>{0}、天候は{1}。</RWAI_ConvWhenWeather>
+    <RWAI_ConvWhenSeasonWeather>{1}の{0}、{2}。</RWAI_ConvWhenSeasonWeather>
+    <RWAI_ConvOutdoors>屋外。</RWAI_ConvOutdoors>
+    <RWAI_ConvOutdoorsAt>{0}の屋外。</RWAI_ConvOutdoorsAt>
+    <RWAI_ConvRoom>{0}にて。</RWAI_ConvRoom>
+    <RWAI_ConvRoomOf>{1}の{0}。</RWAI_ConvRoomOf>
+    <RWAI_ConvIndoorsAt>{0}の屋内。</RWAI_ConvIndoorsAt>
+    <RWAI_ConvMentalState>{0}は{1}を起こしています。</RWAI_ConvMentalState>
+    <RWAI_ConvDrafted>{0}は徴兵されています。</RWAI_ConvDrafted>
+    <RWAI_ConvDoing>{0}：{1}。</RWAI_ConvDoing>
+    <RWAI_ConvMood>{0}の気分は{1}です。</RWAI_ConvMood>
+    <RWAI_ConvMoodThoughts>{0}の様子は{1}：{2}。</RWAI_ConvMoodThoughts>
+    <RWAI_ConvConditions>{0}の健康状態：{1}。</RWAI_ConvConditions>
+    <RWAI_ConvMoodBreaking>精神崩壊寸前</RWAI_ConvMoodBreaking>
+    <RWAI_ConvMoodStressed>強いストレスを感じている</RWAI_ConvMoodStressed>
+    <RWAI_ConvMoodOnEdge>ピリピリしている</RWAI_ConvMoodOnEdge>
+    <RWAI_ConvMoodSteady>安定</RWAI_ConvMoodSteady>
+    <RWAI_ConvMoodContent>満足している</RWAI_ConvMoodContent>
+    <RWAI_ConvMoodHappy>とても良い</RWAI_ConvMoodHappy>
+    <RWAI_ConvOpinionHates>強い憎しみ</RWAI_ConvOpinionHates>
+    <RWAI_ConvOpinionDislikes>嫌っている</RWAI_ConvOpinionDislikes>
+    <RWAI_ConvOpinionCool>少し冷ややか</RWAI_ConvOpinionCool>
+    <RWAI_ConvOpinionNeutral>中立</RWAI_ConvOpinionNeutral>
+    <RWAI_ConvOpinionWarm>好意的</RWAI_ConvOpinionWarm>
+    <RWAI_ConvOpinionFriend>友達</RWAI_ConvOpinionFriend>
+    <RWAI_ConvOpinionClose>親友</RWAI_ConvOpinionClose>
+    <RWAI_ConvStance>{0}の{1}に対する評価: {2} (心情 {3})</RWAI_ConvStance>
+    <RWAI_ConvGetsOn>気が合う</RWAI_ConvGetsOn>
+    <RWAI_ConvGrates>存在するだけで{0}にいら立ちと不快感を与える</RWAI_ConvGrates>
+    <RWAI_ConvFondMemory>良い思い出: {0}</RWAI_ConvFondMemory>
+    <RWAI_ConvSoreMemory>辛い記憶：{0}</RWAI_ConvSoreMemory>
+    <RWAI_ConvComma>、</RWAI_ConvComma>
+    <RWAI_ConvSemicolon>；</RWAI_ConvSemicolon>
+    <RWAI_ConvFullStop>。</RWAI_ConvFullStop>
+    <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvNearby>近くにたたずんでいる</RWAI_ConvNearby>
+    <RWAI_ConvCardAge>樹齢{0}年</RWAI_ConvCardAge>
+    <RWAI_ConvCardGrewUp>{0}として育った</RWAI_ConvCardGrewUp>
+    <RWAI_ConvCardThen>その後{0}</RWAI_ConvCardThen>
+    <RWAI_ConvCardOf>{1}の{0}</RWAI_ConvCardOf>
+    <RWAI_ConvCardFrom>{1}の{0}</RWAI_ConvCardFrom>
+    <RWAI_ConvEventTalked>{0}が話しました（{1}）</RWAI_ConvEventTalked>
+    <RWAI_ConvEventTalkedSaid>{0}は会話した（{1}）：「{2}」</RWAI_ConvEventTalkedSaid>
+    <RWAI_ConvEventDied>{0}が死亡した</RWAI_ConvEventDied>
+    <RWAI_ConvEventDiedOf>{0}が死亡しました（原因: {1}）</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventDowned>{0}が倒れました</RWAI_ConvEventDowned>
+    <RWAI_ConvEventDownedBy>{0}が倒れました（{1}）</RWAI_ConvEventDownedBy>
 </LanguageData>

@@ -11,4 +11,59 @@
     <RWAI_Conversations_RateHigh>Magas</RWAI_Conversations_RateHigh>
     <RWAI_Conversations_StatusOn>Telepesek beszélgetnek, gyakoriság: {0}</RWAI_Conversations_StatusOn>
     <RWAI_Conversations_StatusOff>A telepesek nem beszélnek</RWAI_Conversations_StatusOff>
+    <RWAI_ConvNight>Éjszaka</RWAI_ConvNight>
+    <RWAI_ConvEarlyMorning>Kora reggel</RWAI_ConvEarlyMorning>
+    <RWAI_ConvMorning>Délelőtt</RWAI_ConvMorning>
+    <RWAI_ConvMidday>Dél körül</RWAI_ConvMidday>
+    <RWAI_ConvAfternoon>Délután</RWAI_ConvAfternoon>
+    <RWAI_ConvEvening>Este</RWAI_ConvEvening>
+    <RWAI_ConvWhen>{0} van.</RWAI_ConvWhen>
+    <RWAI_ConvWhenSeason>{0} van, a évszak: {1}.</RWAI_ConvWhenSeason>
+    <RWAI_ConvWhenWeather>{0}, {1}.</RWAI_ConvWhenWeather>
+    <RWAI_ConvWhenSeasonWeather>{0} {1} évszakban, {2}.</RWAI_ConvWhenSeasonWeather>
+    <RWAI_ConvOutdoors>A szabadban.</RWAI_ConvOutdoors>
+    <RWAI_ConvOutdoorsAt>A szabadban itt: {0}.</RWAI_ConvOutdoorsAt>
+    <RWAI_ConvRoom>A(z) {0}.</RWAI_ConvRoom>
+    <RWAI_ConvRoomOf>{1} {0} nevű helyisége.</RWAI_ConvRoomOf>
+    <RWAI_ConvIndoorsAt>Beltérben, {0} területén.</RWAI_ConvIndoorsAt>
+    <RWAI_ConvMentalState>{0} éppen a következőt éli át: {1}.</RWAI_ConvMentalState>
+    <RWAI_ConvDrafted>{0} harckészültségben van.</RWAI_ConvDrafted>
+    <RWAI_ConvDoing>{0} éppen a következőt csinálja: {1}.</RWAI_ConvDoing>
+    <RWAI_ConvMood>{0} hangulata: {1}.</RWAI_ConvMood>
+    <RWAI_ConvMoodThoughts>{0} hangulata {1}: {2}.</RWAI_ConvMoodThoughts>
+    <RWAI_ConvConditions>{0} sérülései/betegségei: {1}.</RWAI_ConvConditions>
+    <RWAI_ConvMoodBreaking>az összeomlás szélén áll</RWAI_ConvMoodBreaking>
+    <RWAI_ConvMoodStressed>feszült</RWAI_ConvMoodStressed>
+    <RWAI_ConvMoodOnEdge>pattanásig feszült</RWAI_ConvMoodOnEdge>
+    <RWAI_ConvMoodSteady>kiegyensúlyozott</RWAI_ConvMoodSteady>
+    <RWAI_ConvMoodContent>elégedett</RWAI_ConvMoodContent>
+    <RWAI_ConvMoodHappy>boldog</RWAI_ConvMoodHappy>
+    <RWAI_ConvOpinionHates>utálja</RWAI_ConvOpinionHates>
+    <RWAI_ConvOpinionDislikes>nem kedveli</RWAI_ConvOpinionDislikes>
+    <RWAI_ConvOpinionCool>hűvös</RWAI_ConvOpinionCool>
+    <RWAI_ConvOpinionNeutral>semleges</RWAI_ConvOpinionNeutral>
+    <RWAI_ConvOpinionWarm>meleg</RWAI_ConvOpinionWarm>
+    <RWAI_ConvOpinionFriend>barát</RWAI_ConvOpinionFriend>
+    <RWAI_ConvOpinionClose>közeli</RWAI_ConvOpinionClose>
+    <RWAI_ConvStance>{0} véleménye erről: {1}: {2} (vélemény: {3})</RWAI_ConvStance>
+    <RWAI_ConvGetsOn>könnyen kijön</RWAI_ConvGetsOn>
+    <RWAI_ConvGrates>idegesíti {0}-t</RWAI_ConvGrates>
+    <RWAI_ConvFondMemory>kedves emlék: {0}</RWAI_ConvFondMemory>
+    <RWAI_ConvSoreMemory>fájó emlék: {0}</RWAI_ConvSoreMemory>
+    <RWAI_ConvComma>,</RWAI_ConvComma>
+    <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
+    <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
+    <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvNearby>a közelben</RWAI_ConvNearby>
+    <RWAI_ConvCardAge>{0} éves</RWAI_ConvCardAge>
+    <RWAI_ConvCardGrewUp>gyerekkora: {0}</RWAI_ConvCardGrewUp>
+    <RWAI_ConvCardThen>majd {0}</RWAI_ConvCardThen>
+    <RWAI_ConvCardOf>{1} {0}ja</RWAI_ConvCardOf>
+    <RWAI_ConvCardFrom>egy {0} a következőtől: {1}</RWAI_ConvCardFrom>
+    <RWAI_ConvEventTalked>{0} beszélgetett ({1})</RWAI_ConvEventTalked>
+    <RWAI_ConvEventTalkedSaid>{0} beszélgettek ({1}): „{2}”</RWAI_ConvEventTalkedSaid>
+    <RWAI_ConvEventDied>{0} meghalt</RWAI_ConvEventDied>
+    <RWAI_ConvEventDiedOf>{0} meghalt ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventDowned>{0} cselekvőképtelenné vált</RWAI_ConvEventDowned>
+    <RWAI_ConvEventDownedBy>{0} cselekvőképtelenné vált ({1})</RWAI_ConvEventDownedBy>
 </LanguageData>

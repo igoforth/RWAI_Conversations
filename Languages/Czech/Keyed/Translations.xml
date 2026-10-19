@@ -11,4 +11,59 @@
     <RWAI_Conversations_RateHigh>Vysoká</RWAI_Conversations_RateHigh>
     <RWAI_Conversations_StatusOn>Rozhovory kolonistů, frekvence {0}</RWAI_Conversations_StatusOn>
     <RWAI_Conversations_StatusOff>Kolonisté nemluví</RWAI_Conversations_StatusOff>
+    <RWAI_ConvNight>V noci</RWAI_ConvNight>
+    <RWAI_ConvEarlyMorning>Brzo ráno</RWAI_ConvEarlyMorning>
+    <RWAI_ConvMorning>Ráno</RWAI_ConvMorning>
+    <RWAI_ConvMidday>Kolem poledne</RWAI_ConvMidday>
+    <RWAI_ConvAfternoon>Odpoledne</RWAI_ConvAfternoon>
+    <RWAI_ConvEvening>Večer</RWAI_ConvEvening>
+    <RWAI_ConvWhen>Je {0}.</RWAI_ConvWhen>
+    <RWAI_ConvWhenSeason>{0} v období {1}.</RWAI_ConvWhenSeason>
+    <RWAI_ConvWhenWeather>{0}, {1}.</RWAI_ConvWhenWeather>
+    <RWAI_ConvWhenSeasonWeather>{0} v období {1}, {2}.</RWAI_ConvWhenSeasonWeather>
+    <RWAI_ConvOutdoors>Venku.</RWAI_ConvOutdoors>
+    <RWAI_ConvOutdoorsAt>Venku v {0}.</RWAI_ConvOutdoorsAt>
+    <RWAI_ConvRoom>Místnost typu {0}.</RWAI_ConvRoom>
+    <RWAI_ConvRoomOf>{0} osady {1}.</RWAI_ConvRoomOf>
+    <RWAI_ConvIndoorsAt>Vnitřní prostory v osadě {0}.</RWAI_ConvIndoorsAt>
+    <RWAI_ConvMentalState>{0} má psychické zhroucení: {1}.</RWAI_ConvMentalState>
+    <RWAI_ConvDrafted>{0} má bojovou pohotovost.</RWAI_ConvDrafted>
+    <RWAI_ConvDoing>{0} právě robí toto: {1}.</RWAI_ConvDoing>
+    <RWAI_ConvMood>Postava {0} má mood: {1}.</RWAI_ConvMood>
+    <RWAI_ConvMoodThoughts>{0} je {1}: {2}.</RWAI_ConvMoodThoughts>
+    <RWAI_ConvConditions>{0} má {1}.</RWAI_ConvConditions>
+    <RWAI_ConvMoodBreaking>na pokraji zhroucení</RWAI_ConvMoodBreaking>
+    <RWAI_ConvMoodStressed>ve velkém stresu</RWAI_ConvMoodStressed>
+    <RWAI_ConvMoodOnEdge>na hraně</RWAI_ConvMoodOnEdge>
+    <RWAI_ConvMoodSteady>vyrovnaná</RWAI_ConvMoodSteady>
+    <RWAI_ConvMoodContent>spokojený</RWAI_ConvMoodContent>
+    <RWAI_ConvMoodHappy>šťastný</RWAI_ConvMoodHappy>
+    <RWAI_ConvOpinionHates>silně nenávidí</RWAI_ConvOpinionHates>
+    <RWAI_ConvOpinionDislikes>nemá rád(a)</RWAI_ConvOpinionDislikes>
+    <RWAI_ConvOpinionCool>chladný</RWAI_ConvOpinionCool>
+    <RWAI_ConvOpinionNeutral>neutrální</RWAI_ConvOpinionNeutral>
+    <RWAI_ConvOpinionWarm>vřelý</RWAI_ConvOpinionWarm>
+    <RWAI_ConvOpinionFriend>přítel</RWAI_ConvOpinionFriend>
+    <RWAI_ConvOpinionClose>blízký přítel</RWAI_ConvOpinionClose>
+    <RWAI_ConvStance>{0} o postavě {1}: {2} (vztah {3})</RWAI_ConvStance>
+    <RWAI_ConvGetsOn>si snadno rozumí</RWAI_ConvGetsOn>
+    <RWAI_ConvGrates>jde postavě {0} na nervy</RWAI_ConvGrates>
+    <RWAI_ConvFondMemory>vřelá vzpomínka: {0}</RWAI_ConvFondMemory>
+    <RWAI_ConvSoreMemory>bolestivá vzpomínka: {0}</RWAI_ConvSoreMemory>
+    <RWAI_ConvComma>,</RWAI_ConvComma>
+    <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
+    <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
+    <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvNearby>poblíž</RWAI_ConvNearby>
+    <RWAI_ConvCardAge>Věk: {0} let</RWAI_ConvCardAge>
+    <RWAI_ConvCardGrewUp>vyrůstal jako {0}</RWAI_ConvCardGrewUp>
+    <RWAI_ConvCardThen>poté {0}</RWAI_ConvCardThen>
+    <RWAI_ConvCardOf>{0} frakce {1}</RWAI_ConvCardOf>
+    <RWAI_ConvCardFrom>{0} z frakce {1}</RWAI_ConvCardFrom>
+    <RWAI_ConvEventTalked>{0} probírali ({1})</RWAI_ConvEventTalked>
+    <RWAI_ConvEventTalkedSaid>{0} spolu mluvili ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
+    <RWAI_ConvEventDied>Postava {0} zemřela</RWAI_ConvEventDied>
+    <RWAI_ConvEventDiedOf>Postava {0} zemřela ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventDowned>Postava {0} byla neschopná pohybu</RWAI_ConvEventDowned>
+    <RWAI_ConvEventDownedBy>Postava {0} byla neschopna pohybu ({1})</RWAI_ConvEventDownedBy>
 </LanguageData>

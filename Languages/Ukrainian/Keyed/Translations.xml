@@ -11,4 +11,59 @@
     <RWAI_Conversations_RateHigh>Високий</RWAI_Conversations_RateHigh>
     <RWAI_Conversations_StatusOn>Розмови поселенців, частота {0}</RWAI_Conversations_StatusOn>
     <RWAI_Conversations_StatusOff>Поселенці не розмовляють</RWAI_Conversations_StatusOff>
+    <RWAI_ConvNight>Уночі</RWAI_ConvNight>
+    <RWAI_ConvEarlyMorning>Рано-вранці</RWAI_ConvEarlyMorning>
+    <RWAI_ConvMorning>Уранці</RWAI_ConvMorning>
+    <RWAI_ConvMidday>Опівдні</RWAI_ConvMidday>
+    <RWAI_ConvAfternoon>Удень</RWAI_ConvAfternoon>
+    <RWAI_ConvEvening>Увечері</RWAI_ConvEvening>
+    <RWAI_ConvWhen>{0}.</RWAI_ConvWhen>
+    <RWAI_ConvWhenSeason>{0}, {1}.</RWAI_ConvWhenSeason>
+    <RWAI_ConvWhenWeather>{0}, {1}.</RWAI_ConvWhenWeather>
+    <RWAI_ConvWhenSeasonWeather>{0} впродовж {1}, {2}.</RWAI_ConvWhenSeasonWeather>
+    <RWAI_ConvOutdoors>На вулиці.</RWAI_ConvOutdoors>
+    <RWAI_ConvOutdoorsAt>На вулиці в поселенні {0}.</RWAI_ConvOutdoorsAt>
+    <RWAI_ConvRoom>{0}.</RWAI_ConvRoom>
+    <RWAI_ConvRoomOf>{0} поселення {1}.</RWAI_ConvRoomOf>
+    <RWAI_ConvIndoorsAt>У приміщенні в {0}.</RWAI_ConvIndoorsAt>
+    <RWAI_ConvMentalState>{0} у стані «{1}».</RWAI_ConvMentalState>
+    <RWAI_ConvDrafted>{0} призов(ана) до бою.</RWAI_ConvDrafted>
+    <RWAI_ConvDoing>{0} — {1}.</RWAI_ConvDoing>
+    <RWAI_ConvMood>{0} — {1}.</RWAI_ConvMood>
+    <RWAI_ConvMoodThoughts>{0} — {1}: {2}.</RWAI_ConvMoodThoughts>
+    <RWAI_ConvConditions>{0} має такі поранення чи хвороби: {1}.</RWAI_ConvConditions>
+    <RWAI_ConvMoodBreaking>на межі нервового зриву</RWAI_ConvMoodBreaking>
+    <RWAI_ConvMoodStressed>під великим стресом</RWAI_ConvMoodStressed>
+    <RWAI_ConvMoodOnEdge>на межі</RWAI_ConvMoodOnEdge>
+    <RWAI_ConvMoodSteady>стабільний</RWAI_ConvMoodSteady>
+    <RWAI_ConvMoodContent>задоволений</RWAI_ConvMoodContent>
+    <RWAI_ConvMoodHappy>щасливий</RWAI_ConvMoodHappy>
+    <RWAI_ConvOpinionHates>ненавидить</RWAI_ConvOpinionHates>
+    <RWAI_ConvOpinionDislikes>недолюблює</RWAI_ConvOpinionDislikes>
+    <RWAI_ConvOpinionCool>прохолодно</RWAI_ConvOpinionCool>
+    <RWAI_ConvOpinionNeutral>нейтрально</RWAI_ConvOpinionNeutral>
+    <RWAI_ConvOpinionWarm>тепле</RWAI_ConvOpinionWarm>
+    <RWAI_ConvOpinionFriend>друг</RWAI_ConvOpinionFriend>
+    <RWAI_ConvOpinionClose>близький друг</RWAI_ConvOpinionClose>
+    <RWAI_ConvStance>{0} про {1}: {2} (думка {3})</RWAI_ConvStance>
+    <RWAI_ConvGetsOn>легко знаходить спільну мову</RWAI_ConvGetsOn>
+    <RWAI_ConvGrates>дратує {0}</RWAI_ConvGrates>
+    <RWAI_ConvFondMemory>теплий спогад: {0}</RWAI_ConvFondMemory>
+    <RWAI_ConvSoreMemory>Болісний спогад: {0}</RWAI_ConvSoreMemory>
+    <RWAI_ConvComma>,</RWAI_ConvComma>
+    <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
+    <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
+    <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvNearby>поруч</RWAI_ConvNearby>
+    <RWAI_ConvCardAge>віком {0} років</RWAI_ConvCardAge>
+    <RWAI_ConvCardGrewUp>зростання: {0}</RWAI_ConvCardGrewUp>
+    <RWAI_ConvCardThen>потім {0}</RWAI_ConvCardThen>
+    <RWAI_ConvCardOf>{0} поселення {1}</RWAI_ConvCardOf>
+    <RWAI_ConvCardFrom>{0} з faction {1}</RWAI_ConvCardFrom>
+    <RWAI_ConvEventTalked>{0} спілкувалися ({1})</RWAI_ConvEventTalked>
+    <RWAI_ConvEventTalkedSaid>{0} говорили ({1}): «{2}»</RWAI_ConvEventTalkedSaid>
+    <RWAI_ConvEventDied>{0} помер(ла)</RWAI_ConvEventDied>
+    <RWAI_ConvEventDiedOf>{0} помер(ла) ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventDowned>{0} втратив(ла) здатність рухатися</RWAI_ConvEventDowned>
+    <RWAI_ConvEventDownedBy>{0} втратив(ла) спроможність рухатися ({1})</RWAI_ConvEventDownedBy>
 </LanguageData>

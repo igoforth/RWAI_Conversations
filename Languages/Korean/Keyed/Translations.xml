@@ -11,4 +11,59 @@
     <RWAI_Conversations_RateHigh>높음</RWAI_Conversations_RateHigh>
     <RWAI_Conversations_StatusOn>정착민 대화, 빈도 {0}</RWAI_Conversations_StatusOn>
     <RWAI_Conversations_StatusOff>정착민들이 대화를 나누지 않음</RWAI_Conversations_StatusOff>
+    <RWAI_ConvNight>밤</RWAI_ConvNight>
+    <RWAI_ConvEarlyMorning>이른 아침</RWAI_ConvEarlyMorning>
+    <RWAI_ConvMorning>오전</RWAI_ConvMorning>
+    <RWAI_ConvMidday>정오 무렵</RWAI_ConvMidday>
+    <RWAI_ConvAfternoon>오후,</RWAI_ConvAfternoon>
+    <RWAI_ConvEvening>저녁에</RWAI_ConvEvening>
+    <RWAI_ConvWhen>{0}입니다.</RWAI_ConvWhen>
+    <RWAI_ConvWhenSeason>{1}의 {0}.</RWAI_ConvWhenSeason>
+    <RWAI_ConvWhenWeather>{0}, 날씨: {1}.</RWAI_ConvWhenWeather>
+    <RWAI_ConvWhenSeasonWeather>{1} {0}, {2}.</RWAI_ConvWhenSeasonWeather>
+    <RWAI_ConvOutdoors>야외.</RWAI_ConvOutdoors>
+    <RWAI_ConvOutdoorsAt>{0}의 야외에서.</RWAI_ConvOutdoorsAt>
+    <RWAI_ConvRoom>{0}.</RWAI_ConvRoom>
+    <RWAI_ConvRoomOf>{1}의 {0}.</RWAI_ConvRoomOf>
+    <RWAI_ConvIndoorsAt>{0}의 실내에서.</RWAI_ConvIndoorsAt>
+    <RWAI_ConvMentalState>{0}은(는) 현재 {1} 상태입니다.</RWAI_ConvMentalState>
+    <RWAI_ConvDrafted>{0}(이)가 소집되었습니다.</RWAI_ConvDrafted>
+    <RWAI_ConvDoing>{0}(이)가 {1} 중입니다.</RWAI_ConvDoing>
+    <RWAI_ConvMood>{0}(은)는 {1} 상태입니다.</RWAI_ConvMood>
+    <RWAI_ConvMoodThoughts>{0}(은)는 {1} 상태입니다: {2}.</RWAI_ConvMoodThoughts>
+    <RWAI_ConvConditions>{0}에게 {1} 상태가 있습니다.</RWAI_ConvConditions>
+    <RWAI_ConvMoodBreaking>정신 붕괴 직전</RWAI_ConvMoodBreaking>
+    <RWAI_ConvMoodStressed>심각한 스트레스를 받는 중</RWAI_ConvMoodStressed>
+    <RWAI_ConvMoodOnEdge>벼랑 끝에 선 듯한</RWAI_ConvMoodOnEdge>
+    <RWAI_ConvMoodSteady>평온함</RWAI_ConvMoodSteady>
+    <RWAI_ConvMoodContent>만족스러운</RWAI_ConvMoodContent>
+    <RWAI_ConvMoodHappy>행복함</RWAI_ConvMoodHappy>
+    <RWAI_ConvOpinionHates>증오함</RWAI_ConvOpinionHates>
+    <RWAI_ConvOpinionDislikes>싫어함</RWAI_ConvOpinionDislikes>
+    <RWAI_ConvOpinionCool>서먹함</RWAI_ConvOpinionCool>
+    <RWAI_ConvOpinionNeutral>중립적임</RWAI_ConvOpinionNeutral>
+    <RWAI_ConvOpinionWarm>따뜻함</RWAI_ConvOpinionWarm>
+    <RWAI_ConvOpinionFriend>친구</RWAI_ConvOpinionFriend>
+    <RWAI_ConvOpinionClose>친밀한</RWAI_ConvOpinionClose>
+    <RWAI_ConvStance>{1}에 대한 {0}의 생각: {2} (우호도 {3})</RWAI_ConvStance>
+    <RWAI_ConvGetsOn>쉽게 친해짐</RWAI_ConvGetsOn>
+    <RWAI_ConvGrates>{0}의 신경을 긁음</RWAI_ConvGrates>
+    <RWAI_ConvFondMemory>좋은 기억: {0}</RWAI_ConvFondMemory>
+    <RWAI_ConvSoreMemory>아픈 기억: {0}</RWAI_ConvSoreMemory>
+    <RWAI_ConvComma>,</RWAI_ConvComma>
+    <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
+    <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
+    <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvNearby>근처에 있음</RWAI_ConvNearby>
+    <RWAI_ConvCardAge>{0}세</RWAI_ConvCardAge>
+    <RWAI_ConvCardGrewUp>{0}(으)로 성장함</RWAI_ConvCardGrewUp>
+    <RWAI_ConvCardThen>이후 {0}</RWAI_ConvCardThen>
+    <RWAI_ConvCardOf>{1}의 {0}</RWAI_ConvCardOf>
+    <RWAI_ConvCardFrom>{1} 소속의 {0}</RWAI_ConvCardFrom>
+    <RWAI_ConvEventTalked>{0}이(가) 대화를 나눴습니다 ({1})</RWAI_ConvEventTalked>
+    <RWAI_ConvEventTalkedSaid>{0}이(가) 대화를 나눴습니다 ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
+    <RWAI_ConvEventDied>{0}(이)가 사망했습니다</RWAI_ConvEventDied>
+    <RWAI_ConvEventDiedOf>{0} 사망({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventDowned>{0}(이)가 쓰러졌습니다</RWAI_ConvEventDowned>
+    <RWAI_ConvEventDownedBy>{0}(이)가 무력화됨({1})</RWAI_ConvEventDownedBy>
 </LanguageData>

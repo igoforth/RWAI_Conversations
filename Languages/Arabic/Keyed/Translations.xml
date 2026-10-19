@@ -11,4 +11,59 @@
     <RWAI_Conversations_RateHigh>عالي</RWAI_Conversations_RateHigh>
     <RWAI_Conversations_StatusOn>يتحدث المستوطنون، بمعدل {0}</RWAI_Conversations_StatusOn>
     <RWAI_Conversations_StatusOff>المستعمرون لا يتحدثون</RWAI_Conversations_StatusOff>
+    <RWAI_ConvNight>في الليل</RWAI_ConvNight>
+    <RWAI_ConvEarlyMorning>في الصباح الباكر</RWAI_ConvEarlyMorning>
+    <RWAI_ConvMorning>في الصباح</RWAI_ConvMorning>
+    <RWAI_ConvMidday>في منتصف النهار</RWAI_ConvMidday>
+    <RWAI_ConvAfternoon>في بعد الظهيرة</RWAI_ConvAfternoon>
+    <RWAI_ConvEvening>في المساء،</RWAI_ConvEvening>
+    <RWAI_ConvWhen>الوقت: {0}.</RWAI_ConvWhen>
+    <RWAI_ConvWhenSeason>{0} في {1}.</RWAI_ConvWhenSeason>
+    <RWAI_ConvWhenWeather>{0}، {1}.</RWAI_ConvWhenWeather>
+    <RWAI_ConvWhenSeasonWeather>{0} في {1}، {2}.</RWAI_ConvWhenSeasonWeather>
+    <RWAI_ConvOutdoors>في الهواء الطلق.</RWAI_ConvOutdoors>
+    <RWAI_ConvOutdoorsAt>في الهواء الطلق في {0}.</RWAI_ConvOutdoorsAt>
+    <RWAI_ConvRoom>الـ {0}.</RWAI_ConvRoom>
+    <RWAI_ConvRoomOf>{0} الخاصة بـ {1}.</RWAI_ConvRoomOf>
+    <RWAI_ConvIndoorsAt>في الداخل في {0}.</RWAI_ConvIndoorsAt>
+    <RWAI_ConvMentalState>يدخل {0} في حالة من {1}.</RWAI_ConvMentalState>
+    <RWAI_ConvDrafted>تم تجنيد {0}.</RWAI_ConvDrafted>
+    <RWAI_ConvDoing>{0} يقوم بـ {1}.</RWAI_ConvDoing>
+    <RWAI_ConvMood>{0} في حالة {1}.</RWAI_ConvMood>
+    <RWAI_ConvMoodThoughts>{0} يشعر بـ {1}: {2}.</RWAI_ConvMoodThoughts>
+    <RWAI_ConvConditions>يعاني {0} من {1}.</RWAI_ConvConditions>
+    <RWAI_ConvMoodBreaking>على وشك الانهيار</RWAI_ConvMoodBreaking>
+    <RWAI_ConvMoodStressed>تحت ضغط نفسي شديد</RWAI_ConvMoodStressed>
+    <RWAI_ConvMoodOnEdge>على وشك الانهيار</RWAI_ConvMoodOnEdge>
+    <RWAI_ConvMoodSteady>مستقر</RWAI_ConvMoodSteady>
+    <RWAI_ConvMoodContent>راضي</RWAI_ConvMoodContent>
+    <RWAI_ConvMoodHappy>سعيد</RWAI_ConvMoodHappy>
+    <RWAI_ConvOpinionHates>يكره</RWAI_ConvOpinionHates>
+    <RWAI_ConvOpinionDislikes>لا يستلطف</RWAI_ConvOpinionDislikes>
+    <RWAI_ConvOpinionCool>بارد</RWAI_ConvOpinionCool>
+    <RWAI_ConvOpinionNeutral>محايد</RWAI_ConvOpinionNeutral>
+    <RWAI_ConvOpinionWarm>دافئ</RWAI_ConvOpinionWarm>
+    <RWAI_ConvOpinionFriend>صديق</RWAI_ConvOpinionFriend>
+    <RWAI_ConvOpinionClose>قريب جداً</RWAI_ConvOpinionClose>
+    <RWAI_ConvStance>رأي {0} في {1}: {2} (تقييم الرأي {3})</RWAI_ConvStance>
+    <RWAI_ConvGetsOn>ينسجم بسهولة</RWAI_ConvGetsOn>
+    <RWAI_ConvGrates>يثير إزعاج {0}</RWAI_ConvGrates>
+    <RWAI_ConvFondMemory>ذكرى عزيزة: {0}</RWAI_ConvFondMemory>
+    <RWAI_ConvSoreMemory>ذكرى مؤلمة: {0}</RWAI_ConvSoreMemory>
+    <RWAI_ConvComma>،</RWAI_ConvComma>
+    <RWAI_ConvSemicolon>؛</RWAI_ConvSemicolon>
+    <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
+    <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvNearby>يقف بالقرب</RWAI_ConvNearby>
+    <RWAI_ConvCardAge>عمره {0} سنة</RWAI_ConvCardAge>
+    <RWAI_ConvCardGrewUp>نشأ كـ {0}</RWAI_ConvCardGrewUp>
+    <RWAI_ConvCardThen>ثم {0}</RWAI_ConvCardThen>
+    <RWAI_ConvCardOf>{0} التابع لـ {1}</RWAI_ConvCardOf>
+    <RWAI_ConvCardFrom>{0} من {1}</RWAI_ConvCardFrom>
+    <RWAI_ConvEventTalked>تحدث {0} ({1})</RWAI_ConvEventTalked>
+    <RWAI_ConvEventTalkedSaid>تحدث {0} ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
+    <RWAI_ConvEventDied>توفي {0}</RWAI_ConvEventDied>
+    <RWAI_ConvEventDiedOf>مات {0} ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventDowned>سقط {0} عاجزًا عن الحركة</RWAI_ConvEventDowned>
+    <RWAI_ConvEventDownedBy>عَجَزَ {0} عَنِ الحَرَكَةِ ({1})</RWAI_ConvEventDownedBy>
 </LanguageData>

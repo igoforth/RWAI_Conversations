@@ -11,4 +11,59 @@
     <RWAI_Conversations_RateHigh>高</RWAI_Conversations_RateHigh>
     <RWAI_Conversations_StatusOn>殖民者對話率 {0}</RWAI_Conversations_StatusOn>
     <RWAI_Conversations_StatusOff>殖民者不會交談</RWAI_Conversations_StatusOff>
+    <RWAI_ConvNight>夜晚</RWAI_ConvNight>
+    <RWAI_ConvEarlyMorning>清晨</RWAI_ConvEarlyMorning>
+    <RWAI_ConvMorning>早晨</RWAI_ConvMorning>
+    <RWAI_ConvMidday>正午時分</RWAI_ConvMidday>
+    <RWAI_ConvAfternoon>下午</RWAI_ConvAfternoon>
+    <RWAI_ConvEvening>傍晚</RWAI_ConvEvening>
+    <RWAI_ConvWhen>{0}。</RWAI_ConvWhen>
+    <RWAI_ConvWhenSeason>{1}的{0}。</RWAI_ConvWhenSeason>
+    <RWAI_ConvWhenWeather>{0}，{1}。</RWAI_ConvWhenWeather>
+    <RWAI_ConvWhenSeasonWeather>{1}的{0}，{2}。</RWAI_ConvWhenSeasonWeather>
+    <RWAI_ConvOutdoors>戶外。</RWAI_ConvOutdoors>
+    <RWAI_ConvOutdoorsAt>在 {0} 的戶外。</RWAI_ConvOutdoorsAt>
+    <RWAI_ConvRoom>{0}。</RWAI_ConvRoom>
+    <RWAI_ConvRoomOf>{1}的{0}。</RWAI_ConvRoomOf>
+    <RWAI_ConvIndoorsAt>位於{0}的室內。</RWAI_ConvIndoorsAt>
+    <RWAI_ConvMentalState>{0}正處於{1}狀態。</RWAI_ConvMentalState>
+    <RWAI_ConvDrafted>{0}已被徵召。</RWAI_ConvDrafted>
+    <RWAI_ConvDoing>{0}：{1}。</RWAI_ConvDoing>
+    <RWAI_ConvMood>{0}目前狀態為{1}。</RWAI_ConvMood>
+    <RWAI_ConvMoodThoughts>{0}現在的狀態是{1}：{2}。</RWAI_ConvMoodThoughts>
+    <RWAI_ConvConditions>{0}患有{1}。</RWAI_ConvConditions>
+    <RWAI_ConvMoodBreaking>瀕臨精神崩潰</RWAI_ConvMoodBreaking>
+    <RWAI_ConvMoodStressed>壓力重重</RWAI_ConvMoodStressed>
+    <RWAI_ConvMoodOnEdge>神經過敏</RWAI_ConvMoodOnEdge>
+    <RWAI_ConvMoodSteady>平穩</RWAI_ConvMoodSteady>
+    <RWAI_ConvMoodContent>滿意</RWAI_ConvMoodContent>
+    <RWAI_ConvMoodHappy>愉快</RWAI_ConvMoodHappy>
+    <RWAI_ConvOpinionHates>強烈恨意</RWAI_ConvOpinionHates>
+    <RWAI_ConvOpinionDislikes>不喜歡</RWAI_ConvOpinionDislikes>
+    <RWAI_ConvOpinionCool>冷淡</RWAI_ConvOpinionCool>
+    <RWAI_ConvOpinionNeutral>中立</RWAI_ConvOpinionNeutral>
+    <RWAI_ConvOpinionWarm>溫和</RWAI_ConvOpinionWarm>
+    <RWAI_ConvOpinionFriend>朋友</RWAI_ConvOpinionFriend>
+    <RWAI_ConvOpinionClose>摯友</RWAI_ConvOpinionClose>
+    <RWAI_ConvStance>{0} 對 {1} 的評價：{2} (好感度 {3})</RWAI_ConvStance>
+    <RWAI_ConvGetsOn>性格投合</RWAI_ConvGetsOn>
+    <RWAI_ConvGrates>天生就讓{0}感到煩躁與厭惡</RWAI_ConvGrates>
+    <RWAI_ConvFondMemory>美好的回憶：{0}</RWAI_ConvFondMemory>
+    <RWAI_ConvSoreMemory>隱痛記憶：{0}</RWAI_ConvSoreMemory>
+    <RWAI_ConvComma>，</RWAI_ConvComma>
+    <RWAI_ConvSemicolon>；</RWAI_ConvSemicolon>
+    <RWAI_ConvFullStop>。</RWAI_ConvFullStop>
+    <RWAI_ConvLabeled>{0}：{1}</RWAI_ConvLabeled>
+    <RWAI_ConvNearby>在附近</RWAI_ConvNearby>
+    <RWAI_ConvCardAge>{0} 歲</RWAI_ConvCardAge>
+    <RWAI_ConvCardGrewUp>成長背景為{0}</RWAI_ConvCardGrewUp>
+    <RWAI_ConvCardThen>接著是{0}</RWAI_ConvCardThen>
+    <RWAI_ConvCardOf>{1}的{0}</RWAI_ConvCardOf>
+    <RWAI_ConvCardFrom>來自{1}的{0}</RWAI_ConvCardFrom>
+    <RWAI_ConvEventTalked>{0}進行了交談（{1}）</RWAI_ConvEventTalked>
+    <RWAI_ConvEventTalkedSaid>{0}交談了（{1}）：「{2}」</RWAI_ConvEventTalkedSaid>
+    <RWAI_ConvEventDied>{0}已死亡</RWAI_ConvEventDied>
+    <RWAI_ConvEventDiedOf>{0}已死亡（死因：{1}）</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventDowned>{0}倒下了</RWAI_ConvEventDowned>
+    <RWAI_ConvEventDownedBy>{0}倒下了（{1}）</RWAI_ConvEventDownedBy>
 </LanguageData>
