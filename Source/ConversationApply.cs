@@ -64,12 +64,11 @@ internal static class ConversationApply
             null,
             conversation.Place,
             stored,
-            null,
             sides,
             ConversationWords.Of(escalation));
         List<EventPawn> pawns = [new(initiator.thingIDNumber, PawnRole.Doer), new(recipient.thingIDNumber, PawnRole.Subject)];
         pawns.AddRange(conversation.Listeners.Where(l => pawns.TrueForAll(p => p.Pawn != l.Pawn)));
-        var severity = ConversationSeverity.Of(conversation.Spec.Severity, escalation, null, sides);
+        var severity = ConversationSeverity.Of(conversation.Spec.Severity, escalation, sides);
         var seq = AICoreMod.Events?.Record(new EventEnvelope(tick, severity, payload, pawns), conversation.Key) ?? 0;
 
         if (conversation.Entry is { } log)

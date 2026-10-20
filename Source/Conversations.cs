@@ -199,7 +199,7 @@ internal sealed class Conversations(ConversationSettings settings)
             Speaker(initiator, recipient, listenerPawns),
             Speaker(recipient, initiator, listenerPawns),
         };
-        var trigger = new ConversationTrigger("interaction", spec.Def, conversation.Def.label ?? spec.Def, spec.Tier, spec.Severity, seed, null, null, conversation.Sides, conversation.Escalations,
+        var trigger = new ConversationTrigger("interaction", spec.Def, conversation.Def.label ?? spec.Def, spec.Tier, spec.Severity, seed, null, conversation.Sides, conversation.Escalations,
             ConversationCatalog.Ending(rolled));
         var phrases = SituationReader.Phrases;
         var sceneText = SituationText.Scene(scene, phrases);

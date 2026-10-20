@@ -2,8 +2,6 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Kolonistid räägivad</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>Kui kaks koloonia elanikku vestlevad sügavuti, vahetavad lahkeid sõnu, vaenavad või solvavad üksteist või lihtsalt vestlevad sinu silme all, kirjutab keelemudel selle, mida nad ütlevad. Sõnad ilmuvad nende peade kohale ja suhtluslogisse ning vestluse käik otsustab, millised mõtted see jtab ja kas see lõpeb eiramise või kaklusega. Kui mudel ei jõua õigeaegselt vastata, toimib suhtlus mängus nii, nagu see alati toimib.</RWAI_Conversations_ColonistsTalkInfo>
-    <RWAI_Conversations_DecideOutcomes>Vestlused otsustavad romansid ja abieluettepanekud</RWAI_Conversations_DecideOutcomes>
-    <RWAI_Conversations_DecideOutcomesInfo>Kui see on sisse lülitatud, vastatakse romansikatsele või abieluettepanekule vestluses endas, võttes aluseks mängu enda tõenäosused, ning vastus ei saa kunagi olla selline, mida mäng ei lubaks. Kui see on välja lülitatud, veeretab mäng tulemuse ja vestlus kirjutatakse selle ümber. Romansid ja ettepanekud saavad hääled hilisemas versioonis; see säte jääb seni alles.</RWAI_Conversations_DecideOutcomesInfo>
     <RWAI_Conversations_Rate>Kui tihti nad räägivad</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Mitu vestlust mudelilt iga minuti jooksul küsitakse võrreldes sellega, millega see jõuab samal ajal mälestusi ja kunsti luues sammu pidada. Madal jätab teistele tegevustele rohkem ruumi ning maksab tasulises paketis vähem; Kõrge esitab rohkem koloonia vestlusi.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Madal</RWAI_Conversations_RateLow>

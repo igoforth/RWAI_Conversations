@@ -3,8 +3,6 @@
 
     <RWAI_Conversations_ColonistsTalk>Colonists talk</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>When two colonists have a deep talk, trade kind words, slight or insult each other, or chat where you can see them, the language model writes what they say. The words show over their heads and in the social log, and how the talk went decides the thoughts it leaves and whether it ends in a cold shoulder or a fight. When the model cannot answer in time, the game plays the interaction as it always does.</RWAI_Conversations_ColonistsTalkInfo>
-    <RWAI_Conversations_DecideOutcomes>Conversations decide romances and proposals</RWAI_Conversations_DecideOutcomes>
-    <RWAI_Conversations_DecideOutcomesInfo>When this is on, a romance attempt or a marriage proposal is answered in the conversation itself, with the game's own odds as a guide, and the answer can never be one the game would not allow. When it is off, the game rolls the outcome and the conversation is written around it. Romances and proposals are voiced in a later version; this setting is kept until then.</RWAI_Conversations_DecideOutcomesInfo>
     <RWAI_Conversations_Rate>How often they talk</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>How many conversations the model is asked for each minute, relative to what it can keep up with while it also writes memories and art. Low leaves more room for the other work and costs less on a paid plan; High voices more of the colony's talk.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Low</RWAI_Conversations_RateLow>

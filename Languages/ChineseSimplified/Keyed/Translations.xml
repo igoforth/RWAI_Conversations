@@ -2,8 +2,6 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>殖民者交谈</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>当两名殖民者进行深入交流、互相赞美、轻视或侮辱对方，或者在你视线范围内聊天时，语言模型会生成他们所说的话。这些话语会显示在他们的头顶和互动日志中，而交谈的过程将决定其留下的想法，以及是否会以冷漠对待或斗殴告终。当模型无法及时响应时，游戏将按原本的方式进行互动。</RWAI_Conversations_ColonistsTalkInfo>
-    <RWAI_Conversations_DecideOutcomes>对话将决定恋爱与求婚</RWAI_Conversations_DecideOutcomes>
-    <RWAI_Conversations_DecideOutcomesInfo>当此项开启时，追求或求婚会在对话中直接回应，并以游戏本身的成功率作为参考，且回应绝不会超出游戏允许的范围。当此项关闭时，游戏会根据随机骰出的结果来生成对话。追求和求婚将在后续版本中添加配音；在此之前将保留此设置。</RWAI_Conversations_DecideOutcomesInfo>
     <RWAI_Conversations_Rate>他们说话的频率</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>模型每分钟被要求进行的对话数量，相对于它在撰写记忆和艺术时所能跟上的速度。较低的设置会为其他工作留出更多空间，并在付费计划中降低成本；较高的设置则会语音化更多殖民地的交谈。</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>低</RWAI_Conversations_RateLow>

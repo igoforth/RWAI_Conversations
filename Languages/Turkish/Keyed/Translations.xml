@@ -2,8 +2,6 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Koloni sakinleri konuşur</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>İki koloni sakini derin bir sohbet ettiğinde, birbirlerine nazik sözler söylediğinde, birbirlerini küçümsediğinde veya hakaret ettiğinde ya da onları görebildiğin bir yerde sohbet ettiğinde, dil modeli ne söylediklerini yazar. Kelimeler başlarının üzerinde ve sosyal günlükte görünür; sohbetin nasıl gittiği bıraktığı düşünceleri ve soğuk bir duşla mı yoksa bir kavgayla mı biteceğini belirler. Model zamanında yanıt veremediğinde, oyun etkileşimi her zamanki gibi oynatır.</RWAI_Conversations_ColonistsTalkInfo>
-    <RWAI_Conversations_DecideOutcomes>Romantik ilişkileri ve evlilik tekliflerini konuşmalar belirler</RWAI_Conversations_DecideOutcomes>
-    <RWAI_Conversations_DecideOutcomesInfo>Bu seçenek açık olduğunda, romantik ilişki girişimi veya evlilik teklifi, oyunun kendi ihtimalleri rehber alınarak sohbetin içinde yanıtlanır ve yanıt asla oyunun izin vermeyeceği bir şekilde olamaz. Kapalı olduğunda ise sonucu oyun belirler ve sohbet buna göre şekillenir. Romantik ilişkiler ve teklifler ilerideki bir sürümde seslendirilecektir; o zamana kadar bu ayar korunur.</RWAI_Conversations_DecideOutcomesInfo>
     <RWAI_Conversations_Rate>Ne sıklıkla konuştukları</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Modelin anıları yazarken ve sanat üretirken aynı zamanda ayak uydurabileceği hıza kıyasla, her dakika kaç konuşma için istek alacağı. Düşük ayar, diğer işlere daha fazla alan bırakır ve ücretli planlarda daha az maliyet çıkarır; Yüksek ayar ise koloninin konuşmalarını daha fazla seslendirir.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Düşük</RWAI_Conversations_RateLow>

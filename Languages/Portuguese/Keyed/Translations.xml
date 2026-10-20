@@ -2,8 +2,6 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Conversa de colonos</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>Quando dois colonos têm uma conversa profunda, trocam palavras gentis, se menosprezam ou insultam, ou conversam onde os podes ver, o modelo de linguagem escreve o que dizem. As palavras aparecem sobre as suas cabeças e no registo social, e a forma como a conversa decorreu decide os pensamentos que deixa e se termina em desprezo ou numa luta. Quando o modelo não consegue responder a tempo, o jogo executa a interação como faz normalmente.</RWAI_Conversations_ColonistsTalkInfo>
-    <RWAI_Conversations_DecideOutcomes>As conversas decidem romances e propostas</RWAI_Conversations_DecideOutcomes>
-    <RWAI_Conversations_DecideOutcomesInfo>Quando esta opção está ativa, uma tentativa de romance ou proposta de casamento é respondida na própria conversa, tendo as probabilidades do próprio jogo como guia, e a resposta nunca poderá ser algo que o jogo não permitiria. Quando está desativada, o jogo calcula o resultado e a conversa é escrita em torno dele. Os romances e propostas serão dobrados numa versão posterior; esta definição é mantida até lá.</RWAI_Conversations_DecideOutcomesInfo>
     <RWAI_Conversations_Rate>Com que frequência falam</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Quantas conversas são pedidas ao modelo a cada minuto, em relação ao que ele consegue acompanhar enquanto também escreve memórias e arte. Baixo deixa mais espaço para o outro trabalho e custa menos num plano pago; Alto dá voz a mais conversas da colónia.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Baixa</RWAI_Conversations_RateLow>

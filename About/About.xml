@@ -26,7 +26,7 @@
   </modDependencies>
   <description><![CDATA[<b><color=orange>RimWorldAI Conversations</color></b>
 
-Colonists talk. When two colonists have a deep talk, trade kind words, slight or insult each other, or chat where you can see them, a language model writes what they say from who they are, and the words appear over their heads and in the social log. How the talk went decides the thoughts it leaves and whether it ends in a cold shoulder or a fight, within the bounds the game itself uses.
+Colonists talk. When two colonists have a deep talk, trade kind words, slight or insult each other, or chat where you can see them, a language model writes what they say from who they are, and the words appear over their heads and in the social log. How the talk went sets the thoughts it leaves, within the bounds the game itself uses, and may end in a cold shoulder. Whether it comes to blows is the game's own roll, and when it does, the words lead up to the fight.
 
 Requires RimWorldAI Core.
 

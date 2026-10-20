@@ -2,8 +2,6 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Rozhovory kolonistov</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>Keď si dvaja kolonisti hlboko pohovoria, vymenia si milé slová, navzájom sa urazia či ponížia, alebo sa rozprávajú tam, kde na nich vidíte, jazykový model napíše, čo si hovoria. Slová sa zobrazia nad ich hlavami a v sociálnom zázname a to, ako rozhovor dopadol, určí myšlienky, ktoré zanechá, a či skončí ignorovaním alebo bitkou. Keď model nedokáže odpovedať včas, hra prehrá interakciu tak, ako vždy.</RWAI_Conversations_ColonistsTalkInfo>
-    <RWAI_Conversations_DecideOutcomes>Konverzácie rozhodujú o románikoch a žiadostiach o ruku</RWAI_Conversations_DecideOutcomes>
-    <RWAI_Conversations_DecideOutcomesInfo>Keď je táto možnosť zapnutá, pokus o románik alebo žiadosť o ruku sa zodpovie priamo v rozhovore s využitím šancí samotnej hry ako návodu a odpoveď nikdy nemôže byť taká, ktorú by hra neumožnila. Keď je vypnutá, hra vyžrebuje výsledok a rozhovor sa prispôsobí okolo neho. Romániky a žiadosti o ruku budú nadabované v neskoršej verzii; toto nastavenie zostane zachované doftedy.</RWAI_Conversations_DecideOutcomesInfo>
     <RWAI_Conversations_Rate>Ako často hovoria</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Koľko konverzácií sa od modelu vyžaduje každú minútu v pomere k tomu, čo stíha popri zápise spomienok a tvorbe umenia. Nízka hodnota ponecháva viac priestoru pre ostatné úlohy a stojí menej v placenom programe; Vysoká hodnota vysloví viac rozhovorov v kolónii.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Nízke</RWAI_Conversations_RateLow>

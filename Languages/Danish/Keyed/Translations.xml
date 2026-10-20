@@ -2,8 +2,6 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Kolonister taler</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>Når to nybyggere har en dyb samtale, udveksler venlige ord, fornærmer eller sviner hinanden til, eller sludrer hvor du kan se dem, skriver sprogmodellen hvad de siger. Ordene vises over deres hoveder og i den sociale log, og hvordan samtalen gik afgør de tanker den efterlader, og om den ender i en kold skulder eller et slagsmål. Når modellen ikke kan svare i tide, afvikler spillet interaktionen som det plejer.</RWAI_Conversations_ColonistsTalkInfo>
-    <RWAI_Conversations_DecideOutcomes>Samtaler afgør romancer og frierier</RWAI_Conversations_DecideOutcomes>
-    <RWAI_Conversations_DecideOutcomesInfo>Når dette er slået til, besvares et romanceforsøg eller et ægteskabstilbud i selve samtalen med spillets egne odds som vejledning, og svaret kan aldrig være et, som spillet ikke ville tillade. Når det er slået fra, slår spillet terningen om udfaldet, og samtalen skrives ud fra det. Romancer og ægteskabstilbud får indtalt stemmer i en senere version; denne indstilling beholdes indtil da.</RWAI_Conversations_DecideOutcomesInfo>
     <RWAI_Conversations_Rate>Hvor ofte de taler</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Hvor mange samtaler modellen bliver bedt om i minuttet, i forhold til hvad den kan følge med til, mens den også skriver minder og kunst. Lav giver mere plads til det andet arbejde og koster mindre på en betalt abonnement; Høj udtrykker mere af koloniens snak.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Lav</RWAI_Conversations_RateLow>

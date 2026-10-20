@@ -2,8 +2,6 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>入植者の会話</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>2人の入植者が深い話をしたり、優しい言葉を交わしたり、侮辱し合ったり、目に見える場所で雑談をしたりする時、言語モデルがその会話内容を生成します。発言は頭上や社交ログに表示され、会話の盛り上がりによって残る心情や、無視やケンカに発展するかどうか決まります。モデルが時間内に応答できない場合、ゲームは通常通りに相互作用を処理します。</RWAI_Conversations_ColonistsTalkInfo>
-    <RWAI_Conversations_DecideOutcomes>会話によって恋愛やプロポーズの行方が決まります</RWAI_Conversations_DecideOutcomes>
-    <RWAI_Conversations_DecideOutcomesInfo>これがオンの場合、ロマンスの試みや求婚は、ゲーム固有の確率を指標として会話の中で直接回答され、ゲームが許可しない結果になることはありません。オフの場合、ゲームが結果をダイスロールで決定し、その結果に基づいて会話が展開されます。ロマンスと求婚のボイスは今後のバージョンで実装予定であり、それまではこの設定が維持されます。</RWAI_Conversations_DecideOutcomesInfo>
     <RWAI_Conversations_Rate>会話の頻度</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>モデルが記憶の記録やアートの制作を行いながら処理できる限界に対して、毎分どれだけの会話が要求されるかを設定します。「低」にすると他の作業に余裕ができ、有料プランの消費も抑えられます。「高」にするとコロニー内の会話がより多く発声されます。</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>低</RWAI_Conversations_RateLow>
