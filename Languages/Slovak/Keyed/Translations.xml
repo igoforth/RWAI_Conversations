@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} uráža {1}: malá rezná poznámka.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0} uráža {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} hovorí milé slová postavě {1}.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} sa neformálne rozpráva s {1}. Reč príde na tému: {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>ruleta|blackjack|craps|cereálie|počítačov|delfín|narval|kengur|koala|tučniak|skafander|šiltovk|buřinka|suspenzor|kravat|motýlik|dovolenk</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>spoločne prežité, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>na rozprávanie, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>spoločne prežité</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>na rozprávanie</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>na rozprávanie, z minulosti</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>túžba</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>strach, zverený len niekomu blízkemu</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>zvyk, viac robený než vyslovený</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>ako sa práve cíti</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>na sebe alebo pri sebe</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>práve zamestnaný</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>niečo neďaleko</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>neďaleko</RWAI_ConvNearby>
     <RWAI_ConvCardAge>Vek: {0} rokov</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>vyrastala ako {0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{0} z frakcie {1}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>{0} z frakcie {1}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0} mala rozhovor ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} sa zhovárali ({1}): „{2}“</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>Postava {0} zomrela</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>Postava {0} zomrela ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} bol(a) incapacitovaný(á)</RWAI_ConvEventDowned>

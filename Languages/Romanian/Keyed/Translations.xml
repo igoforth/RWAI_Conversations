@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} îl jignește pe {1}: o scurtă remarcă tăioasă.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0} îl insultă pe {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} îi spune cuvinte calde lui {1}.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} poartă o conversație amicală cu {1}. Ajung să vorbească despre {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>ruletă|ruleta|blackjack|craps|cereale|joc pe calculator|jocuri pe calculator|delfin|narval|cangur|koala|pinguin|costum spațial|șapcă de baseball|melon|suspensor|cravată|papion|vacanț</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>trăit împreună, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>de povestit, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>trăit împreună</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>de povestit</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>de povestit, din trecut</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>o dorință</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>o teamă, mărturisită doar cuiva apropiat</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>un obicei, mai mult făcut decât spus</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>cum se simte acum</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>purtat sau la el</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>ocupat cu</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>ceva în apropiere</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>în apropiere</RWAI_ConvNearby>
     <RWAI_ConvCardAge>în vârstă de {0} ani</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>a crescut ca {0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{0} din {1}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>un {0} din {1}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0} au vorbit ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} au vorbit ({1}): „{2}”</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0} a murit</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} a murit ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} a fost incapacitat</RWAI_ConvEventDowned>

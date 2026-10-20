@@ -8,10 +8,11 @@ public class AIConversationsMod : Mod, ISettingsCardProvider
 {
     public static readonly ModLog Log = new("RWAI Conversations");
 
-    // AIConversations binds to AICore's public surface (the conversation job and rules in RWAI.Core, InteractionCapture,
-    // Witnesses, ProfileService.Card, the card contract), so it needs at least this AICore version; the mods are
-    // released together on the Workshop. An older AICore gets a readable error and no patches.
-    public const string MinimumCoreVersion = "0.0.8.0";
+    // AIConversations binds to AICore's public surface (the conversation job, rules and topics in RWAI.Core,
+    // InteractionCapture, Witnesses, ProfileService.VoiceCard and PromptRecords, the card contract), so it needs at least
+    // this AICore version; the mods are released together on the Workshop. An older AICore gets a readable error and no
+    // patches.
+    public const string MinimumCoreVersion = "0.0.9.0";
 
     // Interaction Bubbles draws the log's text in bubbles of its own; with it active, the log keeps vanilla's sentence
     // for an entry the overlay already played.
@@ -59,6 +60,7 @@ public class AIConversationsMod : Mod, ISettingsCardProvider
             Log.Error($"Conversations are off for this session: {patches.Failures.Count} of the hold's patches could not be applied, so none are kept and colonists talk as in the base game.");
             return;
         }
+        TopicCapture.Install(harmony);
 #if DEVLOG
         ConversationDevActions.Install(Conversations);
 #endif

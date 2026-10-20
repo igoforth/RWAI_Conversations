@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} отпускает едкое замечание в адрес {1}.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0} оскорбляет {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} говорит тёплые слова {1}.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} болтает о том о сём с {1}. Разговор заходит о теме: {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>рулетк|блэкджек|крэпс|хлопь|компьютерн|дельфин|нарвал|кенгуру|коал|пингвин|скафандр|бейсболк|котелок|бандаж|галстук|бабочк|отпуск</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>общее, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>рассказать, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>общее</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>рассказать</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>рассказать, из прошлого</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>желание</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>страх, о котором говорят только близким</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>привычка, больше в делах, чем в словах</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>самочувствие сейчас</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>при себе</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>сейчас занят</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>что-то рядом</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>поблизости</RWAI_ConvNearby>
     <RWAI_ConvCardAge>Возраст: {0} лет</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>Детство: {0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{0} поселения «{1}»</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>{0} из фракции «{1}»</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>Произошел разговор ({1}) между {0}</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} общались ({1}): «{2}»</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>Персонаж {0} умер</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} погибает ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} теряет способность двигаться</RWAI_ConvEventDowned>

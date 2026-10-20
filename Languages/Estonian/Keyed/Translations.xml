@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} riivab isikut {1}: väike lõikav märkus.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0} solvab isikut {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} ütleb isikule {1} lahkeid sõnu.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} vestleb vabas õhkkonnas isikuga {1}. Jutt läheb teemale: {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>rulett|blackjack|craps|hommikusöögihelbed|arvutimäng|delfiin|narval|känguru|koaala|pingviin|skafander|pesapallimüts|kõvakübar|kaitsekest|lips|kikilips|puhkus</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>ühine mälestus, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>rääkida, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>ühine mälestus</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>rääkida</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>rääkida, minevikust</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>soov</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>hirm, mida usaldatakse ainult lähedasele</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>harjumus, rohkem tehtud kui öeldud</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>tunne praegu</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>seljas või kaasas</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>parajasti ametis</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>midagi lähedal</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>lähedal</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} aastat vana</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>kasvas üles kui {0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>fraktsiooni {1} {0}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>{0} fraktsioonist {1}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0} rääkisid ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} rääkisid ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0} suri</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} suri ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} langes rivist välja</RWAI_ConvEventDowned>

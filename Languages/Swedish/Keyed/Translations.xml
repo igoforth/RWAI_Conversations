@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} pikad {1}: en liten, spetsig kommentar.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0} förolämpar {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} säger snälla ord till {1}.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} småpratar med {1}. De kommer in på {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>roulette|blackjack|craps|frukostflingor|datorspel|delfin|narval|känguru|koala|pingvin|rymddräkt|baseballkeps|kubb|suspensoar|slips|fluga|semester</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>gemensamt minne, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>att berätta, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>gemensamt minne</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>att berätta</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>att berätta, från förr</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>en önskan</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>en rädsla, bara anförtrodd någon nära</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>en vana, mer gjord än sagd</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>känner sig just nu</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>bär eller har med sig</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>upptagen med</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>något i närheten</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>i närheten</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} år gammal</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>växte upp som {0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{0} i {1}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>en {0} från {1}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0} pratade ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} pratade ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0} dog</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} dog ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} däckade</RWAI_ConvEventDowned>

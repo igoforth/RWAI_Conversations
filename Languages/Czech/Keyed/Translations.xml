@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} uráží postavu {1}: dělá drobnou, kousavou poznámku.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0} uráží postavu {1} přímo do očí.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} říká vřelá slova postavě {1}.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>Postava {0} klábosí s postavou {1}. Řeč přijde na téma: {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>ruleta|blackjack|craps|cereálie|počítačov|delfín|narval|klokan|koala|tučňák|skafandr|kšiltovk|buřinka|suspenzor|kravat|motýlek|dovolen</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>společně prožité, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>k vyprávění, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>společně prožité</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>k vyprávění</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>k vyprávění, z minulosti</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>přání</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>strach, svěřený jen někomu blízkému</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>zvyk, víc dělaný než vyslovený</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>jak se teď cítí</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>na sobě nebo u sebe</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>právě zaměstnán</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>něco poblíž</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>poblíž</RWAI_ConvNearby>
     <RWAI_ConvCardAge>Věk: {0} let</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>vyrůstal jako {0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{0} frakce {1}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>{0} z frakce {1}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0} probírali ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} spolu mluvili ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>Postava {0} zemřela</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>Postava {0} zemřela ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>Postava {0} byla neschopná pohybu</RWAI_ConvEventDowned>

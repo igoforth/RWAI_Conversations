@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} loukkaa henkilöä {1}: pieni, terävä huomautus.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0} loukkaa henkilöä {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} sanoo lämpimiä sanoja henkilölle {1}.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} jutustelee niitä näitä henkilön {1} kanssa. Puhe kääntyy aiheeseen: {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>ruletti|blackjack|craps|aamiaismuro|tietokonepeli|delfiini|sarvivalas|kenguru|koala|pingviini|avaruuspuku|lippalakki|knalli|suojakuppi|solmio|rusetti|loma</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>yhteinen muisto, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>kerrottavaa, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>yhteinen muisto</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>kerrottavaa</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>kerrottavaa menneisyydestä</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>toive</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>pelko, jonka kertoo vain läheiselle</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>tapa, joka näkyy teoissa enemmän kuin puheissa</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>olo juuri nyt</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>päällä tai mukana</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>puuhaa nyt</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>jotain lähellä</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>lähistöllä</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0}-vuotias</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>kasvoi nimikkeellä {0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>ryhmän {1} {0}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>{0} ryhmittymästä {1}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0} keskustelivat ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} keskustelivat ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0} kuoli</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} kuoli ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} tuupertui</RWAI_ConvEventDowned>

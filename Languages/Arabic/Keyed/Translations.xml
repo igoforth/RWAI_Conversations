@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>يقوم {0} بالإساءة إلى {1}: تعليق جارح صغير.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>يُهين {0} {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} يقول كلمات طيبة لـ {1}.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>يدردش {0} بشكل عابر مع {1}. ثم ينجرّ الحديث إلى: {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>روليت|بلاك جاك|كرابس|حبوب الإفطار|ألعاب الكمبيوتر|دلفين|دلافين|نروال|كنغر|كوالا|بطريق|بدلة فضاء|قبعة بيسبول|قبعة البولر|حزام واقٍ|ربطة عنق|ربطة فراشة|إجازة</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>مشترك، {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>للرواية، {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>مشترك</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>للرواية</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>للرواية، من الماضي</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>رغبة</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>خوف لا يُقال إلا لمقرّب</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>عادة تظهر في الفعل أكثر من القول</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>شعوره الآن</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>يلبسه أو يحمله</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>منشغل بـ</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>شيء قريب</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>يقف بالقرب</RWAI_ConvNearby>
     <RWAI_ConvCardAge>عمره {0} سنة</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>نشأ كـ {0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{0} التابع لـ {1}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>{0} من {1}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>تحدث {0} ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>تحدث {0} ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>توفي {0}</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>مات {0} ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>سقط {0} عاجزًا عن الحركة</RWAI_ConvEventDowned>

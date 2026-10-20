@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} fornærmer {1}: en lille, spids bemærkning.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0} fornærmer {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} siger pæne ord til {1}.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} snakker løst og fast med {1}. De kommer til at snakke om {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>roulette|blackjack|craps|morgenmadsprodukt|computerspil|delfin|narhval|kænguru|koala|pingvin|rumdragt|baseballkasket|bowlerhat|skridtbeskytter|slips|butterfly|ferie</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>fælles minde, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>at fortælle, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>fælles minde</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>at fortælle</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>at fortælle, fra fortiden</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>et ønske</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>en frygt, kun betroet til nogen nær</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>en vane, mere gjort end sagt</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>lige nu føles det</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>båret eller medbragt</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>i gang med</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>noget i nærheden</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>i nærheden</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} år gammel</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>voksede op som {0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{0} fra {1}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>en {0} fra {1}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0} talte sammen ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} talte sammen ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0} døde</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} døde ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} blev sat ud af spillet</RWAI_ConvEventDowned>

@@ -89,6 +89,8 @@
         <Compile Include="Conversations.cs" />
         <Compile Include="HoldPatches.cs" />
         <Compile Include="SituationReader.cs" />
+        <Compile Include="TopicCapture.cs" />
+        <Compile Include="TopicReader.cs" />
     </ItemGroup>
 
     <ItemGroup>

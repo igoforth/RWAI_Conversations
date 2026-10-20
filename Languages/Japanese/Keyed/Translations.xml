@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0}が{1}に嫌味を言う：少し刺のある一言。</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0}が{1}を直接侮辱しています。</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0}は{1}に優しい言葉をかけている。</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0}は{1}と雑談している。話は{2}のことになる。</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>ルーレット|ブラックジャック|クラップス|シリアル|コンピューターゲーム|テレビゲーム|イルカ|イッカク|カンガルー|コアラ|ペンギン|宇宙服|野球帽|山高帽|サポーター|ネクタイ|蝶ネクタイ|休暇|バカンス</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>共有、{0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>話すこと、{0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>共有</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>話すこと</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>話すこと、昔のこと</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>望み</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>親しい相手にしか言わない恐れ</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>言うより行いに出る癖</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>今の気分</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>身につけているもの</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>取り組んでいること</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>近くにあるもの</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0}（{1}）</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>近くにたたずんでいる</RWAI_ConvNearby>
     <RWAI_ConvCardAge>樹齢{0}年</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>{0}として育った</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{1}の{0}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>{1}の{0}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0}が話しました（{1}）</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0}は会話した（{1}）：「{2}」</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0}が死亡した</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0}が死亡しました（原因: {1}）</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0}が倒れました</RWAI_ConvEventDowned>

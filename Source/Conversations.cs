@@ -38,6 +38,11 @@ internal sealed class PendingConversation
     public IReadOnlyList<EventPawn> Listeners { get; set; } = [];
     public string Place { get; set; } = "";
     public NameSet Names { get; set; } = NameSet.Empty;
+    // vanilla's chitchat topic the beat carries, or null when the speakers drew items instead
+    public string? VanillaTopic { get; set; }
+    // the items drawn for the speakers, in the order the request's topics carry them (written by the worker before the
+    // job is submitted, read when the reply applies)
+    public IReadOnlyList<(int Speaker, TopicItem Item)> Drawn { get; set; } = [];
     public Stopwatch Clock { get; } = Stopwatch.StartNew();
     public volatile bool Done;
     private long jobId = -1;
@@ -69,6 +74,8 @@ internal sealed class Conversations(ConversationSettings settings)
     public const double LateSeconds = 20;
     public const float BubbleRange = 12f;
     public const long ColdShoulderTicks = 30_000;
+    // the conversations a session reads back for the told index and the pairs' past talks
+    public const int TopicEvents = 2_000;
 
     private readonly Dictionary<string, PendingConversation> pending = new(StringComparer.Ordinal);
     private readonly Dictionary<int, LoggedConversation> logged = [];
@@ -78,6 +85,9 @@ internal sealed class Conversations(ConversationSettings settings)
     private (ModelProvider, ModelSize)? schedulerFor;
     private LedgerSession? session;
     private int counter;
+
+    // What each pawn told whom and what each pair talked about, for this session (TopicLedger).
+    public TopicLedger Topics { get; private set; } = new();
 
     public static TraceCategory Feed { get; } = DevLog.Category("Conversations");
 
@@ -176,7 +186,13 @@ internal sealed class Conversations(ConversationSettings settings)
         var initiator = conversation.Initiator;
         var recipient = conversation.Recipient;
         var spec = conversation.Spec;
-        var seed = SituationReader.Beat(spec.Def, conversation.Def, initiator, recipient);
+        var tick = conversation.TriggerTick;
+        var logId = conversation.Entry?.LogID;
+        if (spec.IsChitchat && TopicSampler.VanillaTopicTurn(logId, tick))
+            conversation.VanillaTopic = TopicReader.VanillaTopic(conversation.Entry, initiator, logId, tick);
+        var seed = conversation.VanillaTopic is { } topic
+            ? SituationReader.BeatTopic(initiator, recipient, topic)
+            : SituationReader.Beat(spec.Def, conversation.Def, initiator, recipient);
         var scene = SituationReader.Scene(initiator);
         conversation.Place = SituationReader.Place(scene);
         var listeners = initiator.Spawned
@@ -194,11 +210,22 @@ internal sealed class Conversations(ConversationSettings settings)
         conversation.Lines = ConversationCatalog.Lines(spec, rolled);
         List<NamedText> names = [.. GameNames.Of(initiator), .. GameNames.Of(recipient), .. listenerPawns.SelectMany(GameNames.Of), .. GameNames.Colony()];
         conversation.Names = new NameSet(names);
+        var initiatorFacts = SituationReader.Speaker(initiator, listenerPawns.Prepend(recipient));
+        var recipientFacts = SituationReader.Speaker(recipient, listenerPawns.Prepend(initiator));
         var speakers = new List<ConversationSpeaker>
         {
-            Speaker(initiator, recipient, listenerPawns),
-            Speaker(recipient, initiator, listenerPawns),
+            Speaker(initiator, initiatorFacts),
+            Speaker(recipient, recipientFacts),
         };
+        var (initiatorCount, recipientCount) = conversation.VanillaTopic is null ? TopicSampler.Counts(spec.Def, Small, TopicSampler.Seed(logId, tick, recipient.thingIDNumber)) : (0, 0);
+        IReadOnlyList<TopicPlan> plans =
+        [
+            TopicReader.Plan(0, initiator, recipient, initiatorCount, initiatorFacts, conversation.Session, tick, TopicSampler.Seed(logId, tick, initiator.thingIDNumber)),
+            TopicReader.Plan(1, recipient, initiator, recipientCount, recipientFacts, conversation.Session, tick, TopicSampler.Seed(logId, tick, recipient.thingIDNumber)),
+        ];
+        var talked = TopicReader.Talked(Topics, initiator, recipient, tick);
+        var topics = Topics;
+        var topicPhrases = TopicReader.Phrases;
         var trigger = new ConversationTrigger("interaction", spec.Def, conversation.Def.label ?? spec.Def, spec.Tier, spec.Severity, seed, null, conversation.Sides, conversation.Escalations,
             ConversationCatalog.Ending(rolled));
         var phrases = SituationReader.Phrases;
@@ -206,21 +233,29 @@ internal sealed class Conversations(ConversationSettings settings)
         var sharedSeqs = SituationReader.SharedSeqs(conversation.Session, initiator, recipient, conversation.TriggerTick);
         var listenerWire = listenerPawns.Select(p => new ConversationListener(p.thingIDNumber, p.LabelShort, SituationReader.Activity(p) ?? KeyedText.Text("RWAI_ConvNearby") ?? "nearby")).ToList();
         var lines = conversation.Lines;
-        var tick = conversation.TriggerTick;
-        _ = Task.Run(() => Submit(conversation, trigger, speakers, listenerWire, sceneText, sharedSeqs, lines, names, tick, phrases));
+        var request = new TopicRequest(plans, talked, topics, topicPhrases);
+        _ = Task.Run(() => Submit(conversation, trigger, speakers, listenerWire, sceneText, sharedSeqs, lines, names, tick, phrases, request));
     }
 
-    private static ConversationSpeaker Speaker(Pawn pawn, Pawn other, IEnumerable<Pawn> listeners) => new(
+    // The local 2B draws fewer topics (CONVERSATION.md 16.8).
+    private static bool Small => (AICoreMod.Settings?.Provider ?? ModelProvider.Local) == ModelProvider.Local && AICoreMod.Settings?.ActiveModelSize == ModelSize.MINI;
+
+    private static ConversationSpeaker Speaker(Pawn pawn, SpeakerFacts facts) => new(
         pawn.thingIDNumber,
         pawn.LabelShort,
         pawn.gender == Gender.None ? null : pawn.gender.GetLabel(),
         pawn.ageTracker.AgeBiologicalYears,
         SituationReader.Card(pawn),
-        SituationText.Speaker(SituationReader.Speaker(pawn, listeners.Prepend(other)), SituationReader.Phrases));
+        SituationText.Speaker(facts, SituationReader.Phrases));
 
-    // On a worker: the shared events' payloads, then the job. A conversation the timeout already settled is not sent.
+    // What the worker draws the topics from: the speakers' plans, the pair's past talks rendered, the told index and the
+    // topics' labels.
+    private sealed record TopicRequest(IReadOnlyList<TopicPlan> Plans, IReadOnlyList<string> Talked, TopicLedger Told, TopicPhrases Phrases);
+
+    // On a worker: the shared events' payloads and the topics, then the job. A conversation the timeout already settled
+    // is not sent.
     private void Submit(PendingConversation conversation, ConversationTrigger trigger, List<ConversationSpeaker> speakers, List<ConversationListener> listeners,
-        string scene, IReadOnlyList<long> sharedSeqs, LineBounds lines, List<NamedText> names, long tick, SituationPhrases phrases)
+        string scene, IReadOnlyList<long> sharedSeqs, LineBounds lines, List<NamedText> names, long tick, SituationPhrases phrases, TopicRequest topics)
     {
         try
         {
@@ -230,8 +265,23 @@ internal sealed class Conversations(ConversationSettings settings)
                 var events = conversation.Session.Query.EventsBySeq(sharedSeqs).OrderByDescending(e => e.Seq);
                 shared = SituationText.Events(events.Select(e => SituationReader.Describe(e, tick)).OfType<string>(), SituationText.Measure(scene), phrases);
             }
+            // a draw that cannot read the ledger leaves the talk to the scene rather than to vanilla
+            List<(int Speaker, TopicItem Item)> drawn;
+            try
+            {
+                drawn = TopicReader.Draw(conversation.Session, topics.Plans, conversation.Spec.Def, tick, topics.Told, topics.Phrases);
+            }
+            catch (Exception ex)
+            {
+                Feed.Warning($"{conversation.Key}: drawing topics failed: {ex.Message}");
+                drawn = [];
+            }
+            conversation.Drawn = drawn;
+            if (drawn.Count > 0 || conversation.VanillaTopic is not null)
+                Feed.Debug($"{conversation.Key}: topics {TopicReader.Describe(drawn)}{(conversation.VanillaTopic is { } vanilla ? $", vanilla's {vanilla}" : "")}");
             if (conversation.Done) return;
-            var job = new Job.Conversation(conversation.Key, trigger, speakers, listeners, scene, shared, lines, names);
+            var offers = drawn.Select(d => new TopicOffer(d.Speaker, d.Item.Label, d.Item.Text)).ToList();
+            var job = new Job.Conversation(conversation.Key, trigger, speakers, listeners, scene, shared, lines, names, topics.Talked, offers);
             var id = AICoreMod.Client.Submit<JobResult.Conversation>(job,
                 result => GameThread.Perform(() => Answered(conversation, result)),
                 (outcome, reason) => _ = GameThread.Perform(() => Failed(conversation, $"{outcome}: {reason}")));
@@ -341,6 +391,7 @@ internal sealed class Conversations(ConversationSettings settings)
         }
         pending.Clear();
         logged.Clear();
+        Topics = new TopicLedger();
         coldShoulders.Clear();
         Overlay.Clear();
         scheduler?.Reset();
@@ -348,17 +399,23 @@ internal sealed class Conversations(ConversationSettings settings)
         if (current is not null) LoadLogIndex(current);
     }
 
-    // The conversations of the entries still in the play log, read once per session on a worker.
+    // The session's conversations, read once on a worker as the session opens: the told index and the pairs' past talks
+    // from the newest TopicEvents, which replace the empty index the session started with, and the lines of the
+    // entries still in the play log.
     private void LoadLogIndex(LedgerSession current)
     {
         _ = Task.Run(() =>
         {
             try
             {
-                var events = current.Query.EventsByKind(EventKind.Conversation, Verse.PlayLog.Capacity * 2);
+                var events = current.Query.EventsByKind(EventKind.Conversation, Math.Max(TopicEvents, Verse.PlayLog.Capacity * 2));
+                var read = TopicLedger.From(events);
                 _ = GameThread.Perform(() =>
                 {
-                    if (!ReferenceEquals(current, session) || Find.PlayLog is null) return;
+                    if (!ReferenceEquals(current, session)) return;
+                    Topics = read;
+                    Feed.Debug($"topic index read: {read.Count} tellings and talks from {events.Count} conversations");
+                    if (Find.PlayLog is null) return;
                     var entries = Find.PlayLog.AllEntries.OfType<PlayLogEntry_Interaction>().ToDictionary(e => e.LogID);
                     foreach (var stored in events)
                     {
@@ -411,6 +468,8 @@ internal sealed class Conversations(ConversationSettings settings)
     {
         var text = new StringBuilder();
         text.Append(c.Def ?? c.Trigger).Append(": ").AppendJoin(", ", c.Speakers.Select(s => s.Name)).Append(" (").Append(c.Escalation).Append(")\n");
+        if (c.Gist is { } gist) text.Append("  gist: ").Append(GameNames.Render(gist)).Append('\n');
+        if (c.Topics is { Count: > 0 } used) text.Append("  topics: ").AppendJoin(", ", used.Select(t => $"{t.Speaker}:{t.Kind}:{t.Key}{(t.Told ? " told" : "")}")).Append('\n');
         foreach (var line in c.Lines)
         {
             var speaker = line.Speaker >= 0 && line.Speaker < c.Speakers.Count ? c.Speakers[line.Speaker].Name : "?";

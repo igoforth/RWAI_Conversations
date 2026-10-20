@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} kränkt {1}: eine kleine, scharfzüngige Bemerkung.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0} beleidigt {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} sagt nette Worte zu {1}.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} plaudert ein wenig mit {1}. Sie kommen auf {2} zu sprechen.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>Roulette|Blackjack|Craps|Frühstücksflocken|Computerspiel|Delfin|Narwal|Känguru|Koala|Pinguin|Raumanzug|Baseballkappe|Melone|Suspensorium|Krawatte|Fliege|Urlaub</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>gemeinsam erlebt, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>zu erzählen, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>gemeinsam erlebt</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>zu erzählen</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>zu erzählen, aus der Vergangenheit</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>ein Wunsch</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>eine Angst, nur Vertrauten gegenüber ausgesprochen</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>eine Gewohnheit, mehr getan als gesagt</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>gerade zumute</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>am Leib oder in der Hand</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>gerade beschäftigt mit</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>etwas in der Nähe</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>in der Nähe</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} Jahre alt</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>wuchs als {0} auf</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{0} von {1}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>ein {0} von {1}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0} haben gesprochen ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} sprachen miteinander ({1}): „{2}“</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0} ist gestorben</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} ist gestorben ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} wurde kampfunfähig</RWAI_ConvEventDowned>

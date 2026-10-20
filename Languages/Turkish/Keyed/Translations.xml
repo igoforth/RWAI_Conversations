@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0}, {1} kişisini aşağılıyor: küçük, kırıcı bir laf.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0}, {1} kişisinin yüzüne hakaret ediyor.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0}, {1} kişisine güzel sözler söylüyor.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0}, {1} ile havadan sudan konuşuyor. Konu şuna gelir: {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>rulet|blackjack|barbut|kahvaltılık gevrek|bilgisayar oyun|yunus|deniz gergedanı|kanguru|koala|penguen|uzay giysisi|beyzbol şapkası|melon şapka|suspansuvar|kravat|papyon|tatil</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>birlikte yaşanan, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>anlatılacak, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>birlikte yaşanan</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>anlatılacak</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>anlatılacak, geçmişten</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>bir istek</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>yalnızca yakın birine açılan bir korku</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>sözden çok davranışta görülen bir alışkanlık</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>şu anki hâli</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>üstünde ya da yanında</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>şununla meşgul</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>yakında bir şey</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>yakınlarda</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} yaşında</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>{0} olarak büyüdü</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{1} grubunun {0} kişisi</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>{1} grubundan bir {0}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0} konuştu ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} konuştu ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0} öldü</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} öldü ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} yere serildi</RWAI_ConvEventDowned>

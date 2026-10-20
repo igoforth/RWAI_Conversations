@@ -54,6 +54,10 @@ internal static class ConversationApply
 
         var stored = ConversationLines.Tokenize(lines, conversation.Names);
         IReadOnlyList<PawnRef> refs = [Ref(initiator), Ref(recipient)];
+        var gist = result.Gist is { Length: > 0 } said ? conversation.Names.Tokenize(said) : null;
+        // the items the lines touched, as the told index keeps them; an index the request did not offer is passed over
+        var drawn = conversation.Drawn;
+        IReadOnlyList<TopicRef> topics = [.. (result.Used ?? []).Where(i => i >= 0 && i < drawn.Count).Select(i => TopicReader.Ref(drawn[i].Speaker, drawn[i].Item))];
         var payload = new EventPayload.Conversation(
             "interaction",
             conversation.Spec.Def,
@@ -65,11 +69,14 @@ internal static class ConversationApply
             conversation.Place,
             stored,
             sides,
-            ConversationWords.Of(escalation));
+            ConversationWords.Of(escalation),
+            gist,
+            topics.Count > 0 ? topics : null);
         List<EventPawn> pawns = [new(initiator.thingIDNumber, PawnRole.Doer), new(recipient.thingIDNumber, PawnRole.Subject)];
         pawns.AddRange(conversation.Listeners.Where(l => pawns.TrueForAll(p => p.Pawn != l.Pawn)));
         var severity = ConversationSeverity.Of(conversation.Spec.Severity, escalation, sides);
         var seq = AICoreMod.Events?.Record(new EventEnvelope(tick, severity, payload, pawns), conversation.Key) ?? 0;
+        service.Topics.Add(payload);
 
         if (conversation.Entry is { } log)
         {
@@ -83,7 +90,7 @@ internal static class ConversationApply
                 Finished = escalation == ConversationEscalation.SocialFight ? () => FightAfterLines(service, conversation) : null,
             });
         }
-        Conversations.Feed.Info($"{conversation.Key} event {seq}: {conversation.Spec.Def} {initiator.LabelShort} and {recipient.LabelShort}, {lines.Count} lines, {string.Join(", ", sides.Select(s => $"{s.From}->{s.To} {s.Thought} {s.Opinion}"))}, {ConversationWords.Of(escalation)}{(played ? "" : ", not played")}");
+        Conversations.Feed.Info($"{conversation.Key} event {seq}: {conversation.Spec.Def} {initiator.LabelShort} and {recipient.LabelShort}, {lines.Count} lines, {string.Join(", ", sides.Select(s => $"{s.From}->{s.To} {s.Thought} {s.Opinion}"))}, {ConversationWords.Of(escalation)}{(played ? "" : ", not played")}, gist {result.Gist ?? "none"}, used {string.Join(", ", topics.Select(t => $"{t.Speaker}:{t.Kind}:{t.Key}"))}");
         return true;
     }
 

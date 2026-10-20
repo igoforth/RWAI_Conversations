@@ -236,6 +236,10 @@ internal static class SituationReader
         ? Frame("RWAI_ConvBeat" + def, english, initiator.LabelShort, recipient.LabelShort)
         : Frame("RWAI_ConvLabeled", "{0}: {1}", new[] { initiator.LabelShort, recipient.LabelShort }.ToCommaList(useAnd: true), interaction.label) + Phrases.FullStop;
 
+    // A chitchat whose subject is vanilla's topic: the beat with the topic after it ("They get talking about pets.").
+    public static string BeatTopic(Pawn initiator, Pawn recipient, string topic) =>
+        Frame("RWAI_ConvBeatTopic", "{0} makes small talk with {1}. They get talking about {2}.", initiator.LabelShort, recipient.LabelShort, topic);
+
     private static string? BeatFrame(string def) => def switch
     {
         "Chitchat" => "{0} makes small talk with {1}.",
@@ -249,53 +253,58 @@ internal static class SituationReader
     // A keyed frame filled in: the active language's when it takes the English one's placeholders, else the English.
     public static string Frame(string key, string english, params object[] args) => TextFrame.Format(KeyedText.Frame(key, english), args);
 
-    // The card a job voices the pawn with: its profile when it has one, else the thin card (and the pawn is offered to
-    // the profile backlog as dealt with).
+    // The card a conversation voices the pawn with: its voice card (the persona's three words and the origin's first
+    // sentence) when it has a profile, else the thin card (and the pawn is offered to the profile backlog as dealt
+    // with). What the pawn might talk about is drawn apart (TopicReader).
     public static string Card(Pawn pawn)
     {
         var name = pawn.LabelShort;
         if (AICoreMod.Profiles is { } profiles)
         {
-            if (profiles.Card(pawn.thingIDNumber, name) is { } card) return card;
+            if (profiles.VoiceCard(pawn.thingIDNumber, name) is { } card) return card;
             if (ProfileService.Eligible(pawn)) profiles.Offer(pawn, ProfileTrigger.Dealt);
         }
         return ThinCard(pawn);
     }
 
-    // The newest events, within two in-game days, that both pawns took part in, from the session's projection.
+    // The newest events, within two in-game days, that both pawns took part in, from the session's projection; their
+    // own past conversations are left to the "already talked about" line (TopicReader.Talked).
     public static IReadOnlyList<long> SharedSeqs(LedgerSession session, Pawn a, Pawn b, long tick)
     {
         var since = Math.Max(0, tick - SharedWindowTicks);
         var theirs = session.Projection.EventsForPawn(b.thingIDNumber, since, 100).Select(e => e.Seq).ToHashSet();
-        return [.. session.Projection.EventsForPawn(a.thingIDNumber, since, 100).Where(e => theirs.Contains(e.Seq)).Take(SharedEvents).Select(e => e.Seq)];
+        var shared = session.Projection.EventsForPawn(a.thingIDNumber, since, 100)
+            .Where(e => e.Kind != EventKind.Conversation && theirs.Contains(e.Seq))
+            .Take(SharedEvents)
+            .Select(e => e.Seq);
+        return [.. shared];
     }
 
     // One line for a shared event, from its payload, with the names as they read now, in the game's language: the
     // game's "ago" and its list with "and", the interaction def's label, and the RWAI_ConvEvent* frames.
-    public static string? Describe(StoredEvent stored, long nowTick)
-    {
-        var ago = "TimeAgo".Translate(((int)Math.Clamp(nowTick - stored.Tick, 0, int.MaxValue)).ToStringTicksToPeriodVague()).Resolve();
-        string? what = stored.DecodePayload() switch
-        {
-            EventPayload.Conversation c => Talked(c),
-            EventPayload.Interaction i => Frame("RWAI_ConvLabeled", "{0}: {1}", i.Recipient is { } r ? Names([i.Initiator, r]) : i.Initiator.Name, i.Label),
-            EventPayload.Death d => d.Cause is null ? Frame("RWAI_ConvEventDied", "{0} died", d.Pawn.Name) : Frame("RWAI_ConvEventDiedOf", "{0} died ({1})", d.Pawn.Name, d.Cause),
-            EventPayload.Downed d => d.Cause is null ? Frame("RWAI_ConvEventDowned", "{0} went down", d.Pawn.Name) : Frame("RWAI_ConvEventDownedBy", "{0} went down ({1})", d.Pawn.Name, d.Cause),
-            EventPayload.MentalState m => Frame("RWAI_ConvLabeled", "{0}: {1}", m.Pawn.Name, m.Label),
-            EventPayload.Incident i => i.LetterLabel ?? i.Label,
-            EventPayload.Tale t => Frame("RWAI_ConvLabeled", "{0}: {1}", t.Label, Names(t.Pawns)),
-            EventPayload.Letter l => l.Label,
-            _ => null,
-        };
-        return what is null ? null : Frame("RWAI_ConvLabeled", "{0}: {1}", ago.CapitalizeFirst(), what);
-    }
+    public static string? Describe(StoredEvent stored, long nowTick) =>
+        What(stored) is { } what ? Frame("RWAI_ConvLabeled", "{0}: {1}", TopicReader.Ago(nowTick - stored.Tick).CapitalizeFirst(), what) : null;
 
+    // What an event was, without when: the same line Describe dates.
+    public static string? What(StoredEvent stored) => stored.DecodePayload() switch
+    {
+        EventPayload.Conversation c => Talked(c),
+        EventPayload.Interaction i => Frame("RWAI_ConvLabeled", "{0}: {1}", i.Recipient is { } r ? Names([i.Initiator, r]) : i.Initiator.Name, i.Label),
+        EventPayload.Death d => d.Cause is null ? Frame("RWAI_ConvEventDied", "{0} died", d.Pawn.Name) : Frame("RWAI_ConvEventDiedOf", "{0} died ({1})", d.Pawn.Name, d.Cause),
+        EventPayload.Downed d => d.Cause is null ? Frame("RWAI_ConvEventDowned", "{0} went down", d.Pawn.Name) : Frame("RWAI_ConvEventDownedBy", "{0} went down ({1})", d.Pawn.Name, d.Cause),
+        EventPayload.MentalState m => Frame("RWAI_ConvLabeled", "{0}: {1}", m.Pawn.Name, m.Label),
+        EventPayload.Incident i => i.LetterLabel ?? i.Label,
+        EventPayload.Tale t => Frame("RWAI_ConvLabeled", "{0}: {1}", t.Label, Names(t.Pawns)),
+        EventPayload.Letter l => l.Label,
+        EventPayload.Thought t => Frame("RWAI_ConvLabeled", "{0}: {1}", t.Pawn.Name, t.Label),
+        _ => null,
+    };
+
+    // Never a line of what was said: a quoted line reads as a template, and the next talk opens with it again.
     private static string Talked(EventPayload.Conversation c)
     {
         var label = (c.Def is null ? null : DefDatabase<InteractionDef>.GetNamedSilentFail(c.Def)?.label) ?? c.Def ?? c.Trigger;
-        return c.Lines.Count > 0
-            ? Frame("RWAI_ConvEventTalkedSaid", "{0} talked ({1}): \"{2}\"", Names(c.Speakers), label, GameNames.Render(c.Lines[0].Text))
-            : Frame("RWAI_ConvEventTalked", "{0} talked ({1})", Names(c.Speakers), label);
+        return Frame("RWAI_ConvEventTalked", "{0} talked ({1})", Names(c.Speakers), label);
     }
 
     private static string Names(IEnumerable<PawnRef> pawns) => pawns.Select(p => p.Name).ToCommaList(useAnd: true);

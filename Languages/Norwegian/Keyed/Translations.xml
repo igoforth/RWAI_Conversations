@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} fornærmer {1}: en liten, spiss kommentar.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0} fornærmer {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} sier snille ord til {1}.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} slår av en prat med {1}. De kommer inn på {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>rulett|blackjack|craps|frokostblanding|dataspill|delfin|narhval|kenguru|koala|pingvin|romdrakt|baseballcaps|bowlerhatt|skrittbeskytter|slips|sløyfe|ferie</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>felles minne, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>å fortelle, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>felles minne</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>å fortelle</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>å fortelle, fra fortiden</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>et ønske</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>en frykt, bare betrodd noen nær</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>en vane, mer gjort enn sagt</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>akkurat nå føles det</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>båret eller med seg</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>i gang med</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>noe i nærheten</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>i nærheten</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} år gammel</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>vokste opp som {0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{0} fra {1}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>en {0} fra {1}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0} snakket sammen ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} snakket sammen ({1}): «{2}»</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0} døde</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} døde ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} gikk i bakken</RWAI_ConvEventDowned>

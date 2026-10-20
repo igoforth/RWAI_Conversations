@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} 輕視了 {1}：說了一句尖酸刻薄的小話。</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0}當面侮辱了{1}。</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} 對 {1} 說了些溫暖親切的話。</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} 與 {1} 閒聊。聊著聊著說到了{2}。</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>輪盤|二十一點|擲骰子遊戲|早餐麥片|電腦遊戲|海豚|獨角鯨|袋鼠|無尾熊|企鵝|太空衣|太空服|棒球帽|圓頂禮帽|護襠|領帶|領結|度假</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>共同的回憶，{0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>要講的事，{0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>共同的回憶</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>要講的事</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>要講的事，過去的經歷</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>一個願望</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>一個只對親近的人說的恐懼</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>一個習慣，做出來多於說出來</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>此刻的感受</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>身上穿戴或攜帶的</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>正在忙的</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>附近的東西</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0}（{1}）</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>在附近</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} 歲</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>成長背景為{0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{1}的{0}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>來自{1}的{0}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0}進行了交談（{1}）</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0}交談了（{1}）：「{2}」</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0}已死亡</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0}已死亡（死因：{1}）</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0}倒下了</RWAI_ConvEventDowned>

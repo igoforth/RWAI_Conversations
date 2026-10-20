@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} desprecia a {1}: un pequeño comentario hiriente.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0} insulta a {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} le dedica palabras amables a {1}.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} charla distendidamente con {1}. Acaban hablando de {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>ruleta|blackjack|dados craps|cereales|videojuego|delfín|delfin|narval|canguro|koala|pingüino|traje espacial|gorra de béisbol|bombín|suspensorio|corbata|pajarita|vacaciones</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>compartido, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>por contar, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>compartido</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>por contar</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>por contar, del pasado</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>un deseo</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>un miedo, que solo confiesa a alguien cercano</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>una costumbre, más hecha que dicha</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>cómo se siente ahora</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>lleva encima</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>ocupado en</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>algo cerca</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>cerca</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} años</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>creció como {0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{0} de {1}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>un {0} de {1}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0} hablaron ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} hablaron ({1}): «{2}»</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0} murió</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} murió ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} se quedó incapacitado/a</RWAI_ConvEventDowned>

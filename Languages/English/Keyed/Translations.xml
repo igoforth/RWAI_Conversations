@@ -107,6 +107,36 @@
     <RWAI_ConvBeatInsult>{0} insults {1}.</RWAI_ConvBeatInsult>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} says something warm and kind to {1} (two people's names). -->
     <RWAI_ConvBeatKindWords>{0} says kind words to {1}.</RWAI_ConvBeatKindWords>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} chats casually with {1} (two people's names), and {2} is what they chat about, the game's own small-talk topic (pets, the weather, lavish meals). -->
+    <RWAI_ConvBeatTopic>{0} makes small talk with {1}. They get talking about {2}.</RWAI_ConvBeatTopic>
+    <!-- Small-talk topics of the game's word lists that do not fit the colony's world, which the mod never offers as a subject: words or word stems as the game's word lists in this language write them, separated by "|", each matched inside the topic regardless of case. Translate each word as this language's word list would name the thing; more may be added. -->
+    <RWAI_ConvTopicDeny>roulette|blackjack|craps|breakfast cereal|computer game|dolphin|narwhal|kangaroo|koala|penguin|space suit|baseball cap|bowler hat|jock strap|necktie|bow tie|vacation</RWAI_ConvTopicDeny>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a memory the listener shares, {0} how long ago it happened (2 days ago). -->
+    <RWAI_ConvTopicShared>shared, {0}</RWAI_ConvTopicShared>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: something the listener does not know yet, {0} how long ago it happened (2 days ago). -->
+    <RWAI_ConvTopicToTell>to tell, {0}</RWAI_ConvTopicToTell>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a story both of them already know. -->
+    <RWAI_ConvTopicSharedPlain>shared</RWAI_ConvTopicSharedPlain>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a story the listener has not heard. -->
+    <RWAI_ConvTopicToTellPlain>to tell</RWAI_ConvTopicToTellPlain>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a piece of the colonist's life before the colony, news to the listener. -->
+    <RWAI_ConvTopicFromPast>to tell, from the past</RWAI_ConvTopicFromPast>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: something the colonist wants. -->
+    <RWAI_ConvTopicWant>a want</RWAI_ConvTopicWant>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: something the colonist fears, which they tell only to someone close. -->
+    <RWAI_ConvTopicFear>a fear, said only to someone close</RWAI_ConvTopicFear>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a habit, which shows in what the colonist does more than in what they say. -->
+    <RWAI_ConvTopicHabit>a habit, done more than said</RWAI_ConvTopicHabit>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: how the colonist feels in body or mood right now (hungry, tired, in pain). -->
+    <RWAI_ConvTopicFeeling>feeling right now</RWAI_ConvTopicFeeling>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a weapon or piece of clothing the colonist has on them. -->
+    <RWAI_ConvTopicGear>worn or carried</RWAI_ConvTopicGear>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: the work the colonist is doing right now. -->
+    <RWAI_ConvTopicJob>busy with</RWAI_ConvTopicJob>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a thing standing near them. -->
+    <RWAI_ConvTopicNearby>something nearby</RWAI_ConvTopicNearby>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. One thing two colonists already talked about in an earlier conversation: {0} what they talked about (a short phrase), {1} how long ago (3 hours ago). -->
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What a bystander is doing when the game reports nothing: just standing nearby. -->
     <RWAI_ConvNearby>nearby</RWAI_ConvNearby>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's age: {0} is the number of years. -->
@@ -121,8 +151,6 @@
     <RWAI_ConvCardFrom>a {0} from {1}</RWAI_ConvCardFrom>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} are the people (Ada and Bo), {1} the kind of talk (deep talk, insult). -->
     <RWAI_ConvEventTalked>{0} talked ({1})</RWAI_ConvEventTalked>
-    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} are the people (Ada and Bo), {1} the kind of talk (deep talk), {2} the first thing said, in quotes. -->
-    <RWAI_ConvEventTalkedSaid>{0} talked ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} is the person who died. -->
     <RWAI_ConvEventDied>{0} died</RWAI_ConvEventDied>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} is the person who died, {1} the cause of death. -->

@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0}님이 {1}님에게 비꼬는 말을 합니다.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0}님이 {1}님을 모욕합니다.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0}(이)가 {1}에게 따뜻한 말을 건넸습니다.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} 님이 {1} 님과 가벼운 대화를 나눕니다. 이야기는 어느새 {2}(으)로 흘러갑니다.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>룰렛|블랙잭|크랩스|시리얼|컴퓨터 게임|돌고래|일각고래|캥거루|코알라|펭귄|우주복|야구모자|중절모|낭심보호대|넥타이|나비넥타이|휴가</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>함께한 일, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>들려줄 이야기, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>함께한 일</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>들려줄 이야기</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>들려줄 이야기, 지난날의 일</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>바라는 것</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>가까운 사람에게만 털어놓는 두려움</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>말보다 행동으로 드러나는 버릇</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>지금의 기분</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>몸에 지니고 있는 것</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>지금 하고 있는 일</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>근처에 있는 것</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>근처에 있음</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0}세</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>{0}(으)로 성장함</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{1}의 {0}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>{1} 소속의 {0}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0}이(가) 대화를 나눴습니다 ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0}이(가) 대화를 나눴습니다 ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0}(이)가 사망했습니다</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} 사망({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0}(이)가 쓰러졌습니다</RWAI_ConvEventDowned>

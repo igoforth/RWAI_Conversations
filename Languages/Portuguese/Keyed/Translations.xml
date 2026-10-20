@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} insulta {1}: um pequeno comentário mordaz.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0} insulta {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} diz palavras amáveis a {1}.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} conversa informalmente com {1}. Acabam a falar de {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>roleta|blackjack|craps|cereais|videojogo|golfinho|narval|canguru|coala|pinguim|fato espacial|boné de basebol|chapéu de coco|suspensório|gravata|laço|férias</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>partilhado, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>por contar, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>partilhado</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>por contar</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>por contar, do passado</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>um desejo</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>um medo, confiado só a alguém próximo</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>um hábito, mais feito do que dito</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>como se sente agora</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>veste ou traz consigo</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>ocupado com</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>algo por perto</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>por perto</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} anos de idade</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>cresceu como {0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{0} de {1}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>um {0} de {1}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0} conversaram ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} conversaram ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0} morreu</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} morreu ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} ficou incapacitado</RWAI_ConvEventDowned>

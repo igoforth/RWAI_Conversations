@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} kleineert {1}: een kleine, scherpe opmerking.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0} beledigt {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} zegt lieve woorden tegen {1}.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} kletst een beetje met {1}. Ze raken aan de praat over {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>roulette|blackjack|craps|ontbijtgranen|computerspel|dolfijn|narwal|kangoeroe|koala|pinguïn|ruimtepak|honkbalpet|bolhoed|toque|stropdas|vlinderdas|vakantie</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>samen beleefd, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>te vertellen, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>samen beleefd</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>te vertellen</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>te vertellen, uit het verleden</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>een wens</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>een angst, alleen aan naasten verteld</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>een gewoonte, meer gedaan dan gezegd</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>gevoel op dit moment</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>gedragen of bij zich</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>bezig met</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>iets in de buurt</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>in de buurt</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} jaar oud</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>groeide op als {0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{0} van {1}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>een {0} van {1}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0} spraken ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} spraken ({1}): "{2}"</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0} is overleden</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} is overleden ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} raakte uitgeschakeld</RWAI_ConvEventDowned>

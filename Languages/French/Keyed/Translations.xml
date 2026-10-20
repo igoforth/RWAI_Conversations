@@ -57,6 +57,21 @@
     <RWAI_ConvBeatSlight>{0} blesse {1} : une petite remarque cinglante.</RWAI_ConvBeatSlight>
     <RWAI_ConvBeatInsult>{0} insulte {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} dit des paroles chaleureuses à {1}.</RWAI_ConvBeatKindWords>
+    <RWAI_ConvBeatTopic>{0} bavarde simplement avec {1}. Ils en viennent à parler de {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvTopicDeny>roulette|blackjack|craps|céréales|jeu vidéo|jeux vidéo|dauphin|narval|kangourou|koala|pingouin|manchot|combinaison spatiale|casquette de baseball|chapeau melon|suspensoir|cravate|nœud papillon|vacances</RWAI_ConvTopicDeny>
+    <RWAI_ConvTopicShared>vécu ensemble, {0}</RWAI_ConvTopicShared>
+    <RWAI_ConvTopicToTell>à raconter, {0}</RWAI_ConvTopicToTell>
+    <RWAI_ConvTopicSharedPlain>vécu ensemble</RWAI_ConvTopicSharedPlain>
+    <RWAI_ConvTopicToTellPlain>à raconter</RWAI_ConvTopicToTellPlain>
+    <RWAI_ConvTopicFromPast>à raconter, du passé</RWAI_ConvTopicFromPast>
+    <RWAI_ConvTopicWant>un désir</RWAI_ConvTopicWant>
+    <RWAI_ConvTopicFear>une peur, confiée seulement à un proche</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicHabit>une habitude, plus faite que dite</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicFeeling>ressenti du moment</RWAI_ConvTopicFeeling>
+    <RWAI_ConvTopicGear>porté ou tenu</RWAI_ConvTopicGear>
+    <RWAI_ConvTopicJob>occupé à</RWAI_ConvTopicJob>
+    <RWAI_ConvTopicNearby>quelque chose à proximité</RWAI_ConvTopicNearby>
+    <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>à proximité</RWAI_ConvNearby>
     <RWAI_ConvCardAge>âgé(e) de {0} ans</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>a grandi en tant que {0}</RWAI_ConvCardGrewUp>
@@ -64,7 +79,6 @@
     <RWAI_ConvCardOf>{0} de {1}</RWAI_ConvCardOf>
     <RWAI_ConvCardFrom>un(e) {0} de {1}</RWAI_ConvCardFrom>
     <RWAI_ConvEventTalked>{0} ont discuté ({1})</RWAI_ConvEventTalked>
-    <RWAI_ConvEventTalkedSaid>{0} ont discuté ({1}) : « {2} »</RWAI_ConvEventTalkedSaid>
     <RWAI_ConvEventDied>{0} est mort(e)</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} est mort(e) ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} s'est effondré(e)</RWAI_ConvEventDowned>
