@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>{0} småpratar med {1}.</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>{0} och {1} inleder ett djupt samtal.</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>{0} pikad {1}: en liten, spetsig kommentar.</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>{0} förolämpar {1}.</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0} säger snälla ord till {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>i närheten</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} år gammal</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>växte upp som {0}</RWAI_ConvCardGrewUp>

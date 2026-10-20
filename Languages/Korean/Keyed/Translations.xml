@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>{0} 님이 {1} 님과 가벼운 대화를 나눕니다.</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>{0}(이)와 {1}(이)가 깊은 대화를 나누기 시작합니다.</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>{0}님이 {1}님에게 비꼬는 말을 합니다.</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>{0}님이 {1}님을 모욕합니다.</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0}(이)가 {1}에게 따뜻한 말을 건넸습니다.</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>근처에 있음</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0}세</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>{0}(으)로 성장함</RWAI_ConvCardGrewUp>

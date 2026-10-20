@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>{0} fa due chiacchiere con {1}.</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>{0} e {1} iniziano ad avere una conversazione profonda.</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>{0} offende {1}: una piccola battuta tagliente.</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>{0} insulta {1}.</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0} dice parole gentili a {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>nelle vicinanze</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} anni</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>è cresciuto/a come {0}</RWAI_ConvCardGrewUp>

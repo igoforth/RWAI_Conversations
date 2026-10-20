@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>{0} невимушено базікає з {1}.</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>{0} та {1} починають глибоку розмову.</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>{0} принижує {1}: робить уїдливе зауваження.</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>{0} ображає {1} просто у вічі.</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0} говорить теплі слова {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>поруч</RWAI_ConvNearby>
     <RWAI_ConvCardAge>віком {0} років</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>зростання: {0}</RWAI_ConvCardGrewUp>

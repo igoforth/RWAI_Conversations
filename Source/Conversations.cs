@@ -29,12 +29,12 @@ internal sealed class PendingConversation
     public PlayLogEntry_Interaction? Entry { get; set; }
     // vanilla's thoughts for the def were skipped while the hold was open
     public bool ThoughtsHeld { get; set; }
-    // vanilla's fight roll was skipped (it would have run: the recipient is a spawned humanlike)
-    public bool FightHeld { get; set; }
+    // vanilla's fight roll, made by the hold and held back: true when it started a fight, null when vanilla never got
+    // to roll (the recipient was not a spawned humanlike, or the pair was forced without an interaction)
+    public bool? FightRoll { get; set; }
     public IReadOnlyList<SideOptions> Sides { get; set; } = [];
     public IReadOnlyList<ConversationEscalation> Escalations { get; set; } = [];
-    public float FightPrior { get; set; }
-    public bool FightOffered { get; set; }
+    public LineBounds Lines { get; set; } = LineBounds.Dyad(ConversationCatalog.ChitchatSpec.Budget);
     public IReadOnlyList<EventPawn> Listeners { get; set; } = [];
     public string Place { get; set; } = "";
     public NameSet Names { get; set; } = NameSet.Empty;
@@ -176,8 +176,7 @@ internal sealed class Conversations(ConversationSettings settings)
         var initiator = conversation.Initiator;
         var recipient = conversation.Recipient;
         var spec = conversation.Spec;
-        var seed = conversation.Entry?.ToGameStringFromPOV(initiator).StripTags()
-            ?? SituationReader.Frame("RWAI_ConvLabeled", "{0}: {1}", new[] { initiator.LabelShort, recipient.LabelShort }.ToCommaList(useAnd: true), conversation.Def.label) + SituationReader.Phrases.FullStop;
+        var seed = SituationReader.Beat(spec.Def, conversation.Def, initiator, recipient);
         var scene = SituationReader.Scene(initiator);
         conversation.Place = SituationReader.Place(scene);
         var listeners = initiator.Spawned
@@ -189,11 +188,10 @@ internal sealed class Conversations(ConversationSettings settings)
             .OfType<Pawn>()
             .ToList();
         var lower = Math.Min(initiator.relations?.OpinionOf(recipient) ?? 0, recipient.relations?.OpinionOf(initiator) ?? 0);
-        conversation.FightPrior = recipient.RaceProps.Humanlike && recipient.Spawned ? recipient.interactions.SocialFightChance(conversation.Def, initiator) : 0f;
-        var tally = DriftTally.FromJson(conversation.Session.LatestState(DriftTally.StateKind, DecisionOdds.Name(DecisionKind.SocialFight))?.PayloadJson);
-        conversation.FightOffered = conversation.FightPrior > 0f && DecisionOdds.YesOffered(DecisionKind.SocialFight, conversation.FightPrior, tally);
+        var rolled = conversation.FightRoll == true;
         conversation.Sides = spec.DyadSides();
-        conversation.Escalations = ConversationCatalog.Offered(spec, lower, conversation.FightOffered);
+        conversation.Escalations = ConversationCatalog.Offered(spec, lower, rolled);
+        conversation.Lines = ConversationCatalog.Lines(spec, rolled);
         List<NamedText> names = [.. GameNames.Of(initiator), .. GameNames.Of(recipient), .. listenerPawns.SelectMany(GameNames.Of), .. GameNames.Colony()];
         conversation.Names = new NameSet(names);
         var speakers = new List<ConversationSpeaker>
@@ -201,13 +199,13 @@ internal sealed class Conversations(ConversationSettings settings)
             Speaker(initiator, recipient, listenerPawns),
             Speaker(recipient, initiator, listenerPawns),
         };
-        var fight = conversation.Escalations.Contains(ConversationEscalation.SocialFight) ? new ConversationFight(conversation.FightPrior, DecisionOdds.Floor(DecisionKind.SocialFight)) : null;
-        var trigger = new ConversationTrigger("interaction", spec.Def, conversation.Def.label ?? spec.Def, spec.Tier, spec.Severity, seed, null, null, conversation.Sides, conversation.Escalations, fight);
+        var trigger = new ConversationTrigger("interaction", spec.Def, conversation.Def.label ?? spec.Def, spec.Tier, spec.Severity, seed, null, null, conversation.Sides, conversation.Escalations,
+            ConversationCatalog.Ending(rolled));
         var phrases = SituationReader.Phrases;
         var sceneText = SituationText.Scene(scene, phrases);
         var sharedSeqs = SituationReader.SharedSeqs(conversation.Session, initiator, recipient, conversation.TriggerTick);
         var listenerWire = listenerPawns.Select(p => new ConversationListener(p.thingIDNumber, p.LabelShort, SituationReader.Activity(p) ?? KeyedText.Text("RWAI_ConvNearby") ?? "nearby")).ToList();
-        var lines = LineBounds.Dyad;
+        var lines = conversation.Lines;
         var tick = conversation.TriggerTick;
         _ = Task.Run(() => Submit(conversation, trigger, speakers, listenerWire, sceneText, sharedSeqs, lines, names, tick, phrases));
     }
@@ -280,9 +278,9 @@ internal sealed class Conversations(ConversationSettings settings)
         Fallback(conversation, reason);
     }
 
-    // What the hold kept from vanilla, run now in vanilla's order: the def's thoughts, the fight roll (and the fight's
-    // sentence on the entry), then the Interaction event the log hook left alone. The worker's own outcome ran inside
-    // TryInteractWith for every phase 1 def, since none is consequential.
+    // What the hold kept from vanilla, run now in vanilla's order: the def's thoughts, the fight its roll started (and
+    // the fight's sentence on the entry) while it can still start, then the Interaction event the log hook left alone.
+    // The worker's own outcome ran inside TryInteractWith for every phase 1 def, since none is consequential.
     public static void Fallback(PendingConversation conversation, string reason)
     {
         Feed.Info($"{conversation.Key}: vanilla runs ({reason})");
@@ -294,12 +292,8 @@ internal sealed class Conversations(ConversationSettings settings)
             if (def.initiatorThought is { } mine && Alive(initiator) && Alive(recipient)) Pawn_InteractionsTracker.AddInteractionThought(initiator, recipient, mine);
             if (def.recipientThought is { } theirs && recipient.needs?.mood is not null && Alive(initiator) && Alive(recipient)) Pawn_InteractionsTracker.AddInteractionThought(recipient, initiator, theirs);
         }
-        if (conversation.FightHeld && recipient.Spawned && initiator.Spawned && Alive(recipient) && recipient.interactions.CheckSocialFightStart(def, initiator) && conversation.Entry is { } entry)
-        {
-            entry.extraSentencePacks ??= [];
-            entry.extraSentencePacks.Add(RulePackDefOf.Sentence_SocialFightStarted);
-            entry.ResetCache();
-        }
+        if (ConversationEffects.FightOnFallback(conversation.FightRoll, Alive(initiator) && Alive(recipient), ConversationApply.FightPossible(initiator, recipient)))
+            ConversationApply.StartFight(conversation);
         if (conversation.Entry is { } logged) _ = InteractionCapture.Record(logged);
     }
 

@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>؛</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>يدردش {0} بشكل عابر مع {1}.</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>يبدأ {0} و{1} محادثة عميقة وخاصة.</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>يقوم {0} بالإساءة إلى {1}: تعليق جارح صغير.</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>يُهين {0} {1}.</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0} يقول كلمات طيبة لـ {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>يقف بالقرب</RWAI_ConvNearby>
     <RWAI_ConvCardAge>عمره {0} سنة</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>نشأ كـ {0}</RWAI_ConvCardGrewUp>

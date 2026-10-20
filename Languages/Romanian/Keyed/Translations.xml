@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>{0} poartă o conversație amicală cu {1}.</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>{0} și {1} încep o conversație profundă.</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>{0} îl jignește pe {1}: o scurtă remarcă tăioasă.</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>{0} îl insultă pe {1}.</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0} îi spune cuvinte calde lui {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>în apropiere</RWAI_ConvNearby>
     <RWAI_ConvCardAge>în vârstă de {0} ani</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>a crescut ca {0}</RWAI_ConvCardGrewUp>

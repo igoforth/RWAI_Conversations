@@ -10,14 +10,15 @@ namespace AIConversations;
 // A reply applied on the game thread (CONVERSATION.md 5.5). Every participant is read again first: a dead speaker's
 // side takes nothing and its escalation is dropped, a speaker on another map drops the escalation, and a fight whose
 // preconditions broke (apart, drafted, downed, in a mental state, not possible both ways) cools to a cold shoulder.
-// The lines are stored whatever happened; they play over the pawns only when the reply came soon enough and the two
-// are still near each other.
+// A fight vanilla's roll started is the outcome whatever the reply says. The lines are stored whatever happened; they
+// play over the pawns only when the reply came soon enough and the two are still near each other, and a fight then
+// starts once the last line has played.
 internal static class ConversationApply
 {
     // Returns false when the reply held no usable line, so the caller runs vanilla instead.
     public static bool Apply(Conversations service, PendingConversation conversation, JobResult.Conversation result)
     {
-        var lines = ConversationLines.Clean(result.Lines, 2, LineBounds.Dyad);
+        var lines = ConversationLines.Clean(result.Lines, 2, conversation.Lines);
         if (lines.Count == 0) return false;
         var initiator = conversation.Initiator;
         var recipient = conversation.Recipient;
@@ -26,11 +27,11 @@ internal static class ConversationApply
         var bothAlive = Conversations.Alive(initiator) && Conversations.Alive(recipient);
         var sameMap = initiator.Spawned && recipient.Spawned && initiator.Map == recipient.Map;
         var near = sameMap && initiator.Position.InHorDistOf(recipient.Position, Conversations.BubbleRange);
-        var fightPossible = near && Composed(initiator) && Composed(recipient)
-            && recipient.interactions.SocialFightPossible(initiator) && initiator.interactions.SocialFightPossible(recipient);
-        var escalation = ConversationEffects.AtApply(ConversationEffects.Escalation(conversation.Escalations, result.Escalation), bothAlive, fightPossible);
+        var chosen = ConversationEffects.Escalation(conversation.Escalations, result.Escalation, conversation.FightRoll == true);
+        var escalation = ConversationEffects.AtApply(chosen, bothAlive, FightPossible(initiator, recipient));
         if (!sameMap) escalation = ConversationEscalation.None;
         var tick = (long)Find.TickManager.TicksGame;
+        var played = bothAlive && near && service.Now - conversation.StartedReal <= Conversations.LateSeconds;
 
         foreach (var side in sides)
         {
@@ -41,28 +42,14 @@ internal static class ConversationApply
 
         switch (escalation)
         {
-            case ConversationEscalation.SocialFight:
-                recipient.interactions.StartSocialFight(initiator);
-                if (conversation.Entry is { } entry)
-                {
-                    entry.extraSentencePacks ??= [];
-                    entry.extraSentencePacks.Add(RulePackDefOf.Sentence_SocialFightStarted);
-                }
+            case ConversationEscalation.SocialFight when !played:
+                StartFight(conversation);
                 break;
             case ConversationEscalation.ColdShoulder:
-                var (offended, other) = Offended(conversation);
-                service.ColdShoulder(offended, other, tick);
+                ColdShoulder(service, conversation, tick);
                 break;
             default:
                 break;
-        }
-
-        if (conversation.FightOffered)
-        {
-            var key = DecisionOdds.Name(DecisionKind.SocialFight);
-            var tally = DriftTally.FromJson(conversation.Session.LatestState(DriftTally.StateKind, key)?.PayloadJson)
-                .Add(conversation.FightPrior, escalation == ConversationEscalation.SocialFight);
-            _ = conversation.Session.SetState(DriftTally.StateKind, key, tally.ToJson());
         }
 
         var stored = ConversationLines.Tokenize(lines, conversation.Names);
@@ -85,7 +72,6 @@ internal static class ConversationApply
         var severity = ConversationSeverity.Of(conversation.Spec.Severity, escalation, null, sides);
         var seq = AICoreMod.Events?.Record(new EventEnvelope(tick, severity, payload, pawns), conversation.Key) ?? 0;
 
-        var played = bothAlive && near && service.Now - conversation.StartedReal <= Conversations.LateSeconds;
         if (conversation.Entry is { } log)
         {
             service.Logged(log.LogID, new LoggedConversation(refs, stored) { Played = played });
@@ -93,13 +79,50 @@ internal static class ConversationApply
         }
         if (played)
         {
-            service.Overlay.Play(new Playback(conversation.Key, speakers, [.. stored.Select(l => (l.Speaker, GameNames.Render(l.Text)))], conversation.Priority));
+            service.Overlay.Play(new Playback(conversation.Key, speakers, [.. stored.Select(l => (l.Speaker, GameNames.Render(l.Text)))], conversation.Priority)
+            {
+                Finished = escalation == ConversationEscalation.SocialFight ? () => FightAfterLines(service, conversation) : null,
+            });
         }
         Conversations.Feed.Info($"{conversation.Key} event {seq}: {conversation.Spec.Def} {initiator.LabelShort} and {recipient.LabelShort}, {lines.Count} lines, {string.Join(", ", sides.Select(s => $"{s.From}->{s.To} {s.Thought} {s.Opinion}"))}, {ConversationWords.Of(escalation)}{(played ? "" : ", not played")}");
         return true;
     }
 
     private static bool Composed(Pawn pawn) => !pawn.Drafted && !pawn.Downed && !pawn.InMentalState;
+
+    // Whether the two can come to blows now: near each other on one map, composed, and a fight possible both ways.
+    public static bool FightPossible(Pawn initiator, Pawn recipient) =>
+        initiator.Spawned && recipient.Spawned && initiator.Map == recipient.Map
+        && initiator.Position.InHorDistOf(recipient.Position, Conversations.BubbleRange)
+        && Composed(initiator) && Composed(recipient)
+        && recipient.interactions.SocialFightPossible(initiator) && initiator.interactions.SocialFightPossible(recipient);
+
+    // The fight as vanilla starts it, the recipient against the initiator, with its sentence on the log entry.
+    public static void StartFight(PendingConversation conversation)
+    {
+        conversation.Recipient.interactions.StartSocialFight(conversation.Initiator);
+        if (conversation.Entry is not { } entry) return;
+        entry.extraSentencePacks ??= [];
+        entry.extraSentencePacks.Add(RulePackDefOf.Sentence_SocialFightStarted);
+        entry.ResetCache();
+    }
+
+    // The last line has played: the fight starts, checked once more, unless the game moved on meanwhile.
+    private static void FightAfterLines(Conversations service, PendingConversation conversation)
+    {
+        if (!ReferenceEquals(AICoreMod.Ledger?.Session, conversation.Session) || Current.ProgramState != ProgramState.Playing) return;
+        var (initiator, recipient) = (conversation.Initiator, conversation.Recipient);
+        var now = ConversationEffects.AtApply(ConversationEscalation.SocialFight, Conversations.Alive(initiator) && Conversations.Alive(recipient), FightPossible(initiator, recipient));
+        Conversations.Feed.Info($"{conversation.Key}: after the lines, {ConversationWords.Of(now)}");
+        if (now == ConversationEscalation.SocialFight) StartFight(conversation);
+        else if (now == ConversationEscalation.ColdShoulder) ColdShoulder(service, conversation, Find.TickManager.TicksGame);
+    }
+
+    private static void ColdShoulder(Conversations service, PendingConversation conversation, long tick)
+    {
+        var (offended, other) = Offended(conversation);
+        service.ColdShoulder(offended, other, tick);
+    }
 
     // Who turns the cold shoulder: the recipient of a slight or an insult; in chitchat, whichever thinks less of the other.
     private static (Pawn Offended, Pawn Other) Offended(PendingConversation conversation)

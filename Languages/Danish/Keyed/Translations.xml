@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>{0} snakker løst og fast med {1}.</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>{0} og {1} indleder en dyb samtale.</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>{0} fornærmer {1}: en lille, spids bemærkning.</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>{0} fornærmer {1}.</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0} siger pæne ord til {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>i nærheden</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} år gammel</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>voksede op som {0}</RWAI_ConvCardGrewUp>

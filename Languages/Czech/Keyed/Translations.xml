@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>Postava {0} klábosí s postavou {1}.</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>{0} a {1} se pouští do hlubokého rozhovoru.</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>{0} uráží postavu {1}: dělá drobnou, kousavou poznámku.</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>{0} uráží postavu {1} přímo do očí.</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0} říká vřelá slova postavě {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>poblíž</RWAI_ConvNearby>
     <RWAI_ConvCardAge>Věk: {0} let</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>vyrůstal jako {0}</RWAI_ConvCardGrewUp>

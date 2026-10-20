@@ -99,6 +99,16 @@
     <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label followed by what it labels: {0} is the label (a time, a name), {1} the text. -->
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} chats casually with {1} (two people's names). -->
+    <RWAI_ConvBeatChitchat>{0} makes small talk with {1}.</RWAI_ConvBeatChitchat>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} and {1} (two people's names) begin a long, personal conversation. -->
+    <RWAI_ConvBeatDeepTalk>{0} and {1} fall into a deep talk.</RWAI_ConvBeatDeepTalk>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} makes a small, cutting remark that belittles {1} (two people's names). -->
+    <RWAI_ConvBeatSlight>{0} slights {1}: a small cutting remark.</RWAI_ConvBeatSlight>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} insults {1} (two people's names) to their face. -->
+    <RWAI_ConvBeatInsult>{0} insults {1}.</RWAI_ConvBeatInsult>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} says something warm and kind to {1} (two people's names). -->
+    <RWAI_ConvBeatKindWords>{0} says kind words to {1}.</RWAI_ConvBeatKindWords>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What a bystander is doing when the game reports nothing: just standing nearby. -->
     <RWAI_ConvNearby>nearby</RWAI_ConvNearby>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's age: {0} is the number of years. -->

@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>...</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>{0} kletst een beetje met {1}.</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>{0} en {1} raken in een diep gesprek wikkelen.</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>{0} kleineert {1}: een kleine, scherpe opmerking.</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>{0} beledigt {1}.</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0} zegt lieve woorden tegen {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>in de buurt</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} jaar oud</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>groeide op als {0}</RWAI_ConvCardGrewUp>

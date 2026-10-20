@@ -230,6 +230,22 @@ internal static class SituationReader
         return Frame("RWAI_ConvLabeled", "{0}: {1}", pawn.LabelShort, string.Join(p.ClauseSeparator, facts)) + p.FullStop + "\n";
     }
 
+    // What happens, as it happens: the def's present-tense beat from its RWAI_ConvBeat* frame ("Ada insults Bo."), or the
+    // def's label after the pair for a def without one.
+    public static string Beat(string def, InteractionDef interaction, Pawn initiator, Pawn recipient) => BeatFrame(def) is { } english
+        ? Frame("RWAI_ConvBeat" + def, english, initiator.LabelShort, recipient.LabelShort)
+        : Frame("RWAI_ConvLabeled", "{0}: {1}", new[] { initiator.LabelShort, recipient.LabelShort }.ToCommaList(useAnd: true), interaction.label) + Phrases.FullStop;
+
+    private static string? BeatFrame(string def) => def switch
+    {
+        "Chitchat" => "{0} makes small talk with {1}.",
+        "DeepTalk" => "{0} and {1} fall into a deep talk.",
+        "Slight" => "{0} slights {1}: a small cutting remark.",
+        "Insult" => "{0} insults {1}.",
+        "KindWords" => "{0} says kind words to {1}.",
+        _ => null,
+    };
+
     // A keyed frame filled in: the active language's when it takes the English one's placeholders, else the English.
     public static string Frame(string key, string english, params object[] args) => TextFrame.Format(KeyedText.Frame(key, english), args);
 

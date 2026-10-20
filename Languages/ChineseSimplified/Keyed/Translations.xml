@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>；</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>。</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}：{1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>{0}正在与{1}闲聊。</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>{0}与{1}开始了一场深入的交谈。</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>{0} 挖苦了 {1}：一句尖酸刻薄的小插话。</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>{0}当面辱骂了{1}。</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0}对{1}说了些温馨的话。</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>在附近</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0}岁</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>成长经历为{0}</RWAI_ConvCardGrewUp>

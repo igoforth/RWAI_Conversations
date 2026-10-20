@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>semikoolon</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>{0} vestleb vabas õhkkonnas isikuga {1}.</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>{0} ja {1} alustavad sügavat vestlust.</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>{0} riivab isikut {1}: väike lõikav märkus.</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>{0} solvab isikut {1}.</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0} ütleb isikule {1} lahkeid sõnu.</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>lähedal</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} aastat vana</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>kasvas üles kui {0}</RWAI_ConvCardGrewUp>

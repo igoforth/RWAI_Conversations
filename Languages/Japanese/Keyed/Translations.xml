@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>；</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>。</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>{0}は{1}と雑談している。</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>{0}と{1}が深い話を始めます。</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>{0}が{1}に嫌味を言う：少し刺のある一言。</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>{0}が{1}を直接侮辱しています。</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0}は{1}に優しい言葉をかけている。</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>近くにたたずんでいる</RWAI_ConvNearby>
     <RWAI_ConvCardAge>樹齢{0}年</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>{0}として育った</RWAI_ConvCardGrewUp>

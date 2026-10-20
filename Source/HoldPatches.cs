@@ -7,8 +7,9 @@ using Verse;
 namespace AIConversations;
 
 // The hold (CONVERSATION.md 3.1). A prefix on TryInteractWith asks the scheduler; when it admits, a scope stays open
-// until the finalizer, and inside it the def's thoughts (AddInteractionThought) and the fight roll
-// (CheckSocialFightStart) are skipped and AICore's log hook leaves the Interaction event alone. Everything else in
+// until the finalizer, and inside it the def's thoughts (AddInteractionThought) are skipped, the fight roll
+// (CheckSocialFightStart) is made and kept for the conversation without starting the fight, and AICore's log hook
+// leaves the Interaction event alone. Everything else in
 // TryInteractWith runs: the XP, the icon bubble, both pawns' interaction times and the PlayLogEntry_Interaction, which
 // the conversation is keyed to. TryInteractRandomly marks the chat loop's own picks; a directed call of the same def
 // (an insulting spree's JobDriver_Insult) is not held. Game thread only.
@@ -125,14 +126,24 @@ public static class Pawn_InteractionsTracker_AddInteractionThought_Patch
     }
 }
 
+// Vanilla's roll at vanilla's point, drawn once: the same checks and the same Rand.Value against SocialFightChance.
+// The fight itself waits for the conversation, which writes toward it and starts it (or the fallback does).
 [HarmonyPatch(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.CheckSocialFightStart))]
 public static class Pawn_InteractionsTracker_CheckSocialFightStart_Patch
 {
-    public static bool Prefix(Pawn ___pawn, Pawn initiator, ref bool __result)
+    public static bool Prefix(Pawn_InteractionsTracker __instance, Pawn ___pawn, InteractionDef interaction, Pawn initiator, ref bool __result)
     {
         if (!HoldScope.Holds(___pawn, initiator)) return true;
-        HoldScope.Current!.FightHeld = true;
+        var conversation = HoldScope.Current!;
         __result = false;
+        if (!DebugSettings.enableRandomMentalStates || ___pawn.needs?.mood is null || TutorSystem.TutorialMode)
+        {
+            conversation.FightRoll = false;
+            return false;
+        }
+        var chance = __instance.SocialFightChance(interaction, initiator);
+        conversation.FightRoll = DebugSettings.alwaysSocialFight || Rand.Value < chance;
+        Conversations.Feed.Debug($"{conversation.Key}: fight {(conversation.FightRoll == true ? "rolled" : "passed")} at {chance:P1}");
         return false;
     }
 }

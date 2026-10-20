@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>{0} jutustelee niitä näitä henkilön {1} kanssa.</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>{0} ja {1} uppoutuvat syvälliseen keskusteluun.</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>{0} loukkaa henkilöä {1}: pieni, terävä huomautus.</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>{0} loukkaa henkilöä {1}.</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0} sanoo lämpimiä sanoja henkilölle {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>lähistöllä</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0}-vuotias</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>kasvoi nimikkeellä {0}</RWAI_ConvCardGrewUp>

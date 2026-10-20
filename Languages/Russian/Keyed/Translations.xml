@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>{0} болтает о том о сём с {1}.</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>{0} и {1} ведут глубокий личный разговор.</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>{0} отпускает едкое замечание в адрес {1}.</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>{0} оскорбляет {1}.</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0} говорит тёплые слова {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>поблизости</RWAI_ConvNearby>
     <RWAI_ConvCardAge>Возраст: {0} лет</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>Детство: {0}</RWAI_ConvCardGrewUp>

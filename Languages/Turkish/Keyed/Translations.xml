@@ -54,6 +54,11 @@
     <RWAI_ConvSemicolon>;</RWAI_ConvSemicolon>
     <RWAI_ConvFullStop>.</RWAI_ConvFullStop>
     <RWAI_ConvLabeled>{0}: {1}</RWAI_ConvLabeled>
+    <RWAI_ConvBeatChitchat>{0}, {1} ile havadan sudan konuşuyor.</RWAI_ConvBeatChitchat>
+    <RWAI_ConvBeatDeepTalk>{0} ve {1} derin bir sohbete dalıyor.</RWAI_ConvBeatDeepTalk>
+    <RWAI_ConvBeatSlight>{0}, {1} kişisini aşağılıyor: küçük, kırıcı bir laf.</RWAI_ConvBeatSlight>
+    <RWAI_ConvBeatInsult>{0}, {1} kişisinin yüzüne hakaret ediyor.</RWAI_ConvBeatInsult>
+    <RWAI_ConvBeatKindWords>{0}, {1} kişisine güzel sözler söylüyor.</RWAI_ConvBeatKindWords>
     <RWAI_ConvNearby>yakınlarda</RWAI_ConvNearby>
     <RWAI_ConvCardAge>{0} yaşında</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>{0} olarak büyüdü</RWAI_ConvCardGrewUp>

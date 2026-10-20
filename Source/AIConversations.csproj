@@ -81,6 +81,7 @@
 
     <ItemGroup>
         <Compile Include="AIConversationsMod.cs" />
+        <Compile Include="BubbleLayout.cs" />
         <Compile Include="BubbleOverlay.cs" />
         <Compile Include="ConversationApply.cs" />
         <Compile Include="ConversationDevActions.cs" />
