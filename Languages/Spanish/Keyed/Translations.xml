@@ -71,4 +71,6 @@
     <RWAI_ConvEventDiedOf>{0} murió ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} se quedó incapacitado/a</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} quedó incapacitado/a ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_Conversations_FeatureTalk>las conversaciones de los colonos</RWAI_Conversations_FeatureTalk>
+    <RWAI_Conversations_StatusPatchFailed>Desactivado: no pudo iniciarse junto a otro mod</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>

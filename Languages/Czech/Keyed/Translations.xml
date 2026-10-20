@@ -71,4 +71,6 @@
     <RWAI_ConvEventDiedOf>Postava {0} zemřela ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>Postava {0} byla neschopná pohybu</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>Postava {0} byla neschopna pohybu ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_Conversations_FeatureTalk>rozhovory kolonistů</RWAI_Conversations_FeatureTalk>
+    <RWAI_Conversations_StatusPatchFailed>Vypnuto: nelze spustit spolu s jiným modem</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>

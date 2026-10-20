@@ -71,4 +71,6 @@
     <RWAI_ConvEventDiedOf>{0} ist gestorben ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} wurde kampfunfähig</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} wurde kampfunfähig ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_Conversations_FeatureTalk>Gespräche der Kolonisten</RWAI_Conversations_FeatureTalk>
+    <RWAI_Conversations_StatusPatchFailed>Aus: konnte neben einer anderen Mod nicht starten</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>

@@ -133,5 +133,8 @@
     <RWAI_ConvEventDowned>{0} went down</RWAI_ConvEventDowned>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} is a person who was incapacitated, {1} the cause. -->
     <RWAI_ConvEventDownedBy>{0} went down ({1})</RWAI_ConvEventDownedBy>
-
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the conversations it writes between colonists. -->
+    <RWAI_Conversations_FeatureTalk>colonists' conversations</RWAI_Conversations_FeatureTalk>
+    <!-- The status line on the mod's settings card when its changes to the game could not be applied at startup, most likely because of another mod; colonists then talk as in the base game. -->
+    <RWAI_Conversations_StatusPatchFailed>Off: it could not start alongside another mod</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>

@@ -71,4 +71,6 @@
     <RWAI_ConvEventDiedOf>{0}已死亡（死因：{1}）</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0}倒下了</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0}倒下了（{1}）</RWAI_ConvEventDownedBy>
+    <RWAI_Conversations_FeatureTalk>殖民者之间的对话</RWAI_Conversations_FeatureTalk>
+    <RWAI_Conversations_StatusPatchFailed>已关闭：无法与另一个模组同时启动</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>

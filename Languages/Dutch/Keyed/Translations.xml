@@ -71,4 +71,6 @@
     <RWAI_ConvEventDiedOf>{0} is overleden ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} raakte uitgeschakeld</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} raakte uitgeschakeld ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_Conversations_FeatureTalk>gesprekken tussen kolonisten</RWAI_Conversations_FeatureTalk>
+    <RWAI_Conversations_StatusPatchFailed>Uit: kon niet starten naast een andere mod</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>

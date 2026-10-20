@@ -71,4 +71,6 @@
     <RWAI_ConvEventDiedOf>{0} kuoli ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} tuupertui</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} tuupertui ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_Conversations_FeatureTalk>siirtolaisten keskustelut</RWAI_Conversations_FeatureTalk>
+    <RWAI_Conversations_StatusPatchFailed>Pois päältä: ei voinut käynnistyä toisen modin rinnalla</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>

@@ -71,4 +71,6 @@
     <RWAI_ConvEventDiedOf>{0} 사망({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0}(이)가 쓰러졌습니다</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0}(이)가 무력화됨({1})</RWAI_ConvEventDownedBy>
+    <RWAI_Conversations_FeatureTalk>정착민 간의 대화</RWAI_Conversations_FeatureTalk>
+    <RWAI_Conversations_StatusPatchFailed>꺼짐: 다른 모드와 함께 시작할 수 없었습니다</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>

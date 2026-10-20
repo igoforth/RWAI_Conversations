@@ -71,4 +71,6 @@
     <RWAI_ConvEventDiedOf>{0} dog ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} däckade</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} blev oskadliggjord ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_Conversations_FeatureTalk>kolonisternas samtal</RWAI_Conversations_FeatureTalk>
+    <RWAI_Conversations_StatusPatchFailed>Av: kunde inte starta tillsammans med en annan mod</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>

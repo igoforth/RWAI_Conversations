@@ -71,4 +71,6 @@
     <RWAI_ConvEventDiedOf>{0} a murit ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} a fost incapacitat</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} a fost incapacitat ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_Conversations_FeatureTalk>conversațiile coloniștilor</RWAI_Conversations_FeatureTalk>
+    <RWAI_Conversations_StatusPatchFailed>Oprit: nu a putut porni alături de un alt mod</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>

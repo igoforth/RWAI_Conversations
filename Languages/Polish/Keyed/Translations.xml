@@ -71,4 +71,6 @@
     <RWAI_ConvEventDiedOf>{0} zmarł/a ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} padł(a) na ziemię</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} został(a) powalony/a ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_Conversations_FeatureTalk>rozmowy kolonistów</RWAI_Conversations_FeatureTalk>
+    <RWAI_Conversations_StatusPatchFailed>Wyłączone: nie mogło się uruchomić obok innego moda</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>

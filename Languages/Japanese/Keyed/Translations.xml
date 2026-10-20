@@ -71,4 +71,6 @@
     <RWAI_ConvEventDiedOf>{0}が死亡しました（原因: {1}）</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0}が倒れました</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0}が倒れました（{1}）</RWAI_ConvEventDownedBy>
+    <RWAI_Conversations_FeatureTalk>入植者同士の会話</RWAI_Conversations_FeatureTalk>
+    <RWAI_Conversations_StatusPatchFailed>オフ：別のMODと一緒に開始できませんでした</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>

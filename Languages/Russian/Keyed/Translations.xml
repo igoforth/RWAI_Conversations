@@ -71,4 +71,6 @@
     <RWAI_ConvEventDiedOf>{0} погибает ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} теряет способность двигаться</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>Персонаж {0} потерял(а) способность двигаться ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_Conversations_FeatureTalk>разговоры колонистов</RWAI_Conversations_FeatureTalk>
+    <RWAI_Conversations_StatusPatchFailed>Выключено: не удалось запустить вместе с другим модом</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>

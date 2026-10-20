@@ -11,7 +11,7 @@ public class AIConversationsMod : Mod, ISettingsCardProvider
     // AIConversations binds to AICore's public surface (the conversation job and rules in RWAI.Core, InteractionCapture,
     // Witnesses, ProfileService.Card, the card contract), so it needs at least this AICore version; the mods are
     // released together on the Workshop. An older AICore gets a readable error and no patches.
-    public const string MinimumCoreVersion = "0.0.2.0";
+    public const string MinimumCoreVersion = "0.0.6.0";
 
     // Interaction Bubbles draws the log's text in bubbles of its own; with it active, the log keeps vanilla's sentence
     // for an entry the overlay already played.
@@ -27,6 +27,11 @@ public class AIConversationsMod : Mod, ISettingsCardProvider
     internal static Conversations? Conversations { get; private set; }
 
     public static bool InteractionBubblesActive { get; private set; }
+
+    // What patching left out (ModPatches). The hold's patches only work together (a hold whose thought skip or fight
+    // roll is missing would lose vanilla's effects), so one failure takes every patch of the mod off again and the
+    // colonists talk as vanilla has them; the card says so.
+    public static PatchReport? Patches { get; private set; }
 
     public AIConversationsMod(ModContentPack content)
         : base(content)
@@ -45,7 +50,15 @@ public class AIConversationsMod : Mod, ISettingsCardProvider
         InteractionBubblesActive = ModsConfig.IsActive(InteractionBubblesId);
 
         Harmony harmony = new("net.trojan.rimworld.mod.AIConversations");
-        harmony.PatchAll();
+        var patches = ModPatches.Apply(harmony, typeof(AIConversationsMod).Assembly, Log, "RWAI_Conversations_FeatureTalk");
+        Patches = patches;
+        if (patches.Failed)
+        {
+            harmony.UnpatchAll(harmony.Id);
+            Conversations = null;
+            Log.Error($"Conversations are off for this session: {patches.Failures.Count} of the hold's patches could not be applied, so none are kept and colonists talk as in the base game.");
+            return;
+        }
 #if DEVLOG
         ConversationDevActions.Install(Conversations);
 #endif
@@ -73,11 +86,13 @@ public class AIConversationsMod : Mod, ISettingsCardProvider
         () => SettingsCardBanner.Load(Content),
         StatusLine,
         Settings is { } settings ? new ConversationSettingsPage(settings, settings.Write) : null,
-        Tooltip: Content.ModMetaData.Description);
+        NeedsAttention: () => Patches?.Failed == true,
+        Tooltip: ModPatches.Tooltip(Content.ModMetaData.Description, Patches));
 
     private static string StatusLine()
     {
         if (CoreVersionProblem is not null) return CoreVersionProblem;
+        if (Patches?.Failed == true) return "RWAI_Conversations_StatusPatchFailed".Translate().ToString();
         if (Settings is not { } settings) return "";
         return settings.ColonistsTalk
             ? "RWAI_Conversations_StatusOn".Translate(ConversationSettingsPage.RateLabel(settings.Rate)).ToString()

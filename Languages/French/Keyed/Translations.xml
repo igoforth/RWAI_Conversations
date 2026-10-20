@@ -71,4 +71,6 @@
     <RWAI_ConvEventDiedOf>{0} est mort(e) ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} s'est effondré(e)</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} s'est effondré(e) ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_Conversations_FeatureTalk>les conversations des colons</RWAI_Conversations_FeatureTalk>
+    <RWAI_Conversations_StatusPatchFailed>Désactivé : n'a pas pu démarrer avec un autre mod</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>

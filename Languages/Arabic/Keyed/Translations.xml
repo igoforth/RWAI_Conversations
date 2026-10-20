@@ -71,4 +71,6 @@
     <RWAI_ConvEventDiedOf>مات {0} ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>سقط {0} عاجزًا عن الحركة</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>عَجَزَ {0} عَنِ الحَرَكَةِ ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_Conversations_FeatureTalk>محادثات المستعمرين</RWAI_Conversations_FeatureTalk>
+    <RWAI_Conversations_StatusPatchFailed>متوقف: تعذّر تشغيله مع تعديل آخر</RWAI_Conversations_StatusPatchFailed>
 </LanguageData>
