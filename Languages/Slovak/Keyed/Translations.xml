@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>vrelý</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>priateľ</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>blízky</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0} o {1}: {2} (názor {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0} o {1}: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>si ľahko rozumie</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>lezie {0} na nervy</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>milá spomienka: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>niečo neďaleko</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>neďaleko</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>Vek: {0} rokov</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>vyrastala ako {0}</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>potom {0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{0} z frakcie {1}</RWAI_ConvCardOf>

@@ -82,8 +82,8 @@
     <RWAI_ConvOpinionFriend>friend</RWAI_ConvOpinionFriend>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. How one person regards another: a close friend, very attached (not the verb 'to close'). -->
     <RWAI_ConvOpinionClose>close</RWAI_ConvOpinionClose>
-    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. How one person regards another: {0} is the person, {1} the other person, {2} an opinion word (friend, dislikes), {3} the opinion number from -100 to 100. Example: Ada about Bo: friend (opinion 34). -->
-    <RWAI_ConvStance>{0} about {1}: {2} (opinion {3})</RWAI_ConvStance>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. How one person regards another: {0} is the person, {1} the other person, {2} an opinion word (friend, dislikes), {3} the opinion number from -100 to 100. Example: Ada about Bo: friend (34). -->
+    <RWAI_ConvStance>{0} about {1}: {2} ({3})</RWAI_ConvStance>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Two people's personalities are naturally compatible; they get along easily with each other (not boarding a vehicle). -->
     <RWAI_ConvGetsOn>gets on easily</RWAI_ConvGetsOn>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. The other person irritates and annoys {0} (a person's name) by their very nature. -->
@@ -162,8 +162,6 @@
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What a bystander is doing when the game reports nothing: just standing nearby. -->
     <RWAI_ConvNearby>nearby</RWAI_ConvNearby>
-    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's age: {0} is the number of years. -->
-    <RWAI_ConvCardAge>{0} years old</RWAI_ConvCardAge>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's childhood: {0} is their childhood backstory title (vatgrown child). -->
     <RWAI_ConvCardGrewUp>grew up as {0}</RWAI_ConvCardGrewUp>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A person's adulthood, following the childhood: {0} is their adult backstory title (mercenary). -->

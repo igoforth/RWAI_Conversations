@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>sıcak</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>arkadaşı</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>yakın</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0}, {1} hakkında: {2} (düşünce {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0}, {1} hakkında: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>kolayca anlaşır</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>{0} kişisini gıcık ediyor</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>güzel anı: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>yakında bir şey</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>yakınlarda</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>{0} yaşında</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>{0} olarak büyüdü</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>sonra {0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{1} grubunun {0} kişisi</RWAI_ConvCardOf>

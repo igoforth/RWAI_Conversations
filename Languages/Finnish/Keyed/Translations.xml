@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>lämmin</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>ystävä</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>läheinen</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0} henkilöstä {1}: {2} (mielipide {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0} henkilöstä {1}: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>tulee helposti toimeen</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>ärsyttää henkilöä {0}</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>lämmin muisto: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>jotain lähellä</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>lähistöllä</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>{0}-vuotias</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>kasvoi nimikkeellä {0}</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>sitten {0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>ryhmän {1} {0}</RWAI_ConvCardOf>

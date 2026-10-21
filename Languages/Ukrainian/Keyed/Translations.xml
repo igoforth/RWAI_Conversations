@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>тепле</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>друг</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>близький друг</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0} про {1}: {2} (думка {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0} про {1}: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>легко знаходить спільну мову</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>дратує {0}</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>теплий спогад: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>щось поруч</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>поруч</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>віком {0} років</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>зростання: {0}</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>потім {0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{0} поселення {1}</RWAI_ConvCardOf>

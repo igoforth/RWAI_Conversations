@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>meleg</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>barát</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>közeli</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0} véleménye erről: {1}: {2} (vélemény: {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0} véleménye erről: {1}: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>könnyen kijön</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>idegesíti {0}-t</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>kedves emlék: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>valami a közelben</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>a közelben</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>{0} éves</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>gyerekkora: {0}</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>majd {0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{1} {0}ja</RWAI_ConvCardOf>

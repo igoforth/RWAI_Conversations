@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>دافئ</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>صديق</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>قريب جداً</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>رأي {0} في {1}: {2} (تقييم الرأي {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>رأي {0} في {1}: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>ينسجم بسهولة</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>يثير إزعاج {0}</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>ذكرى عزيزة: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>شيء قريب</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>يقف بالقرب</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>عمره {0} سنة</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>نشأ كـ {0}</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>ثم {0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{0} التابع لـ {1}</RWAI_ConvCardOf>

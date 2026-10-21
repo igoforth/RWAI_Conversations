@@ -16,7 +16,7 @@ public class BubbleTimelineTests
     {
         Assert.Equal(10, BubbleTimeline.Length("Not again."));
         Assert.True(BubbleTimeline.Length("又来了，真是的。") > 2 * "又来了，真是的。".Length);
-        var playback = new Playback("c", [], [(0, new string('話', 60))], 1);
+        var playback = new Playback("c", [], [(0, new string('話', 60), false)], 1);
         Assert.True(BubbleTimeline.Duration(playback.Lengths[0]) > BubbleTimeline.Duration(60));
     }
 
@@ -51,7 +51,7 @@ public class BubbleTimelineTests
     {
         var overlay = new BubbleOverlay();
         var finished = 0;
-        var playback = new Playback("c1", [], [(0, "Say it again."), (1, "Gladly.")], 1) { Finished = () => finished++ };
+        var playback = new Playback("c1", [], [(0, "Say it again.", false), (1, "Gladly.", true)], 1) { Finished = () => finished++ };
         var total = BubbleTimeline.Total(playback.Lengths);
         overlay.Play(playback);
         overlay.Advance(0, paused: false);
@@ -64,7 +64,7 @@ public class BubbleTimelineTests
         Assert.Equal(1, finished);
         Assert.Equal(0, overlay.Count);
 
-        overlay.Play(new Playback("c2", [], [(0, "Hm.")], 1) { Finished = () => finished++ });
+        overlay.Play(new Playback("c2", [], [(0, "Hm.", true)], 1) { Finished = () => finished++ });
         overlay.Clear();
         overlay.Advance(total + 20, paused: false);
         Assert.Equal(1, finished);

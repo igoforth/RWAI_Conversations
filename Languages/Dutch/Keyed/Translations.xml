@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>warm</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>vriend</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>hecht</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0} over {1}: {2} (mening {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0} over {1}: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>kan het gemakkelijk vinden</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>werkt {0} op de zenuwen</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>dierbare herinnering: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>iets in de buurt</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>in de buurt</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>{0} jaar oud</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>groeide op als {0}</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>daarna {0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{0} van {1}</RWAI_ConvCardOf>

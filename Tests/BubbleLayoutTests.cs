@@ -170,4 +170,18 @@ public class BubbleLayoutTests
 
         Assert.All(placed, p => Assert.NotNull(p.Tail));
     }
+
+    [Fact]
+    public void A_thought_trails_two_shrinking_dots_from_the_box_and_clear_of_the_head()
+    {
+        var head = new Vector2(600f, 600f);
+        var placed = BubbleLayout.Place([(head, new Vector2(200f, 40f))], ScreenWidth, ScreenHeight)[0];
+        var (near, far) = BubbleLayout.ThoughtDots(placed.Tail!.Value);
+
+        Assert.True(near.yMin >= placed.Box.yMax);
+        Assert.True(far.yMin > near.yMax);
+        Assert.True(far.width < near.width);
+        Assert.Equal(near.center.x, far.center.x, 3);
+        Assert.True(far.yMax <= head.y);
+    }
 }

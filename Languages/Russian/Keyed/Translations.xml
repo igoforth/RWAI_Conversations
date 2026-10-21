@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>тепло</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>друг</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>близкий друг</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0} к {1}: {2} (отношение {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0} o {1}: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>легко сходится</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>действует {0} на нервы самой своей сутью</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>Тёплое воспоминание: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>что-то рядом</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>поблизости</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>Возраст: {0} лет</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>Детство: {0}</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>затем {0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{0} поселения «{1}»</RWAI_ConvCardOf>

@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>溫和</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>朋友</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>摯友</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0} 對 {1} 的評價：{2} (好感度 {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0}對{1}的看法：{2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>性格投合</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>天生就讓{0}感到煩躁與厭惡</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>美好的回憶：{0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>附近的東西</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0}（{1}）</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>在附近</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>{0} 歲</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>成長背景為{0}</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>接著是{0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{1}的{0}</RWAI_ConvCardOf>

@@ -22,6 +22,8 @@ internal static class BubbleLayout
     public const float StackGap = 4f;
     public const float TailWidth = 6f;
     public const float TailHeight = 5f;
+    public const float NearDot = 4f;
+    public const float FarDot = 2f;
 
     // The box around text: its width and height in UI units, the text's area being the box less PadX and PadY.
     public static Vector2 Size(string text, BubbleMeasure measure, float screenWidth)
@@ -89,6 +91,17 @@ internal static class BubbleLayout
 
     private static bool Overlaps(Rect box, float x, float y, Vector2 size) =>
         x < box.xMax + StackGap && x + size.x > box.xMin - StackGap && y < box.yMax + StackGap && y + size.y > box.yMin - StackGap;
+
+    // A thought's tail: two dots stepping down from the box toward the thinker where the speech tail would be (the tail
+    // rect overlaps the box by a unit), the near one just under the box and the smaller far one under it, both clear
+    // of the head by the rest of Lift.
+    public static (Rect Near, Rect Far) ThoughtDots(Rect tail)
+    {
+        var centre = tail.x + (tail.width / 2f);
+        var near = new Rect(centre - (NearDot / 2f), tail.y + 2f, NearDot, NearDot);
+        var far = new Rect(centre - (FarDot / 2f), near.yMax + 1f, FarDot, FarDot);
+        return (near, far);
+    }
 
     // The lower bound wins on a screen too small for the box: the box keeps its top-left corner on screen.
     private static float Clamp(float value, float min, float max) => Math.Max(min, Math.Min(value, max));

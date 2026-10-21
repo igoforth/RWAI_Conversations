@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>따뜻함</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>친구</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>친밀한</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{1}에 대한 {0}의 생각: {2} (우호도 {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0}이(가) 생각하는 {1}: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>쉽게 친해짐</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>{0}의 신경을 긁음</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>좋은 기억: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>근처에 있는 것</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>근처에 있음</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>{0}세</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>{0}(으)로 성장함</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>이후 {0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{1}의 {0}</RWAI_ConvCardOf>

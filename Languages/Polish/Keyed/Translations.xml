@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>ciepły</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>przyjaciel</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>bliski</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0} o {1}: {2} (opinia {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0} o {1}: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>łatwo dogaduje się</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>działa {0} na nerwy</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>miłe wspomnienie: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>coś w pobliżu</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>obok</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>Wiek: {0} lat</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>wychowywał(a) się jako {0}</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>potem jako {0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{0} frakcji {1}</RWAI_ConvCardOf>

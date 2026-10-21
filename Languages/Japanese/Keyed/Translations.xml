@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>好意的</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>友達</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>親友</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0}の{1}に対する評価: {2} (心情 {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0}の{1}に対する評価: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>気が合う</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>存在するだけで{0}にいら立ちと不快感を与える</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>良い思い出: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>近くにあるもの</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0}（{1}）</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>近くにたたずんでいる</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>樹齢{0}年</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>{0}として育った</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>その後{0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{1}の{0}</RWAI_ConvCardOf>

@@ -110,7 +110,7 @@ internal static class ConversationApply
         resolved.Letter?.Send(conversation);
         if (played)
         {
-            service.Overlay.Play(new Playback(conversation.Key, speakers, [.. stored.Select(l => (l.Speaker, GameNames.Render(l.Text)))], conversation.Priority)
+            service.Overlay.Play(new Playback(conversation.Key, speakers, [.. stored.Select(l => (l.Speaker, GameNames.Render(l.Text), l.Thought == true))], conversation.Priority)
             {
                 Finished = escalation == ConversationEscalation.SocialFight && !fighting ? () => FightAfterLines(conversation) : null,
             });

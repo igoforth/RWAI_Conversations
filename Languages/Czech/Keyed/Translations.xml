@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>vřelý</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>přítel</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>blízký přítel</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0} o postavě {1}: {2} (vztah {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0} o {1}: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>si snadno rozumí</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>jde postavě {0} na nervy</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>vřelá vzpomínka: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>něco poblíž</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>poblíž</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>Věk: {0} let</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>vyrůstal jako {0}</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>poté {0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{0} frakce {1}</RWAI_ConvCardOf>

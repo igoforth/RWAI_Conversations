@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>caldă</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>prieten</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>prieten apropiat</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0} despre {1}: {2} (părere {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0} despre {1}: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>se înțelege ușor</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>îl calcă pe nervi pe {0}</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>amintire plăcută: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>ceva în apropiere</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>în apropiere</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>în vârstă de {0} ani</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>a crescut ca {0}</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>apoi {0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{0} din {1}</RWAI_ConvCardOf>

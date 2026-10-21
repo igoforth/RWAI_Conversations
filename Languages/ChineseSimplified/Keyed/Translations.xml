@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>温和</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>朋友</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>亲密</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0}对{1}的看法：{2}（好感度：{3}）</RWAI_ConvStance>
+    <RWAI_ConvStance>{0}对{1}的看法：{2}（{3}）</RWAI_ConvStance>
     <RWAI_ConvGetsOn>相处融洽</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>天生就让{0}感到烦躁不安</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>美好回忆：{0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>附近的东西</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0}（{1}）</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>在附近</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>{0}岁</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>成长经历为{0}</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>而后成为{0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{1}的{0}</RWAI_ConvCardOf>

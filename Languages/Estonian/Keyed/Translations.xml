@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>soe</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>sõber</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>lähedane</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0} isiku {1} kohta: {2} (arvamus {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0} isikust {1}: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>saa sobivalt läbi</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>käib {0}-le närvidele</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>ilus mälestus: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>midagi lähedal</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>lähedal</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>{0} aastat vana</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>kasvas üles kui {0}</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>siis {0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>fraktsiooni {1} {0}</RWAI_ConvCardOf>

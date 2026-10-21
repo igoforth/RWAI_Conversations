@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text;
 using AICore;
 using AICore.Conversations;
@@ -211,13 +210,13 @@ internal static class SituationReader
 
     public static bool Selected(Pawn pawn) => Find.Selector?.IsSelected(pawn) == true;
 
-    // A thin card for a pawn with no profile yet: age, gender, traits, the backstory titles, faction and kind, in the
-    // game's labels and the RWAI_ConvCard* frames.
+    // A thin card for a pawn with no profile yet: traits, the backstory titles, faction and kind, in the game's labels
+    // and the RWAI_ConvCard* frames; empty when the game knows none of them. The server heads every card with the
+    // name, gender and age itself.
     public static string ThinCard(Pawn pawn)
     {
         var p = Phrases;
-        List<string> facts = [Frame("RWAI_ConvCardAge", "{0} years old", pawn.ageTracker.AgeBiologicalYears.ToString(CultureInfo.InvariantCulture))];
-        if (pawn.gender != Gender.None) facts.Add(pawn.gender.GetLabel());
+        List<string> facts = [];
         if (pawn.story?.traits?.allTraits is { Count: > 0 } traits) facts.Add(string.Join(p.ListSeparator, traits.Select(t => t.LabelCap.StripTags())));
         if (pawn.story?.Childhood?.TitleCapFor(pawn.gender) is { Length: > 0 } childhood) facts.Add(Frame("RWAI_ConvCardGrewUp", "grew up as {0}", childhood.StripTags()));
         if (pawn.story?.Adulthood?.TitleCapFor(pawn.gender) is { Length: > 0 } adulthood) facts.Add(Frame("RWAI_ConvCardThen", "then {0}", adulthood.StripTags()));
@@ -227,7 +226,7 @@ internal static class SituationReader
                 ? Frame("RWAI_ConvCardOf", "{0} of {1}", pawn.KindLabel, faction.Name)
                 : Frame("RWAI_ConvCardFrom", "a {0} from {1}", pawn.KindLabel, faction.Name));
         }
-        return Frame("RWAI_ConvLabeled", "{0}: {1}", pawn.LabelShort, string.Join(p.ClauseSeparator, facts)) + p.FullStop + "\n";
+        return facts.Count == 0 ? "" : string.Join(p.ClauseSeparator, facts) + p.FullStop + "\n";
     }
 
     // What happens, as it happens: the def's present-tense beat from its RWAI_ConvBeat* frame ("Ada insults Bo."), or the
@@ -306,10 +305,9 @@ internal static class SituationReader
     // with). What the pawn might talk about is drawn apart (TopicReader).
     public static string Card(Pawn pawn)
     {
-        var name = pawn.LabelShort;
         if (AICoreMod.Profiles is { } profiles)
         {
-            if (profiles.VoiceCard(pawn.thingIDNumber, name) is { } card) return card;
+            if (profiles.VoiceCard(pawn.thingIDNumber) is { } card) return card;
             if (ProfileService.Eligible(pawn)) profiles.Offer(pawn, ProfileTrigger.Dealt);
         }
         return ThinCard(pawn);

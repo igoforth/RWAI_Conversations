@@ -620,8 +620,9 @@ internal sealed class Conversations(ConversationSettings settings)
 
     public void Logged(int logId, LoggedConversation conversation) => logged[logId] = conversation;
 
-    // The lines a log entry shows under vanilla's sentence, or null; Interaction Bubbles draws log text in a bubble of
-    // its own, so with it active an entry the overlay already played keeps vanilla's sentence alone.
+    // The lines a log entry shows under vanilla's sentence, or null: speech in quotes, a thought in italics without
+    // them (a held worker's letter opens with this text, so it shows them the same way). Interaction Bubbles draws log
+    // text in a bubble of its own, so with it active an entry the overlay already played keeps vanilla's sentence alone.
     public string? LogText(int logId)
     {
         if (!logged.TryGetValue(logId, out var conversation) || conversation.Lines.Count == 0) return null;
@@ -631,7 +632,9 @@ internal sealed class Conversations(ConversationSettings settings)
         {
             var speaker = line.Speaker >= 0 && line.Speaker < conversation.Speakers.Count ? conversation.Speakers[line.Speaker] : null;
             var name = speaker is null ? "?" : GameNames.Directory.Resolve(NameKeys.Pawn(speaker.Id)) ?? speaker.Name;
-            text.Append("\n  ").Append(name).Append(": \"").Append(GameNames.Render(line.Text)).Append('"');
+            text.Append("\n  ").Append(name).Append(": ");
+            if (line.Thought == true) text.Append("<i>").Append(GameNames.Render(line.Text)).Append("</i>");
+            else text.Append('"').Append(GameNames.Render(line.Text)).Append('"');
         }
         return text.ToString();
     }
@@ -649,7 +652,8 @@ internal sealed class Conversations(ConversationSettings settings)
 
     public string Readout() => $"{Scheduler.Snapshot(Now).Render()}; {pending.Count} pending, {waiting.Count} waiting, {logged.Count} in the log, {Overlay.Describe()}";
 
-    // Rendered for the dev dump and the feed: "Ada: ..." per line with the names as they read now.
+    // Rendered for the dev dump and the feed: "Ada: ..." per line, "Ada (thought): ..." for a thought, with the names
+    // as they read now.
     public static string Render(EventPayload.Conversation c)
     {
         var text = new StringBuilder();
@@ -659,7 +663,7 @@ internal sealed class Conversations(ConversationSettings settings)
         foreach (var line in c.Lines)
         {
             var speaker = line.Speaker >= 0 && line.Speaker < c.Speakers.Count ? c.Speakers[line.Speaker].Name : "?";
-            text.Append("  ").Append(speaker).Append(": ").Append(GameNames.Render(line.Text)).Append('\n');
+            text.Append("  ").Append(speaker).Append(line.Thought == true ? " (thought): " : ": ").Append(GameNames.Render(line.Text)).Append('\n');
         }
         foreach (var side in c.Sides ?? []) text.Append("  side ").Append(side.From).Append("->").Append(side.To).Append(": ").Append(side.Thought).Append(' ').Append(side.Opinion).Append('\n');
         return text.ToString();

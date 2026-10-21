@@ -45,7 +45,7 @@
     <RWAI_ConvOpinionWarm>varm</RWAI_ConvOpinionWarm>
     <RWAI_ConvOpinionFriend>en vän</RWAI_ConvOpinionFriend>
     <RWAI_ConvOpinionClose>nära</RWAI_ConvOpinionClose>
-    <RWAI_ConvStance>{0} om {1}: {2} (åsikt {3})</RWAI_ConvStance>
+    <RWAI_ConvStance>{0} om {1}: {2} ({3})</RWAI_ConvStance>
     <RWAI_ConvGetsOn>kommer lätt överens</RWAI_ConvGetsOn>
     <RWAI_ConvGrates>irriterar {0}</RWAI_ConvGrates>
     <RWAI_ConvFondMemory>kärt minne: {0}</RWAI_ConvFondMemory>
@@ -85,7 +85,6 @@
     <RWAI_ConvTopicNearby>något i närheten</RWAI_ConvTopicNearby>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>i närheten</RWAI_ConvNearby>
-    <RWAI_ConvCardAge>{0} år gammal</RWAI_ConvCardAge>
     <RWAI_ConvCardGrewUp>växte upp som {0}</RWAI_ConvCardGrewUp>
     <RWAI_ConvCardThen>sedan {0}</RWAI_ConvCardThen>
     <RWAI_ConvCardOf>{0} i {1}</RWAI_ConvCardOf>

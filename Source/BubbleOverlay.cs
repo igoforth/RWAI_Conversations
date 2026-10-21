@@ -53,13 +53,14 @@ internal static class BubbleTimeline
     public static int Dots(double seconds) => 1 + ((int)(Math.Max(0, seconds) * 2) % 3);
 }
 
-// One conversation playing over the map: the speakers in line order's index space and the lines' rendered text, and
-// what follows once the last line has played (a fight that waited for the words).
-internal sealed class Playback(string key, IReadOnlyList<Pawn> speakers, IReadOnlyList<(int Speaker, string Text)> lines, int priority)
+// One conversation playing over the map: the speakers in line order's index space, the lines' rendered text with
+// whether each is an unspoken thought, and what follows once the last line has played (a fight that waited for the
+// words).
+internal sealed class Playback(string key, IReadOnlyList<Pawn> speakers, IReadOnlyList<(int Speaker, string Text, bool Thought)> lines, int priority)
 {
     public string Key { get; } = key;
     public IReadOnlyList<Pawn> Speakers { get; } = speakers;
-    public IReadOnlyList<(int Speaker, string Text)> Lines { get; } = lines;
+    public IReadOnlyList<(int Speaker, string Text, bool Thought)> Lines { get; } = lines;
     public int Priority { get; } = priority;
     public double Clock { get; set; }
     public Action? Finished { get; init; }
@@ -71,7 +72,8 @@ internal sealed class Playback(string key, IReadOnlyList<Pawn> speakers, IReadOn
 // nothing is saved with the map and removing the mod leaves no trace. A bubble shows over a speaker on the current
 // map, unfogged, in view and at the middle zoom or closer; at most four at once, the selected pawn's first. Each is
 // sized to its whole text and placed clear of the others by BubbleLayout; the text is never cut. A pawn carried off (a
-// downed fighter being rescued) speaks from over its carrier.
+// downed fighter being rescued) speaks from over its carrier. A thought shows in italics in a paler, cooler, more
+// see-through bubble with a soft edge, trailing two dots toward the thinker in place of the speech tail.
 internal sealed class BubbleOverlay
 {
     public const int MaxBubbles = 4;
@@ -80,10 +82,14 @@ internal sealed class BubbleOverlay
 
     private static readonly Color Fill = new(0.96f, 0.95f, 0.9f, 0.92f);
     private static readonly Color Edge = new(0.25f, 0.25f, 0.25f, 0.9f);
+    private static readonly Color Ink = new(0f, 0f, 0f, 1f);
+    private static readonly Color ThoughtFill = new(0.88f, 0.89f, 0.92f, 0.78f);
+    private static readonly Color ThoughtEdge = new(0.5f, 0.52f, 0.58f, 0.55f);
+    private static readonly Color ThoughtInk = new(0.22f, 0.23f, 0.27f, 1f);
 
     private readonly List<Playback> playing = [];
     private readonly Dictionary<string, Vector2> sized = new(StringComparer.Ordinal);
-    private readonly List<(Thing Anchor, string Text, float Alpha)> shown = [];
+    private readonly List<(Thing Anchor, string Text, bool Thought, float Alpha)> shown = [];
     private float sizedForWidth = float.NaN;
     private double lastAdvance = double.NaN;
     // what the last draw passes did, for the Budget readout
@@ -147,15 +153,15 @@ internal sealed class BubbleOverlay
         {
             if (shown.Count == MaxBubbles) break;
             if (BubbleTimeline.At(playback.Lengths, playback.Clock) is not { } at) { lastSkip = $"no line at {playback.Clock:0.0} s"; continue; }
-            var (speaker, text) = playback.Lines[at.Line];
+            var (speaker, text, thought) = playback.Lines[at.Line];
             if (speaker < 0 || speaker >= playback.Speakers.Count || Anchor(playback.Speakers[speaker], map) is not { } anchor) { lastSkip = "speaker not visible"; continue; }
-            shown.Add((anchor, text, at.Alpha));
+            shown.Add((anchor, thought ? $"<i>{text}</i>" : text, thought, at.Alpha));
         }
         foreach (var (pawn, seconds) in waiting)
         {
             if (shown.Count == MaxBubbles) break;
             if (seconds > WaitingSeconds || Anchor(pawn, map) is not { } anchor) continue;
-            shown.Add((anchor, new string('.', BubbleTimeline.Dots(seconds)) + " ", 1f));
+            shown.Add((anchor, new string('.', BubbleTimeline.Dots(seconds)) + " ", false, 1f));
         }
         if (shown.Count == 0) return;
         DrawShown();
@@ -185,7 +191,7 @@ internal sealed class BubbleOverlay
             var placed = BubbleLayout.Place(boxes, screenWidth, UI.screenHeight);
             for (var i = 0; i < shown.Count; i++)
             {
-                DrawBubble(placed[i], shown[i].Text, shown[i].Alpha);
+                DrawBubble(placed[i], shown[i].Text, shown[i].Thought, shown[i].Alpha);
                 bubbles++;
             }
         }
@@ -198,7 +204,7 @@ internal sealed class BubbleOverlay
         }
     }
 
-    // measured once per text while the screen keeps its width
+    // measured once per text while the screen keeps its width; a thought is measured with its italic tags, as drawn
     private Vector2 SizeOf(string text, float screenWidth)
     {
         if (sized.TryGetValue(text, out var known)) return known;
@@ -208,13 +214,27 @@ internal sealed class BubbleOverlay
         return size;
     }
 
-    private static void DrawBubble(BubblePlacement placement, string text, float alpha)
+    private static void DrawBubble(BubblePlacement placement, string text, bool thought, float alpha)
     {
         var box = placement.Box;
+        var fill = (thought ? ThoughtFill : Fill) with { a = (thought ? ThoughtFill : Fill).a * alpha };
+        var edge = (thought ? ThoughtEdge : Edge) with { a = (thought ? ThoughtEdge : Edge).a * alpha };
         GUI.color = new Color(1f, 1f, 1f, alpha);
-        Widgets.DrawBoxSolidWithOutline(box, Fill with { a = Fill.a * alpha }, Edge with { a = Edge.a * alpha });
-        if (placement.Tail is { } tail) Widgets.DrawBoxSolid(tail, Fill with { a = Fill.a * alpha });
-        GUI.color = new Color(0f, 0f, 0f, alpha);
+        Widgets.DrawBoxSolidWithOutline(box, fill, edge);
+        if (placement.Tail is { } tail)
+        {
+            if (thought)
+            {
+                var (near, far) = BubbleLayout.ThoughtDots(tail);
+                Widgets.DrawBoxSolidWithOutline(near, fill, edge);
+                Widgets.DrawBoxSolidWithOutline(far, fill, edge);
+            }
+            else
+            {
+                Widgets.DrawBoxSolid(tail, fill);
+            }
+        }
+        GUI.color = (thought ? ThoughtInk : Ink) with { a = alpha };
         Widgets.Label(box.ContractedBy(BubbleLayout.PadX, BubbleLayout.PadY), text);
     }
 
