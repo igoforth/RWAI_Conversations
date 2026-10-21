@@ -2,6 +2,8 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>يتحدث المستوطنون</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>عندما يجرى مستوطنان حديثًا عميقًا، أو يتبادلان الكلمات اللطيفة، أو يزدرى أو يهين أحدهما الآخر، أو يتجاذبان أطراف الحديث حيث يمكنك رؤيتهما، يكتب نموذج اللغة ما يقولانه. تظهر الكلمات فوق رأسيهما وفي السجل الاجتماعي، وتحدد مجريات الحديث الأفكار التي تتركها وما إذا كانت ستنتهي بالتجاهل أو بشجار. عندما لا يستجيب النموذج في الوقت المناسب، تعمل اللعبة بالتفاعل كما تفعل دائمًا.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_VoiceRomances>كلمات أساليب الغزل وتجهيزات الزواج وفك الارتباط</RWAI_Conversations_VoiceRomances>
+    <RWAI_Conversations_VoiceRomancesInfo>عندما يقوم مستوطن ببادرة رومانسية، أو يطلب الزواج، أو يطرح موضوع الانفصال، تحسم اللعبة النتيجة وفق أحتمالاتها المعتادة ويكتب نموذج اللغة الكلمات التي تؤدي إلى ذلك؛ والرسالة التي تليها تحمل تلك الكلمات. المستوطن الذي يطرح موضوع الانفصال مع شريك لا يكرهه كثيراً قد يناقش الأمر معه بدلاً من ذلك ويبقيان معاً لفترة. عند إيقاف التشغيل، تظل هذه الأمور كما هي في اللعبة الأساسية.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>معدل تحدثهم</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>عدد المحادثات التي يُطلب من النموذج آداؤها كل دقيقة، بناءً على ما يمكنه مواكبته أثناء كتابة الذكريات والفنون أيضاً. الإعداد المنخفض يترك مجالاً أكبر للأعمال الأخرى ويقلل التكلفة في الاشتراك المدفوع؛ بينما المنخفض يعبر عن قدر أكبر من أحاديث المستعمرة.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>منخفض</RWAI_Conversations_RateLow>
@@ -58,6 +60,14 @@
     <RWAI_ConvBeatInsult>يُهين {0} {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} يقول كلمات طيبة لـ {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvBeatTopic>يدردش {0} بشكل عابر مع {1}. ثم ينجرّ الحديث إلى: {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvBeatRomanceAttempt>{0} يغازل {1} بعاطفة.</RWAI_ConvBeatRomanceAttempt>
+    <RWAI_ConvBeatMarriageProposal>يطلب {0} من {1} الزواج.</RWAI_ConvBeatMarriageProposal>
+    <RWAI_ConvBeatBreakup>يقترح {0} إنهاء العلاقة مع {1}.</RWAI_ConvBeatBreakup>
+    <RWAI_ConvBeatRecruitAttempt>{0}، وهو حارس، يتحدث مع السجين {1} حول الانضمام إلى المستعمرة.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatFightAftermath>نهض {0} و{1} بعد عراكهما بالأيدي.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvAftermathCathartic>يشعر {0} أن العراك قد أزال التوتر وسيّد الجو.</RWAI_ConvAftermathCathartic>
+    <RWAI_ConvAftermathAngering>ما زال {0} غاضبًا بسبب الشجار.</RWAI_ConvAftermathAngering>
+    <RWAI_ConvBeatMentalBreak>يفقد {0} السيطرة على نفسه ({1}) ويتحدث بصوت عالٍ، دون أن يوجه كلامه لأحد على وجه الخصوص.</RWAI_ConvBeatMentalBreak>
     <RWAI_ConvTopicDeny>روليت|بلاك جاك|كرابس|حبوب الإفطار|ألعاب الكمبيوتر|دلفين|دلافين|نروال|كنغر|كوالا|بطريق|بدلة فضاء|قبعة بيسبول|قبعة البولر|حزام واقٍ|ربطة عنق|ربطة فراشة|إجازة</RWAI_ConvTopicDeny>
     <RWAI_ConvTopicShared>مشترك، {0}</RWAI_ConvTopicShared>
     <RWAI_ConvTopicToTell>للرواية، {0}</RWAI_ConvTopicToTell>
@@ -85,4 +95,11 @@
     <RWAI_ConvEventDownedBy>عَجَزَ {0} عَنِ الحَرَكَةِ ({1})</RWAI_ConvEventDownedBy>
     <RWAI_Conversations_FeatureTalk>محادثات المستعمرين</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>متوقف: تعذّر تشغيله مع تعديل آخر</RWAI_Conversations_StatusPatchFailed>
+    <RWAI_Conversations_FeatureRomances>كلمات الرومانسية، واقتراحات الزواج، وإنهاء العلاقات</RWAI_Conversations_FeatureRomances>
+    <RWAI_Conversations_FeatureSituations>الكلمات بعد العراك، والانهيارات الذهنية، ومحادثات التجنيد</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_Recent>المحادثات الأخيرة</RWAI_Conversations_Recent>
+    <RWAI_Conversations_RecentWith>{0}، مع {1}: {2}</RWAI_Conversations_RecentWith>
+    <RWAI_Conversations_RecentAlone>منذ {0}، بمفرده: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KindFightAftermath>بعد عراك بالأيدي</RWAI_Conversations_KindFightAftermath>
+    <RWAI_Conversations_KindMentalBreak>أثناء انهيار عقلي</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

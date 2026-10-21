@@ -2,6 +2,8 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Rozhovory kolonistov</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>Keď si dvaja kolonisti hlboko pohovoria, vymenia si milé slová, navzájom sa urazia či ponížia, alebo sa rozprávajú tam, kde na nich vidíte, jazykový model napíše, čo si hovoria. Slová sa zobrazia nad ich hlavami a v sociálnom zázname a to, ako rozhovor dopadol, určí myšlienky, ktoré zanechá, a či skončí ignorovaním alebo bitkou. Keď model nedokáže odpovedať včas, hra prehrá interakciu tak, ako vždy.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_VoiceRomances>Slová pre romantické vzťahy, žiadosti o ruku a rozchody</RWAI_Conversations_VoiceRomances>
+    <RWAI_Conversations_VoiceRomancesInfo>Keď kolonista urobí romantický návrh, požiada o ruku alebo iniciuje rozchod, hra rozhodne o výsledku podľa svojich bežných pravdepodobností a jazykový model napíše slová, ktoré k nemu vedú; nasledujúci list ich potom obsahuje. Kolonista, ktorý iniciuje rozchod s partnerom, ktorého nemá príliš v láske, sa o tom môže namiesto toho porozprávať a nejaký čas ešte zostať spolu. Ak je funkcia vypnutá, tieto situácie prebiehajú ako v základnej hre.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Ako často hovoria</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Koľko konverzácií sa od modelu vyžaduje každú minútu v pomere k tomu, čo stíha popri zápise spomienok a tvorbe umenia. Nízka hodnota ponecháva viac priestoru pre ostatné úlohy a stojí menej v placenom programe; Vysoká hodnota vysloví viac rozhovorov v kolónii.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Nízke</RWAI_Conversations_RateLow>
@@ -58,6 +60,14 @@
     <RWAI_ConvBeatInsult>{0} uráža {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} hovorí milé slová postavě {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvBeatTopic>{0} sa neformálne rozpráva s {1}. Reč príde na tému: {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvBeatRomanceAttempt>{0} robí romantické návrhy postavám {1}.</RWAI_ConvBeatRomanceAttempt>
+    <RWAI_ConvBeatMarriageProposal>{0} žiada {1} o ruku.</RWAI_ConvBeatMarriageProposal>
+    <RWAI_ConvBeatBreakup>{0} navrhuje ukončenie vzťahu s {1}.</RWAI_ConvBeatBreakup>
+    <RWAI_ConvBeatRecruitAttempt>{0}, dozorca, sa rozpráva s väzňom menom {1} o pridaní sa ku kolónii.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatFightAftermath>{0} a {1} sa po pästnom súboji znova stavajú na nohy.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvAftermathCathartic>{0} má pocit, že boj vyčistil vzduch.</RWAI_ConvAftermathCathartic>
+    <RWAI_ConvAftermathAngering>{0} je kvôli tej bitke stále naštvaný.</RWAI_ConvAftermathAngering>
+    <RWAI_ConvBeatMentalBreak>{0} stráca kontrolu ({1}) a hovorí nahlas, k nikomu konkrétnemu.</RWAI_ConvBeatMentalBreak>
     <RWAI_ConvTopicDeny>ruleta|blackjack|craps|cereálie|počítačov|delfín|narval|kengur|koala|tučniak|skafander|šiltovk|buřinka|suspenzor|kravat|motýlik|dovolenk</RWAI_ConvTopicDeny>
     <RWAI_ConvTopicShared>spoločne prežité, {0}</RWAI_ConvTopicShared>
     <RWAI_ConvTopicToTell>na rozprávanie, {0}</RWAI_ConvTopicToTell>
@@ -85,4 +95,11 @@
     <RWAI_ConvEventDownedBy>{0} bol(a) neschopný(á) pohybu ({1})</RWAI_ConvEventDownedBy>
     <RWAI_Conversations_FeatureTalk>rozhovory kolonistov</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Vypnuté: nedá sa spustiť spolu s iným modom</RWAI_Conversations_StatusPatchFailed>
+    <RWAI_Conversations_FeatureRomances>texty pre romance, žiadosti o ruku a rozchody</RWAI_Conversations_FeatureRomances>
+    <RWAI_Conversations_FeatureSituations>slová po pästných súbojoch, psychických zrúteniach a rozhovoroch pri nábore</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_Recent>Nedávne konverzácie</RWAI_Conversations_Recent>
+    <RWAI_Conversations_RecentWith>{0}, s {1}: {2}</RWAI_Conversations_RecentWith>
+    <RWAI_Conversations_RecentAlone>{0}, osamote: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KindFightAftermath>po pästnom súboji</RWAI_Conversations_KindFightAftermath>
+    <RWAI_Conversations_KindMentalBreak>počas mentálneho zrútenia</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

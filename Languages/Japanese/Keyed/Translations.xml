@@ -2,6 +2,8 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>入植者の会話</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>2人の入植者が深い話をしたり、優しい言葉を交わしたり、侮辱し合ったり、目に見える場所で雑談をしたりする時、言語モデルがその会話内容を生成します。発言は頭上や社交ログに表示され、会話の盛り上がりによって残る心情や、無視やケンカに発展するかどうか決まります。モデルが時間内に応答できない場合、ゲームは通常通りに相互作用を処理します。</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_VoiceRomances>ロマンス、プロポーズ、破局の会話テキスト</RWAI_Conversations_VoiceRomances>
+    <RWAI_Conversations_VoiceRomancesInfo>入植者がロマンチックなアプローチ、プロポーズ、破局の告白を行う際、ゲームは通常の確率で結果を決定し、言語モデルがそこに至る言葉を執筆して、その後の手紙に記載されます。あまり嫌っていないパートナーに破局を持ちかけた入植者は、代わりに話し合ってしばらく一緒に留まることもあります。オフにすると、これらはベースゲーム通りの挙動になります。</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>会話の頻度</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>モデルが記憶の記録やアートの制作を行いながら処理できる限界に対して、毎分どれだけの会話が要求されるかを設定します。「低」にすると他の作業に余裕ができ、有料プランの消費も抑えられます。「高」にするとコロニー内の会話がより多く発声されます。</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>低</RWAI_Conversations_RateLow>
@@ -58,6 +60,14 @@
     <RWAI_ConvBeatInsult>{0}が{1}を直接侮辱しています。</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0}は{1}に優しい言葉をかけている。</RWAI_ConvBeatKindWords>
     <RWAI_ConvBeatTopic>{0}は{1}と雑談している。話は{2}のことになる。</RWAI_ConvBeatTopic>
+    <RWAI_ConvBeatRomanceAttempt>{0}が{1}に恋愛のアプローチをしています。</RWAI_ConvBeatRomanceAttempt>
+    <RWAI_ConvBeatMarriageProposal>{0}が{1}に結婚を申し込んでいます。</RWAI_ConvBeatMarriageProposal>
+    <RWAI_ConvBeatBreakup>{0}は{1}との恋愛関係を終わらせることを持ち出しています。</RWAI_ConvBeatBreakup>
+    <RWAI_ConvBeatRecruitAttempt>看守の{0}は、コロニーへの勧誘のために囚人の{1}と話をしている。</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatFightAftermath>殴り合いのケンカを終えた{0}と{1}が立ち上がる。</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvAftermathCathartic>{0}は殴り合いによってわだかまりが解けたと感じています。</RWAI_ConvAftermathCathartic>
+    <RWAI_ConvAftermathAngering>{0}は喧嘩のことについてまだ怒っています。</RWAI_ConvAftermathAngering>
+    <RWAI_ConvBeatMentalBreak>{0}は自制心を失っており（{1}）、誰に向けたわけでもなく独り言を呟いています。</RWAI_ConvBeatMentalBreak>
     <RWAI_ConvTopicDeny>ルーレット|ブラックジャック|クラップス|シリアル|コンピューターゲーム|テレビゲーム|イルカ|イッカク|カンガルー|コアラ|ペンギン|宇宙服|野球帽|山高帽|サポーター|ネクタイ|蝶ネクタイ|休暇|バカンス</RWAI_ConvTopicDeny>
     <RWAI_ConvTopicShared>共有、{0}</RWAI_ConvTopicShared>
     <RWAI_ConvTopicToTell>話すこと、{0}</RWAI_ConvTopicToTell>
@@ -85,4 +95,11 @@
     <RWAI_ConvEventDownedBy>{0}が倒れました（{1}）</RWAI_ConvEventDownedBy>
     <RWAI_Conversations_FeatureTalk>入植者同士の会話</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>オフ：別のMODと一緒に開始できませんでした</RWAI_Conversations_StatusPatchFailed>
+    <RWAI_Conversations_FeatureRomances>ロマンス、プロポーズ、破局のセリフ</RWAI_Conversations_FeatureRomances>
+    <RWAI_Conversations_FeatureSituations>殴り合い、精神崩壊、勧誘時の会話の後の言葉</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_Recent>最近の会話</RWAI_Conversations_Recent>
+    <RWAI_Conversations_RecentWith>{0}、{1}と：{2}</RWAI_Conversations_RecentWith>
+    <RWAI_Conversations_RecentAlone>{0}、独り言：{1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KindFightAftermath>殴り合いの後</RWAI_Conversations_KindFightAftermath>
+    <RWAI_Conversations_KindMentalBreak>精神崩壊中</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

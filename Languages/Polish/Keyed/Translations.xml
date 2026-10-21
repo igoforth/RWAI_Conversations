@@ -2,6 +2,8 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Rozmowy kolonistów</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>Gdy dwaj koloniści prowadzą głęboką rozmowę, wymieniają miłe słowa, lekceważą się lub obrażają albo rozmawiają w widocznym miejscu, model językowy tworzy ich wypowiedzi. Słowa pojawiają się nad ich głowami oraz w dzienniku relacji społecznych, a przebieg rozmowy decyduje o powstałych myślach oraz o tym, czy zakończy się ona chłodnym traktowaniem, czy walką. Gdy model nie odpowie na czas, gra przeprowadza interakcję w tradycyjny sposób.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_VoiceRomances>Kwestie romansów, oświadczyn i rozstań</RWAI_Conversations_VoiceRomances>
+    <RWAI_Conversations_VoiceRomancesInfo>Gdy koloniści próbują się uwieść, oświadczają się lub chcą zerwać, gra decyduje o wyniku według zwykłego prawdopodobieństwa, a model językowy pisze słowa, które do niego prowadzą; informacje te zawiera następujący list. Kolonista, który próbuje zerwać z partnerem, którego niezbyt nielubi, może zamiast tego porozmawiać i pozostać z nim na jakiś czas. Gdy funkcja jest wyłączona, wydarzenia te przebiegają jak w grze podstawowej.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Jak często rozmawiają</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Liczba konwersacji, o które model jest proszony w każdej minucie, w stosunku do tego, z czym jest w stanie nadążyć, podczas gdy pisze również wspomnienia i tworzy grafikę. Niska wartość pozostawia więcej miejsca na inną pracę i kosztuje mniej w płatnym planie; Wysoka wartość pozwala na wyrażenie większej ilości rozmów kolonii.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Niski</RWAI_Conversations_RateLow>
@@ -58,6 +60,14 @@
     <RWAI_ConvBeatInsult>{0} obraża postać {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} mówi ciepłe słowa do {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvBeatTopic>{0} rozmawia o wszystkim i o niczym z {1}. Rozmowa schodzi na temat: {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvBeatRomanceAttempt>{0} robi romantyczne podchody do {1}.</RWAI_ConvBeatRomanceAttempt>
+    <RWAI_ConvBeatMarriageProposal>{0} oświadcza się {1}.</RWAI_ConvBeatMarriageProposal>
+    <RWAI_ConvBeatBreakup>{0} porusza temat zakończenia związku z {1}.</RWAI_ConvBeatBreakup>
+    <RWAI_ConvBeatRecruitAttempt>{0}, strażnik, rozmawia z więźniem {1} o dołączeniu do koloni.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatFightAftermath>{0} i {1} podnoszą się z ziemi po walce na pięści.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvAftermathCathartic>{0} czuje, że walka oczyściła atmosferę.</RWAI_ConvAftermathCathartic>
+    <RWAI_ConvAftermathAngering>{0} wciąż czuje złość z powodu tej walki.</RWAI_ConvAftermathAngering>
+    <RWAI_ConvBeatMentalBreak>{0} traci nad sobą kontrolę ({1}) i mówi na głos, do nikogo konkretnego.</RWAI_ConvBeatMentalBreak>
     <RWAI_ConvTopicDeny>ruletk|blackjack|craps|płatki śniadaniowe|gry komputerow|delfin|narwal|kangur|koal|pingwin|skafander|czapk|melonik|suspensorium|krawat|muszk|wakacj</RWAI_ConvTopicDeny>
     <RWAI_ConvTopicShared>wspólne, {0}</RWAI_ConvTopicShared>
     <RWAI_ConvTopicToTell>do opowiedzenia, {0}</RWAI_ConvTopicToTell>
@@ -85,4 +95,11 @@
     <RWAI_ConvEventDownedBy>{0} został(a) powalony/a ({1})</RWAI_ConvEventDownedBy>
     <RWAI_Conversations_FeatureTalk>rozmowy kolonistów</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Wyłączone: nie mogło się uruchomić obok innego moda</RWAI_Conversations_StatusPatchFailed>
+    <RWAI_Conversations_FeatureRomances>kwestie dotyczące romansów, oświadczyn i rozstań</RWAI_Conversations_FeatureRomances>
+    <RWAI_Conversations_FeatureSituations>słowa po walkach, załamaniach psychicznych i rozmowach rekrutacyjnych</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_Recent>Ostatnie rozmowy</RWAI_Conversations_Recent>
+    <RWAI_Conversations_RecentWith>{0}, rozmawiano z {1}: {2}</RWAI_Conversations_RecentWith>
+    <RWAI_Conversations_RecentAlone>{0}, na głos: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KindFightAftermath>po walce na pięści</RWAI_Conversations_KindFightAftermath>
+    <RWAI_Conversations_KindMentalBreak>podczas załamania psychicznego</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

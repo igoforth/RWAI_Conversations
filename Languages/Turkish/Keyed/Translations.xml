@@ -2,6 +2,8 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Koloni sakinleri konuşur</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>İki koloni sakini derin bir sohbet ettiğinde, birbirlerine nazik sözler söylediğinde, birbirlerini küçümsediğinde veya hakaret ettiğinde ya da onları görebildiğin bir yerde sohbet ettiğinde, dil modeli ne söylediklerini yazar. Kelimeler başlarının üzerinde ve sosyal günlükte görünür; sohbetin nasıl gittiği bıraktığı düşünceleri ve soğuk bir duşla mı yoksa bir kavgayla mı biteceğini belirler. Model zamanında yanıt veremediğinde, oyun etkileşimi her zamanki gibi oynatır.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_VoiceRomances>Romantik teklifler, evlilik teklifleri ve ayrılıklar için diyaloglar</RWAI_Conversations_VoiceRomances>
+    <RWAI_Conversations_VoiceRomancesInfo>Bir koloni sakini romantik bir hamlede bulunduğunda, evlilik teklif ettiğinde veya ayrılık konusunu açtığında, oyun sonuca kendi alışılagelmiş oranlarıyla karar verir ve dil modeli bu sonuca götüren kelimeleri yazar; ardından gelen mektup da bunları taşır. Çok fazla nefret etmediği bir partnerine ayrılma teklifinde bulunan bir koloni sakini, bunun yerine durum üzerine konuşabilir ve bir süre daha birlikte kalabilirler. Kapalı olduğunda, bunlar ana oyundaki gibi kalır.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Ne sıklıkla konuştukları</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Modelin anıları yazarken ve sanat üretirken aynı zamanda ayak uydurabileceği hıza kıyasla, her dakika kaç konuşma için istek alacağı. Düşük ayar, diğer işlere daha fazla alan bırakır ve ücretli planlarda daha az maliyet çıkarır; Yüksek ayar ise koloninin konuşmalarını daha fazla seslendirir.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Düşük</RWAI_Conversations_RateLow>
@@ -58,6 +60,14 @@
     <RWAI_ConvBeatInsult>{0}, {1} kişisinin yüzüne hakaret ediyor.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0}, {1} kişisine güzel sözler söylüyor.</RWAI_ConvBeatKindWords>
     <RWAI_ConvBeatTopic>{0}, {1} ile havadan sudan konuşuyor. Konu şuna gelir: {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvBeatRomanceAttempt>{0}, {1} kişisine romantik bir yaklaşımda bulunuyor.</RWAI_ConvBeatRomanceAttempt>
+    <RWAI_ConvBeatMarriageProposal>{0}, {1} kişisine evlenme teklif ediyor.</RWAI_ConvBeatMarriageProposal>
+    <RWAI_ConvBeatBreakup>{0}, {1} ile olan ilişkiyi bitirme konusunu açıyor.</RWAI_ConvBeatBreakup>
+    <RWAI_ConvBeatRecruitAttempt>Bir gardiyan olan {0}, koloniye katılması hakkında bir mahkûm olan {1} ile konuşuyor.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatFightAftermath>{0} ve {1} yumruk kavgasından sonra ayağa kalkıyor.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvAftermathCathartic>{0} dövüşün gerginliği azalttığını hissediyor.</RWAI_ConvAftermathCathartic>
+    <RWAI_ConvAftermathAngering>{0} kavga yüzünden hâlâ öfkeli.</RWAI_ConvAftermathAngering>
+    <RWAI_ConvBeatMentalBreak>{0} kontrolü kaybediyor ({1}) and yüksek sesle, ortaya konuşuyor.</RWAI_ConvBeatMentalBreak>
     <RWAI_ConvTopicDeny>rulet|blackjack|barbut|kahvaltılık gevrek|bilgisayar oyun|yunus|deniz gergedanı|kanguru|koala|penguen|uzay giysisi|beyzbol şapkası|melon şapka|suspansuvar|kravat|papyon|tatil</RWAI_ConvTopicDeny>
     <RWAI_ConvTopicShared>birlikte yaşanan, {0}</RWAI_ConvTopicShared>
     <RWAI_ConvTopicToTell>anlatılacak, {0}</RWAI_ConvTopicToTell>
@@ -85,4 +95,11 @@
     <RWAI_ConvEventDownedBy>{0} iş göremez hale geldi ({1})</RWAI_ConvEventDownedBy>
     <RWAI_Conversations_FeatureTalk>kolonistlerin sohbetleri</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Kapalı: başka bir modla birlikte başlatılamadı</RWAI_Conversations_StatusPatchFailed>
+    <RWAI_Conversations_FeatureRomances>romantik ilişkiler, evlilik teklifleri ve ayrılıklar için diyaloglar</RWAI_Conversations_FeatureRomances>
+    <RWAI_Conversations_FeatureSituations>Dövüşler, zihinsel çöküşler ve ikna konuşmaları sonrası sözler</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_Recent>Son konuşmalar</RWAI_Conversations_Recent>
+    <RWAI_Conversations_RecentWith>{0}, {1} ile: {2}</RWAI_Conversations_RecentWith>
+    <RWAI_Conversations_RecentAlone>{0}, yalnızken: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KindFightAftermath>yumruk kavgasından sonra</RWAI_Conversations_KindFightAftermath>
+    <RWAI_Conversations_KindMentalBreak>zihinsel çöküş sırasında</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

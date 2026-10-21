@@ -2,6 +2,8 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Siirtolaiset puhuvat</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>Kun kaksi siirtolaista käy syvällisen keskustelun, vaihtaa ystävällisiä sanoja, väheksyy tai loukkaa toisiaan tai juttelee näköetäisyydelläsi, kielimalli kirjoittaa mitä he sanovat. Sanat näkyvät heidän päänsä päällä sekä sosiaalisessa lokissa, ja keskustelun kulku määrittää sen jättämät ajatukset sekä sen, päättyykö se viileisiin väleihin tai tappeluun. Kun kielimalli ei ehdi vastata ajoissa, peli suorittaa vuorovaikutuksen kuten aina ennenkin.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_VoiceRomances>Sanat romansseille, kosinnoille ja eroille</RWAI_Conversations_VoiceRomances>
+    <RWAI_Conversations_VoiceRomancesInfo>Kun siirtolainen tekee romanttisen lähestymisen, kosii tai ottaa eron puheeksi, peli päättää tuloksen tavanomaisilla kertoimillaan ja kielimalli kirjoittaa sanat, jotka johtavat siihen; sitä seuraava kirje kantaa ne mukanaan. Siirtolainen, joka ottaa eron puheeksi kumppanin kanssa, josta hän ei pidä paljoa pahaa, saattaa sen sijaan puhua asiat halki ja pysyä yhdessä vielä jonkin aikaa. Pois päältä ollessaan nämä pysyvät kuten peruspelissä.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Kuinka usein he puhuvat</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Kuinka montaa keskustelua mallilta pyydetään minuutissa suhteessa siihen, mihin se pystyy samalla kun se myös kirjoittaa muistoja ja taidetta. Matala jättää enemmän tilaa muulle työlle ja maksaa vähemmän maksullisella sopimuksella; korkea äänittää enemmän siirtokunnan puhetta.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Mataala</RWAI_Conversations_RateLow>
@@ -58,6 +60,14 @@
     <RWAI_ConvBeatInsult>{0} loukkaa henkilöä {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} sanoo lämpimiä sanoja henkilölle {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvBeatTopic>{0} jutustelee niitä näitä henkilön {1} kanssa. Puhe kääntyy aiheeseen: {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvBeatRomanceAttempt>{0} tekee romanttisen lähestymisen henkilöä {1} kohtaan.</RWAI_ConvBeatRomanceAttempt>
+    <RWAI_ConvBeatMarriageProposal>{0} kosii henkilöä {1}.</RWAI_ConvBeatMarriageProposal>
+    <RWAI_ConvBeatBreakup>{0} ottaa puheeksi suhteen lopettamisen henkilön {1} kanssa.</RWAI_ConvBeatBreakup>
+    <RWAI_ConvBeatRecruitAttempt>{0}, vanginvartija, keskustelee {1}:n, vangin, kanssa siirtokuntaan liittymisestä.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatFightAftermath>{0} ja {1} nousevat ylös nyrkkitappelunsa jälkeen.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvAftermathCathartic>Henkilöstä {0} tuntuu, että tappelu puhdisti ilmaa.</RWAI_ConvAftermathCathartic>
+    <RWAI_ConvAftermathAngering>{0} on edelleen vihainen tappelusta.</RWAI_ConvAftermathAngering>
+    <RWAI_ConvBeatMentalBreak>{0} on menettämässä hallinnan ({1}) ja puhuu ääneen ilman tiettyä kuulijaa.</RWAI_ConvBeatMentalBreak>
     <RWAI_ConvTopicDeny>ruletti|blackjack|craps|aamiaismuro|tietokonepeli|delfiini|sarvivalas|kenguru|koala|pingviini|avaruuspuku|lippalakki|knalli|suojakuppi|solmio|rusetti|loma</RWAI_ConvTopicDeny>
     <RWAI_ConvTopicShared>yhteinen muisto, {0}</RWAI_ConvTopicShared>
     <RWAI_ConvTopicToTell>kerrottavaa, {0}</RWAI_ConvTopicToTell>
@@ -85,4 +95,11 @@
     <RWAI_ConvEventDownedBy>{0} tuupertui ({1})</RWAI_ConvEventDownedBy>
     <RWAI_Conversations_FeatureTalk>siirtolaisten keskustelut</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Pois päältä: ei voinut käynnistyä toisen modin rinnalla</RWAI_Conversations_StatusPatchFailed>
+    <RWAI_Conversations_FeatureRomances>sanat romansseille, kosinnoille ja eroille</RWAI_Conversations_FeatureRomances>
+    <RWAI_Conversations_FeatureSituations>sanat tappeluiden, mielenterveysromahdusten ja rekrytointikeskustelujen jälkeen</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_Recent>Viimeisimmät keskustelut</RWAI_Conversations_Recent>
+    <RWAI_Conversations_RecentWith>{0}, henkilön {1} kanssa: {2}</RWAI_Conversations_RecentWith>
+    <RWAI_Conversations_RecentAlone>{0}, yksin: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KindFightAftermath>tappelun jälkeen</RWAI_Conversations_KindFightAftermath>
+    <RWAI_Conversations_KindMentalBreak>mielenterveydellisen romahduksen aikana</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

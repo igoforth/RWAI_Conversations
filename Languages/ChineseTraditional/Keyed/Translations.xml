@@ -2,6 +2,8 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>殖民者交談</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>當兩名殖民者進行深入交談、互相寒暄、輕視或侮辱對方，或是在你能看到的地方聊天時，語言模型會寫出他們的對話內容。這些話語會顯示在他們的頭頂上以及社交日誌中，而交談的過程將決定其留下的感受，以及是否會以冷落或爭吵告終。當模型無法及時回應時，遊戲將以原本的方式進行互動。</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_VoiceRomances>浪漫、求婚與分手的對話文字</RWAI_Conversations_VoiceRomances>
+    <RWAI_Conversations_VoiceRomancesInfo>當殖民者展開浪漫追求、求婚或提出分手時，遊戲會按原定的機率決定結果，並由語言模型撰寫促成該結果的對話內容，隨後的信件則會記錄這些話語。若殖民者向關係並不算太差的伴侶提出分手，他們可能會透過溝通化解，並繼續在一起一段時間。關閉此功能時，這些行為將保持與原版遊戲相同。</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>他們對話的頻率</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>模型每分鐘被要求進行多少次對話，相對於它在撰寫記憶和藝術時能應付的能力。設定為「低」可為其他工作留下更多空間，且在付費方案中成本較低；設定為「高」則能語音化更多殖民地的對話。</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>低</RWAI_Conversations_RateLow>
@@ -58,6 +60,14 @@
     <RWAI_ConvBeatInsult>{0}當面侮辱了{1}。</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} 對 {1} 說了些溫暖親切的話。</RWAI_ConvBeatKindWords>
     <RWAI_ConvBeatTopic>{0} 與 {1} 閒聊。聊著聊著說到了{2}。</RWAI_ConvBeatTopic>
+    <RWAI_ConvBeatRomanceAttempt>{0}向{1}展開浪漫追求。</RWAI_ConvBeatRomanceAttempt>
+    <RWAI_ConvBeatMarriageProposal>{0}向{1}求婚。</RWAI_ConvBeatMarriageProposal>
+    <RWAI_ConvBeatBreakup>{0}提出要結束與{1}的情侶關係。</RWAI_ConvBeatBreakup>
+    <RWAI_ConvBeatRecruitAttempt>典獄長 {0} 正在與囚犯 {1} 交談，試圖勸說其加入殖民地。</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatFightAftermath>{0} 和 {1} 在肢體衝突後站了起來。</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvAftermathCathartic>{0}覺得這場鬥毆讓彼此心中的疙瘩一掃而空。</RWAI_ConvAftermathCathartic>
+    <RWAI_ConvAftermathAngering>{0}仍對剛才的鬥毆感到憤怒。</RWAI_ConvAftermathAngering>
+    <RWAI_ConvBeatMentalBreak>{0}正在失去控制（{1}），自言自語著，身邊沒有人在聽。</RWAI_ConvBeatMentalBreak>
     <RWAI_ConvTopicDeny>輪盤|二十一點|擲骰子遊戲|早餐麥片|電腦遊戲|海豚|獨角鯨|袋鼠|無尾熊|企鵝|太空衣|太空服|棒球帽|圓頂禮帽|護襠|領帶|領結|度假</RWAI_ConvTopicDeny>
     <RWAI_ConvTopicShared>共同的回憶，{0}</RWAI_ConvTopicShared>
     <RWAI_ConvTopicToTell>要講的事，{0}</RWAI_ConvTopicToTell>
@@ -85,4 +95,11 @@
     <RWAI_ConvEventDownedBy>{0}倒下了（{1}）</RWAI_ConvEventDownedBy>
     <RWAI_Conversations_FeatureTalk>殖民者之間的對話</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>已關閉：無法與另一個模組同時啟動</RWAI_Conversations_StatusPatchFailed>
+    <RWAI_Conversations_FeatureRomances>浪漫戀情、求婚與分手對話</RWAI_Conversations_FeatureRomances>
+    <RWAI_Conversations_FeatureSituations>鬥毆後、精神崩潰與招募交談時的對話</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_Recent>最近的對話</RWAI_Conversations_Recent>
+    <RWAI_Conversations_RecentWith>{0}，與 {1}：{2}</RWAI_Conversations_RecentWith>
+    <RWAI_Conversations_RecentAlone>{0}，獨自一人：{1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KindFightAftermath>拳鬥之後</RWAI_Conversations_KindFightAftermath>
+    <RWAI_Conversations_KindMentalBreak>精神崩潰期間</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

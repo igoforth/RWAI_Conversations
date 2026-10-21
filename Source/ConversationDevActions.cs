@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using AICore;
+using AICore.Conversations;
 using AICore.Diagnostics;
 using AICore.Ledger;
 using RimWorld;
@@ -9,7 +10,9 @@ using Verse;
 namespace AIConversations;
 
 // The Actions tab's Conversations group (Debug builds): force a dyad between the two selected pawns with a def picked
-// from a menu, dump the game's conversations to RWAI/logs/, and read out the scheduler's budget.
+// from a menu (a romance, proposal or breakup rolled or with the ending picked), a fight's aftermath for the pair, a
+// break line for one pawn, a recruit talk between a warden and a prisoner; dump the game's conversations to
+// RWAI/logs/, and read out the scheduler's budget.
 internal static class ConversationDevActions
 {
     private static readonly TimeSpan StatusInterval = TimeSpan.FromSeconds(1);
@@ -22,14 +25,57 @@ internal static class ConversationDevActions
             () =>
             {
                 var (a, b) = SelectedPair() ?? throw new InvalidOperationException("select exactly two pawns first; the first selected starts");
-                var options = AICore.Conversations.ConversationCatalog.PhaseOne
-                    .Select(spec => DefDatabase<InteractionDef>.GetNamedSilentFail(spec.Def))
-                    .OfType<InteractionDef>()
-                    .Select(def => new FloatMenuOption(def.LabelCap, () => Force(conversations, a, b, def)))
-                    .ToList();
+                var options = new List<FloatMenuOption>();
+                foreach (var spec in ConversationCatalog.Held)
+                {
+                    if (DefDatabase<InteractionDef>.GetNamedSilentFail(spec.Def) is not { } def) continue;
+                    options.Add(new FloatMenuOption(spec.Consequential ? $"{def.LabelCap} (rolled)" : def.LabelCap.ToString(), () => Force(conversations, a, b, def, null)));
+                    foreach (var ending in Endings(spec))
+                        options.Add(new FloatMenuOption($"{def.LabelCap}: {ConversationWords.Of(ending)}", () => Force(conversations, a, b, def, ending)));
+                }
                 Find.WindowStack.Add(new FloatMenu(options));
             },
             DevActions.Throttled(() => SelectedPair() is { } pair ? $"{pair.A.LabelShort} -> {pair.B.LabelShort}" : "select two pawns", StatusInterval),
+            () => SelectedPair() is not null && AICoreMod.Ledger?.Session is not null));
+        handles.Add(DevActions.Register("Conversations", "Fight aftermath: selected pair",
+            () =>
+            {
+                var (a, b) = SelectedPair() ?? throw new InvalidOperationException("select exactly two pawns first");
+                Report("fight aftermath", Situations.Aftermath(conversations, a, b, forced: true));
+            },
+            DevActions.Throttled(() => SelectedPair() is { } pair ? $"{pair.A.LabelShort} and {pair.B.LabelShort}" : "select two pawns", StatusInterval),
+            () => SelectedPair() is not null && AICoreMod.Ledger?.Session is not null));
+        handles.Add(DevActions.Register("Conversations", "Break line: selected pawn",
+            () =>
+            {
+                var pawn = SelectedPawn() ?? throw new InvalidOperationException("select exactly one pawn first");
+                var states = DefDatabase<MentalStateDef>.AllDefsListForReading
+                    .Where(d => d != MentalStateDefOf.SocialFighting && (d.beginLetterDef is not null || !d.beginLetter.NullOrEmpty()))
+                    .OrderBy(d => d.label, StringComparer.CurrentCulture)
+                    .Select(d => new FloatMenuOption(d.LabelCap, () => Report("break line", Situations.Break(conversations, pawn, d.label, forced: true))))
+                    .ToList();
+                if (pawn.MentalStateDef is { } now) states.Insert(0, new FloatMenuOption($"{now.LabelCap} (current)", () => Report("break line", Situations.Break(conversations, pawn, now.label, forced: true))));
+                Find.WindowStack.Add(new FloatMenu(states));
+            },
+            DevActions.Throttled(() => SelectedPawn()?.LabelShort ?? "select one pawn", StatusInterval),
+            () => SelectedPawn() is not null && AICoreMod.Ledger?.Session is not null));
+        handles.Add(DevActions.Register("Conversations", "Recruit talk: selected warden and prisoner",
+            () =>
+            {
+                var (warden, prisoner) = SelectedPair() ?? throw new InvalidOperationException("select the warden, then the prisoner");
+                if (prisoner.guest is null || !prisoner.IsPrisonerOfColony) throw new InvalidOperationException($"{prisoner.LabelShort} is not a prisoner of the colony");
+                List<FloatMenuOption> options =
+                [
+                    new("Through the interaction (vanilla's worker runs)", () => RecruitThroughInteraction(conversations, warden, prisoner)),
+                    .. new[] { ConversationEnding.ResistanceWorn, ConversationEnding.ResistanceBroken, ConversationEnding.Recruited }
+                        .Select(ending => new FloatMenuOption($"Words only: {ConversationWords.Of(ending)}", () => Report("recruit talk",
+                            conversations.Situation(ConversationCatalog.RecruitAttempt, [warden, prisoner],
+                                SituationReader.Beat(ConversationCatalog.RecruitAttempt.Def, InteractionDefOf.RecruitAttempt.label, warden, prisoner), ending,
+                                InteractionDefOf.RecruitAttempt, null, forced: true)))),
+                ];
+                Find.WindowStack.Add(new FloatMenu(options));
+            },
+            DevActions.Throttled(() => SelectedPair() is { } pair ? $"{pair.A.LabelShort} -> {pair.B.LabelShort}" : "select warden then prisoner", StatusInterval),
             () => SelectedPair() is not null && AICoreMod.Ledger?.Session is not null));
         handles.Add(DevActions.Register("Conversations", "Dump conversations",
             () =>
@@ -53,11 +99,36 @@ internal static class ConversationDevActions
             DevActions.Throttled(conversations.Readout, StatusInterval)));
     }
 
+    // The endings the dev action can ask for in place of the roll.
+    private static IEnumerable<ConversationEnding> Endings(TriggerSpec spec) => spec.Def switch
+    {
+        "RomanceAttempt" => [ConversationEnding.RomanceAccepted, ConversationEnding.RomanceRebuffed],
+        "MarriageProposal" => [ConversationEnding.ProposalAccepted, ConversationEnding.ProposalRejected],
+        "Breakup" => [ConversationEnding.BrokeUp, ConversationEnding.TalkedOut],
+        _ => [],
+    };
+
+    private static void Report(string what, SchedulerVerdict? verdict)
+    {
+        if (verdict is null) Conversations.Feed.Info($"{what}: not offered (a speaker cannot speak now, or no session)");
+        else Conversations.Feed.Info($"{what}: {verdict.Admission} ({verdict.Reason})");
+    }
+
+    // A recruit attempt now, as the warden's session closes one: vanilla's worker runs and the words follow it.
+    private static void RecruitThroughInteraction(Conversations conversations, Pawn warden, Pawn prisoner)
+    {
+        if (!warden.interactions.TryInteractWith(prisoner, InteractionDefOf.RecruitAttempt))
+            throw new InvalidOperationException($"{warden.LabelShort} cannot talk with {prisoner.LabelShort} now");
+        Conversations.Feed.Info($"{warden.LabelShort} and {prisoner.LabelShort}: recruit attempt through the interaction ({conversations.PendingCount} pending)");
+    }
+
     // A dyad now between the pair: through TryInteractWith when the game lets them talk (so the hold, the log entry and
-    // the fallback all run), else straight to the job without a log entry.
-    private static void Force(Conversations conversations, Pawn a, Pawn b, InteractionDef def)
+    // the fallback all run), else straight to the job without a log entry. A consequential def takes the asked ending
+    // in place of its roll.
+    private static void Force(Conversations conversations, Pawn a, Pawn b, InteractionDef def, ConversationEnding? ending)
     {
         HoldScope.Forced = (a, b, def);
+        HoldScope.ForcedEnding = ending;
         bool interacted;
         try
         {
@@ -66,16 +137,24 @@ internal static class ConversationDevActions
         finally
         {
             HoldScope.Forced = null;
+            HoldScope.ForcedEnding = null;
         }
         if (interacted)
         {
             Conversations.Feed.Info($"{a.LabelShort} and {b.LabelShort}: {def.defName} through the interaction");
             return;
         }
-        if (conversations.Offer(a, b, def, forced: true) is not { } conversation)
+        if (conversations.Offer(a, b, def, forced: true, askedEnding: ending) is not { } conversation)
             throw new InvalidOperationException("the scheduler declined (see the feed for the reason)");
         conversations.Begin(conversation);
         Conversations.Feed.Info($"{a.LabelShort} and {b.LabelShort}: {def.defName} without an interaction (they could not talk now)");
+    }
+
+    private static Pawn? SelectedPawn()
+    {
+        if (Current.ProgramState != ProgramState.Playing || Find.Selector is not { } selector) return null;
+        var pawns = selector.SelectedObjects.OfType<Pawn>().Where(p => p.RaceProps.Humanlike).ToList();
+        return pawns.Count == 1 ? pawns[0] : null;
     }
 
     private static (Pawn A, Pawn B)? SelectedPair()

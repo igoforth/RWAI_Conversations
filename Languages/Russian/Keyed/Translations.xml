@@ -2,6 +2,8 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Разговоры поселенцев</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>Когда два поселенца общаются по душам, обмениваются любезностями, насмехаются, оскорбляют друг друга или просто разговаривают в поле вашего зрения, языковая модель пишет то, что они говорят. Слова появляются над их головами и в журнале общения, а исход разговора определяет их мысли и то, закончится ли всё отчуждением или дракой. Если модель не успевает ответить вовремя, игра проводит взаимодействие как обычно.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_VoiceRomances>Текст для ухаживаний, предложений и расставаний</RWAI_Conversations_VoiceRomances>
+    <RWAI_Conversations_VoiceRomancesInfo>Когда поселенец проявляет романтическую симпатию, делает предложение или заводит разговор о расставании, игра определяет исход по обычным правилам, а языковая модель генерирует слова, которые к нему приводят. В итоговом письме содержится весь этот диалог. Поселенец, решивший расстаться с партнером, к которому не испытывает сильной неприязни, может обсудить ситуацию и отложить расставание на время. Если опция отключена, всё работает как в оригинальной игре.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Как часто они говорят</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Количество диалогов, запрашиваемых у модели в минуту, относительно того, сколько она способна обработать, одновременно записывая воспоминания и создавая арт. Низкое значение оставляет больше ресурсов для других задач и снижает расходы на платном тарифе; высокое — позволяет озвучивать больше разговоров в поселении.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Низкий</RWAI_Conversations_RateLow>
@@ -58,6 +60,14 @@
     <RWAI_ConvBeatInsult>{0} оскорбляет {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} говорит тёплые слова {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvBeatTopic>{0} болтает о том о сём с {1}. Разговор заходит о теме: {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvBeatRomanceAttempt>{0} оказывает романтические знаки внимания {1}.</RWAI_ConvBeatRomanceAttempt>
+    <RWAI_ConvBeatMarriageProposal>{0} делает предложение {1} вступить в брак.</RWAI_ConvBeatMarriageProposal>
+    <RWAI_ConvBeatBreakup>{0} заводит разговор о разрыве отношений с {1}.</RWAI_ConvBeatBreakup>
+    <RWAI_ConvBeatRecruitAttempt>{0}, надзиратель, убеждает узника по имени {1} присоединиться к поселению.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatFightAftermath>{0} и {1} поднимаются на ноги после драки на кулаках.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvAftermathCathartic>{0} чувствует, что драка разрядила обстановку.</RWAI_ConvAftermathCathartic>
+    <RWAI_ConvAftermathAngering>{0} всё ещё злится из-за драки.</RWAI_ConvAftermathAngering>
+    <RWAI_ConvBeatMentalBreak>{0} теряет над собой контроль ({1}) и говорит вслух, ни к кому конкретно не обращаясь.</RWAI_ConvBeatMentalBreak>
     <RWAI_ConvTopicDeny>рулетк|блэкджек|крэпс|хлопь|компьютерн|дельфин|нарвал|кенгуру|коал|пингвин|скафандр|бейсболк|котелок|бандаж|галстук|бабочк|отпуск</RWAI_ConvTopicDeny>
     <RWAI_ConvTopicShared>общее, {0}</RWAI_ConvTopicShared>
     <RWAI_ConvTopicToTell>рассказать, {0}</RWAI_ConvTopicToTell>
@@ -85,4 +95,11 @@
     <RWAI_ConvEventDownedBy>Персонаж {0} потерял(а) способность двигаться ({1})</RWAI_ConvEventDownedBy>
     <RWAI_Conversations_FeatureTalk>разговоры колонистов</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Выключено: не удалось запустить вместе с другим модом</RWAI_Conversations_StatusPatchFailed>
+    <RWAI_Conversations_FeatureRomances>тексты романтических отношений, предложений руки и сердца и расставаний</RWAI_Conversations_FeatureRomances>
+    <RWAI_Conversations_FeatureSituations>реплики после драки, при нервном срыве и разговоре надзирателя</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_Recent>Недавние разговоры</RWAI_Conversations_Recent>
+    <RWAI_Conversations_RecentWith>{0}, с {1}: {2}</RWAI_Conversations_RecentWith>
+    <RWAI_Conversations_RecentAlone>{0}, в одиночестве: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KindFightAftermath>после кулачного боя</RWAI_Conversations_KindFightAftermath>
+    <RWAI_Conversations_KindMentalBreak>во время нервного срыва</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

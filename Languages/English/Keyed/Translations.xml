@@ -3,6 +3,9 @@
 
     <RWAI_Conversations_ColonistsTalk>Colonists talk</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>When two colonists have a deep talk, trade kind words, slight or insult each other, or chat where you can see them, the language model writes what they say. The words show over their heads and in the social log, and how the talk went decides the thoughts it leaves and whether it ends in a cold shoulder or a fight. When the model cannot answer in time, the game plays the interaction as it always does.</RWAI_Conversations_ColonistsTalkInfo>
+    <!-- A setting's label: whether the mod writes the dialogue (text, not audio) colonists say when one makes a romantic advance, proposes marriage or raises a breakup. -->
+    <RWAI_Conversations_VoiceRomances>Words for romances, proposals and breakups</RWAI_Conversations_VoiceRomances>
+    <RWAI_Conversations_VoiceRomancesInfo>When a colonist makes a romantic advance, proposes marriage or raises a breakup, the game decides the outcome at its usual odds and the language model writes the words that lead there; the letter that follows carries them. A colonist who raises a breakup with a partner they do not dislike much may talk it through instead and stay together for a while. Off, these stay as in the base game.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>How often they talk</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>How many conversations the model is asked for each minute, relative to what it can keep up with while it also writes memories and art. Low leaves more room for the other work and costs less on a paid plan; High voices more of the colony's talk.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Low</RWAI_Conversations_RateLow>
@@ -109,6 +112,22 @@
     <RWAI_ConvBeatKindWords>{0} says kind words to {1}.</RWAI_ConvBeatKindWords>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} chats casually with {1} (two people's names), and {2} is what they chat about, the game's own small-talk topic (pets, the weather, lavish meals). -->
     <RWAI_ConvBeatTopic>{0} makes small talk with {1}. They get talking about {2}.</RWAI_ConvBeatTopic>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} makes a romantic advance on {1} (two people's names); whether it is returned is told separately. -->
+    <RWAI_ConvBeatRomanceAttempt>{0} makes a romantic advance on {1}.</RWAI_ConvBeatRomanceAttempt>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} asks {1} (two people's names, already lovers) to marry; the answer is told separately. -->
+    <RWAI_ConvBeatMarriageProposal>{0} asks {1} to marry.</RWAI_ConvBeatMarriageProposal>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} brings up ending the love relationship with {1} (two people's names); whether they part is told separately. -->
+    <RWAI_ConvBeatBreakup>{0} raises ending the relationship with {1}.</RWAI_ConvBeatBreakup>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0}, a warden of the colony, talks with {1}, a prisoner held by the colony, trying to persuade them to join (two people's names). -->
+    <RWAI_ConvBeatRecruitAttempt>{0}, a warden, talks with {1}, a prisoner, about joining the colony.</RWAI_ConvBeatRecruitAttempt>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} and {1} (two people's names) get back up just after a fist fight between them. -->
+    <RWAI_ConvBeatFightAftermath>{0} and {1} pick themselves up after their fist fight.</RWAI_ConvBeatFightAftermath>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. After a fist fight: {0} (a person's name) feels better for it, as if the fight settled something. -->
+    <RWAI_ConvAftermathCathartic>{0} feels the fight cleared the air.</RWAI_ConvAftermathCathartic>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. After a fist fight: {0} (a person's name) is still angry about it. -->
+    <RWAI_ConvAftermathAngering>{0} is still angry about the fight.</RWAI_ConvAftermathAngering>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} (a person's name) is having a mental breakdown, {1} the kind of break as the game names it (sad wander, food binge), and says something aloud with no one to answer. -->
+    <RWAI_ConvBeatMentalBreak>{0} is losing control ({1}) and speaks aloud, to no one in particular.</RWAI_ConvBeatMentalBreak>
     <!-- Small-talk topics of the game's word lists that do not fit the colony's world, which the mod never offers as a subject: words or word stems as the game's word lists in this language write them, separated by "|", each matched inside the topic regardless of case. Translate each word as this language's word list would name the thing; more may be added. -->
     <RWAI_ConvTopicDeny>roulette|blackjack|craps|breakfast cereal|computer game|dolphin|narwhal|kangaroo|koala|penguin|space suit|baseball cap|bowler hat|jock strap|necktie|bow tie|vacation</RWAI_ConvTopicDeny>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a memory the listener shares, {0} how long ago it happened (2 days ago). -->
@@ -163,4 +182,18 @@
     <RWAI_Conversations_FeatureTalk>colonists' conversations</RWAI_Conversations_FeatureTalk>
     <!-- The status line on the mod's settings card when its changes to the game could not be applied at startup, most likely because of another mod; colonists then talk as in the base game. -->
     <RWAI_Conversations_StatusPatchFailed>Off: it could not start alongside another mod</RWAI_Conversations_StatusPatchFailed>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the dialogue (text, not audio) it writes for romances, marriage proposals and breakups. -->
+    <RWAI_Conversations_FeatureRomances>words for romances, proposals and breakups</RWAI_Conversations_FeatureRomances>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the words it writes after fist fights, during mental breaks and when a warden talks with a prisoner. -->
+    <RWAI_Conversations_FeatureSituations>words after fights, mental breaks and recruit talks</RWAI_Conversations_FeatureSituations>
+    <!-- The heading of a section on a colonist's Profile tab that lists the colonist's latest conversations. -->
+    <RWAI_Conversations_Recent>Recent conversations</RWAI_Conversations_Recent>
+    <!-- One conversation in the Profile tab's list: {0} how long ago (3 hours ago), {1} the names of who the colonist talked with, {2} what they spoke of in a short phrase. -->
+    <RWAI_Conversations_RecentWith>{0}, with {1}: {2}</RWAI_Conversations_RecentWith>
+    <!-- One moment in the Profile tab's list when the colonist spoke aloud alone: {0} how long ago (3 hours ago), {1} what it was. -->
+    <RWAI_Conversations_RecentAlone>{0}, alone: {1}</RWAI_Conversations_RecentAlone>
+    <!-- The kind of a conversation in the Profile tab's list: one held right after a fist fight. -->
+    <RWAI_Conversations_KindFightAftermath>after a fist fight</RWAI_Conversations_KindFightAftermath>
+    <!-- The kind of a moment in the Profile tab's list: something said aloud during a mental break. -->
+    <RWAI_Conversations_KindMentalBreak>during a mental break</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

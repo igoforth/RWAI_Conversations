@@ -12,23 +12,33 @@ using Verse;
 
 namespace AIConversations;
 
-// A vanilla interaction the hold intercepted and the conversation that will decide it. Game thread state, except Done
-// and JobId, which the submitting worker reads and writes.
+// A conversation on its way: a vanilla interaction the hold intercepted, or a situation that accompanies what the game
+// did (a fight's aftermath, a mental break, a recruit attempt's result). Speakers run initiator first; a monologue has
+// one. Game thread state, except Done and JobId, which the submitting worker reads and writes.
 internal sealed class PendingConversation
 {
     public required string Key { get; init; }
     public required TriggerSpec Spec { get; init; }
-    public required InteractionDef Def { get; init; }
-    public required Pawn Initiator { get; init; }
-    public required Pawn Recipient { get; init; }
+    // the vanilla interaction, or null for a situation
+    public InteractionDef? Def { get; init; }
+    public required IReadOnlyList<Pawn> Speakers { get; init; }
     public required LedgerSession Session { get; init; }
     public required long TriggerTick { get; init; }
-    public required double StartedReal { get; init; }
+    public required double StartedReal { get; set; }
     public required int Priority { get; init; }
     public bool Forced { get; init; }
+    // the beat the situation wrote ("Ada and Bo pick themselves up after their fist fight."), else the def's own
+    public string? Seed { get; init; }
+    // the outcome the game decided before the words: rolled at admission for a romance, proposal or breakup, read
+    // from vanilla's settled worker for a recruit attempt; a rolled fight replaces it in Begin
+    public ConversationEnding? Ending { get; set; }
+    // an ordered romance (Biotech's "try romance"), whose job vanilla's worker reads
+    public bool Ordered { get; init; }
     public PlayLogEntry_Interaction? Entry { get; set; }
     // vanilla's thoughts for the def were skipped while the hold was open
     public bool ThoughtsHeld { get; set; }
+    // the consequential worker's Interacted was held; it runs on apply (or in the fallback)
+    public bool WorkerHeld { get; set; }
     // vanilla's fight roll, made by the hold and held back: true when it started a fight, null when vanilla never got
     // to roll (the recipient was not a spawned humanlike, or the pair was forced without an interaction)
     public bool? FightRoll { get; set; }
@@ -53,7 +63,13 @@ internal sealed class PendingConversation
         set => Interlocked.Exchange(ref jobId, value is { } id ? id : -1);
     }
 
-    public IReadOnlyList<Pawn> Speakers => [Initiator, Recipient];
+    public Pawn Initiator => Speakers[0];
+
+    // the other speaker of a dyad; null for a monologue
+    public Pawn? Recipient => Speakers.Count > 1 ? Speakers[1] : null;
+
+    // nothing of vanilla's waits on it: words only, and a failure means no words
+    public bool Accompanies => Def is null || !ConversationCatalog.Held.Contains(Spec);
 }
 
 // What a log entry shows under vanilla's sentence: the speakers as the event named them and the stored lines.
@@ -63,8 +79,9 @@ internal sealed record LoggedConversation(IReadOnlyList<PawnRef> Speakers, IRead
 }
 
 // The conversation feature on the game thread: admission through the scheduler, the request built from the game, the
-// job, and the reply applied (ConversationApply) or the held vanilla parts run when it fails. One instance for the
-// mod's life; a new ledger session starts it over.
+// job, and the reply applied (ConversationApply) or the held vanilla parts run when it fails. Interactions the hold
+// intercepts are admitted at once or not at all; situations queue for the budget and are taken from the queue each
+// frame. One instance for the mod's life; a new ledger session starts it over.
 internal sealed class Conversations(ConversationSettings settings)
 {
     public const double LocalTimeoutSeconds = 30;
@@ -76,10 +93,16 @@ internal sealed class Conversations(ConversationSettings settings)
     public const long ColdShoulderTicks = 30_000;
     // the conversations a session reads back for the told index and the pairs' past talks
     public const int TopicEvents = 2_000;
+    // a fight's two ends (each fighter's state ends) count as one aftermath inside this many ticks
+    public const long AftermathTicks = 600;
 
     private readonly Dictionary<string, PendingConversation> pending = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, PendingConversation> waiting = new(StringComparer.Ordinal);
     private readonly Dictionary<int, LoggedConversation> logged = [];
     private readonly Dictionary<(int Offended, int Other), long> coldShoulders = [];
+    private readonly Dictionary<(int Low, int High), long> breakupsHeld = [];
+    private readonly Dictionary<(int Low, int High), long> aftermaths = [];
+    private readonly List<Action> deferred = [];
     private readonly Stopwatch real = Stopwatch.StartNew();
     private ConversationScheduler? scheduler;
     private (ModelProvider, ModelSize)? schedulerFor;
@@ -130,45 +153,112 @@ internal sealed class Conversations(ConversationSettings settings)
     }
 
     // The hold's question: may this interaction become a conversation? Admits through the scheduler and returns the
-    // pending conversation, or null for vanilla to run untouched.
-    public PendingConversation? Offer(Pawn initiator, Pawn recipient, InteractionDef def, bool forced)
+    // pending conversation, or null for vanilla to run untouched. A romance, proposal or breakup is rolled here, at
+    // vanilla's odds, and the roll is the conversation's ending (the dev action may name the ending instead).
+    public PendingConversation? Offer(Pawn initiator, Pawn recipient, InteractionDef def, bool forced, bool ordered = false, ConversationEnding? askedEnding = null)
     {
         if (ConversationCatalog.For(def.defName) is not { } spec) return null;
+        if (spec.Consequential && !settings.VoiceRomances) return null;
         if (AICoreMod.Ledger?.Session is not { } current) return null;
         Sync(current);
         if (initiator.Faction != Faction.OfPlayer || !recipient.RaceProps.Humanlike || !initiator.RaceProps.Humanlike) return null;
         var tick = (long)Find.TickManager.TicksGame;
-        var onScreen = SituationReader.OnScreen(initiator) || SituationReader.OnScreen(recipient);
-        var selected = SituationReader.Selected(initiator) || SituationReader.Selected(recipient);
-        var key = string.Create(CultureInfo.InvariantCulture, $"c{++counter}:{initiator.thingIDNumber}:{recipient.thingIDNumber}");
-        var candidate = new ConversationCandidate(
-            key, spec.Tier, spec.Severity, [initiator.thingIDNumber, recipient.thingIDNumber],
-            Intercepted: true,
-            Chitchat: spec.IsChitchat,
-            OnScreen: onScreen,
-            Selected: selected,
-            History: SituationReader.History(initiator, recipient),
-            PairKey: ConversationKeys.Pair(spec.Def, initiator.thingIDNumber, recipient.thingIDNumber),
-            PairThrottleTicks: spec.PairThrottleTicks,
-            Forced: forced);
+        var key = NextKey(initiator, recipient);
+        var candidate = Candidate(key, spec, [initiator, recipient], intercepted: true, forced);
         var verdict = Scheduler.Offer(candidate, Gate(), Now, tick);
         Feed.Debug($"{spec.Def} {initiator.LabelShort} -> {recipient.LabelShort}: {verdict.Admission} ({verdict.Reason})");
         if (!verdict.Admitted) return null;
+        ConversationEnding? ending = null;
+        if (spec.Consequential)
+        {
+            var chance = Outcomes.Chance(spec, initiator, recipient);
+            ending = askedEnding ?? ConversationOdds.Roll(spec.Def, chance, Rand.Value);
+            Feed.Debug($"{key}: {spec.Def} {(ending is { } e ? ConversationWords.Of(e) : "?")} at {chance:P1}{(askedEnding is null ? "" : " (asked)")}");
+        }
         var conversation = new PendingConversation
         {
             Key = key,
             Spec = spec,
             Def = def,
-            Initiator = initiator,
-            Recipient = recipient,
+            Speakers = [initiator, recipient],
             Session = current,
             TriggerTick = tick,
             StartedReal = Now,
             Priority = candidate.Priority,
             Forced = forced,
+            Ordered = ordered,
+            Ending = ending,
         };
         pending[key] = conversation;
         return conversation;
+    }
+
+    // A situation that accompanies what the game did: admitted now, or queued for the budget and started from Tick
+    // once a token and the lane allow; it starts with the speakers as they are then. Returns the verdict for the dev
+    // feed.
+    public SchedulerVerdict? Situation(TriggerSpec spec, IReadOnlyList<Pawn> speakers, string seed, ConversationEnding? ending = null,
+        InteractionDef? def = null, PlayLogEntry_Interaction? entry = null, bool forced = false)
+    {
+        if (AICoreMod.Ledger?.Session is not { } current || speakers.Count == 0) return null;
+        Sync(current);
+        if (!speakers.Any(p => p.Faction == Faction.OfPlayer) || !speakers.All(p => p.RaceProps.Humanlike)) return null;
+        var tick = (long)Find.TickManager.TicksGame;
+        var key = NextKey(speakers[0], speakers.Count > 1 ? speakers[1] : speakers[0]);
+        var candidate = Candidate(key, spec, speakers, intercepted: false, forced);
+        var verdict = Scheduler.Offer(candidate, Gate(), Now, tick);
+        Feed.Debug($"{spec.Def} {string.Join(", ", speakers.Select(p => p.LabelShort))}: {verdict.Admission} ({verdict.Reason})");
+        if (verdict.Admission == Admission.Decline) return verdict;
+        var conversation = new PendingConversation
+        {
+            Key = key,
+            Spec = spec,
+            Def = def,
+            Speakers = speakers,
+            Session = current,
+            TriggerTick = tick,
+            StartedReal = Now,
+            Priority = candidate.Priority,
+            Forced = forced,
+            Seed = seed,
+            Ending = ending,
+            Entry = entry,
+        };
+        if (verdict.Admitted) Start(conversation);
+        else waiting[key] = conversation;
+        return verdict;
+    }
+
+    private string NextKey(Pawn a, Pawn b) => string.Create(CultureInfo.InvariantCulture, $"c{++counter}:{a.thingIDNumber}:{b.thingIDNumber}");
+
+    private static ConversationCandidate Candidate(string key, TriggerSpec spec, IReadOnlyList<Pawn> speakers, bool intercepted, bool forced)
+    {
+        var (a, b) = (speakers[0], speakers.Count > 1 ? speakers[1] : speakers[0]);
+        return new ConversationCandidate(
+            key, spec.Tier, spec.Severity, [.. speakers.Select(p => p.thingIDNumber)],
+            Intercepted: intercepted,
+            Chitchat: spec.IsChitchat,
+            OnScreen: speakers.Any(SituationReader.OnScreen),
+            Selected: speakers.Any(SituationReader.Selected),
+            History: a != b && SituationReader.History(a, b),
+            PairKey: spec.PairThrottleTicks > 0 ? ConversationKeys.Pair(spec.Def, a.thingIDNumber, b.thingIDNumber) : null,
+            PairThrottleTicks: spec.PairThrottleTicks,
+            Forced: forced);
+    }
+
+    // An admitted situation begins: pending from now, with its real-time clock started now.
+    private void Start(PendingConversation conversation)
+    {
+        conversation.StartedReal = Now;
+        pending[conversation.Key] = conversation;
+        try
+        {
+            Begin(conversation);
+        }
+        catch (Exception ex)
+        {
+            AIConversationsMod.Log.Error($"Starting conversation {conversation.Key} failed: {ex}");
+            Failed(conversation, "it could not start");
+        }
     }
 
     // The interaction did not happen (TryInteractWith refused it): the admission is taken back.
@@ -179,62 +269,68 @@ internal sealed class Conversations(ConversationSettings settings)
         Scheduler.Withdraw(conversation.Key, conversation.TriggerTick);
     }
 
-    // The interaction happened and its log entry exists (or, for a forced pair the game would not let talk, none):
-    // builds the request on the game thread and submits it from a worker that first reads the shared events.
+    // Runs on the next frame, once the game has finished what it was doing (a fight's two ends both ran).
+    public void Defer(Action action) => deferred.Add(action);
+
+    // The conversation can start: its log entry exists (or, for a forced pair the game would not let talk, none).
+    // Builds the request on the game thread and submits it from a worker that first reads the shared events.
     public void Begin(PendingConversation conversation)
     {
+        var speakers = conversation.Speakers;
         var initiator = conversation.Initiator;
         var recipient = conversation.Recipient;
         var spec = conversation.Spec;
         var tick = conversation.TriggerTick;
         var logId = conversation.Entry?.LogID;
-        if (spec.IsChitchat && TopicSampler.VanillaTopicTurn(logId, tick))
+        if (conversation.Ordered) Outcomes.OrderedRomanceStarted(initiator);
+        if (spec.IsChitchat && recipient is not null && TopicSampler.VanillaTopicTurn(logId, tick))
             conversation.VanillaTopic = TopicReader.VanillaTopic(conversation.Entry, initiator, logId, tick);
-        var seed = conversation.VanillaTopic is { } topic
-            ? SituationReader.BeatTopic(initiator, recipient, topic)
-            : SituationReader.Beat(spec.Def, conversation.Def, initiator, recipient);
+        var seed = conversation.Seed
+            ?? (conversation.VanillaTopic is { } topic && recipient is not null
+                ? SituationReader.BeatTopic(initiator, recipient, topic)
+                : SituationReader.Beat(spec.Def, conversation.Def?.label ?? spec.Def, initiator, recipient ?? initiator));
         var scene = SituationReader.Scene(initiator);
         conversation.Place = SituationReader.Place(scene);
-        var listeners = initiator.Spawned
-            ? Witnesses.Around(initiator.Map, initiator.Position, PerceptionKind.Speech, [initiator.thingIDNumber, recipient.thingIDNumber])
-            : [];
+        var ids = speakers.Select(p => p.thingIDNumber).ToList();
+        var listeners = initiator.Spawned ? Witnesses.Around(initiator.Map, initiator.Position, PerceptionKind.Speech, ids) : [];
         conversation.Listeners = listeners;
         var listenerPawns = listeners.Take(SituationReader.MaxListeners)
             .Select(l => initiator.Map?.mapPawns.AllHumanlikeSpawned.FirstOrDefault(p => p.thingIDNumber == l.Pawn))
             .OfType<Pawn>()
             .ToList();
-        var lower = Math.Min(initiator.relations?.OpinionOf(recipient) ?? 0, recipient.relations?.OpinionOf(initiator) ?? 0);
+        var lower = recipient is null ? 0 : Math.Min(initiator.relations?.OpinionOf(recipient) ?? 0, recipient.relations?.OpinionOf(initiator) ?? 0);
         var rolled = conversation.FightRoll == true;
-        conversation.Sides = spec.DyadSides();
+        // vanilla's fight roll skips the worker, so a consequential talk the roll took over ends in the fight alone
+        if (rolled) conversation.Ending = ConversationEnding.SocialFight;
+        conversation.Sides = spec.Monologue ? [] : spec.DyadSides();
         conversation.Escalations = ConversationCatalog.Offered(spec, lower, rolled);
         conversation.Lines = ConversationCatalog.Lines(spec, rolled);
-        List<NamedText> names = [.. GameNames.Of(initiator), .. GameNames.Of(recipient), .. listenerPawns.SelectMany(GameNames.Of), .. GameNames.Colony()];
+        List<NamedText> names = [.. speakers.SelectMany(GameNames.Of), .. listenerPawns.SelectMany(GameNames.Of), .. GameNames.Colony()];
         conversation.Names = new NameSet(names);
-        var initiatorFacts = SituationReader.Speaker(initiator, listenerPawns.Prepend(recipient));
-        var recipientFacts = SituationReader.Speaker(recipient, listenerPawns.Prepend(initiator));
-        var speakers = new List<ConversationSpeaker>
+        var facts = speakers.Select(p => SituationReader.Speaker(p, speakers.Concat(listenerPawns))).ToList();
+        var wire = speakers.Select((p, i) => Speaker(p, facts[i])).ToList();
+        IReadOnlyList<TopicPlan> plans = [];
+        IReadOnlyList<string> talked = [];
+        if (recipient is not null)
         {
-            Speaker(initiator, initiatorFacts),
-            Speaker(recipient, recipientFacts),
-        };
-        var (initiatorCount, recipientCount) = conversation.VanillaTopic is null ? TopicSampler.Counts(spec.Def, Small, TopicSampler.Seed(logId, tick, recipient.thingIDNumber)) : (0, 0);
-        IReadOnlyList<TopicPlan> plans =
-        [
-            TopicReader.Plan(0, initiator, recipient, initiatorCount, initiatorFacts, conversation.Session, tick, TopicSampler.Seed(logId, tick, initiator.thingIDNumber)),
-            TopicReader.Plan(1, recipient, initiator, recipientCount, recipientFacts, conversation.Session, tick, TopicSampler.Seed(logId, tick, recipient.thingIDNumber)),
-        ];
-        var talked = TopicReader.Talked(Topics, initiator, recipient, tick);
-        var topics = Topics;
-        var topicPhrases = TopicReader.Phrases;
-        var trigger = new ConversationTrigger("interaction", spec.Def, conversation.Def.label ?? spec.Def, spec.Tier, spec.Severity, seed, null, conversation.Sides, conversation.Escalations,
-            ConversationCatalog.Ending(rolled));
+            var (initiatorCount, recipientCount) = conversation.VanillaTopic is null ? TopicSampler.Counts(spec.Def, Small, TopicSampler.Seed(logId, tick, recipient.thingIDNumber)) : (0, 0);
+            plans =
+            [
+                TopicReader.Plan(0, initiator, recipient, initiatorCount, facts[0], conversation.Session, tick, TopicSampler.Seed(logId, tick, initiator.thingIDNumber)),
+                TopicReader.Plan(1, recipient, initiator, recipientCount, facts[1], conversation.Session, tick, TopicSampler.Seed(logId, tick, recipient.thingIDNumber)),
+            ];
+            talked = TopicReader.Talked(Topics, initiator, recipient, tick);
+        }
+        var label = conversation.Def?.label ?? spec.Def;
+        var trigger = new ConversationTrigger(spec.Trigger, conversation.Def?.defName, label, spec.Tier, ConversationSeverity.Base(spec, conversation.Ending), seed, null,
+            conversation.Sides, conversation.Escalations, conversation.Ending);
         var phrases = SituationReader.Phrases;
         var sceneText = SituationText.Scene(scene, phrases);
-        var sharedSeqs = SituationReader.SharedSeqs(conversation.Session, initiator, recipient, conversation.TriggerTick);
+        var sharedSeqs = recipient is null ? [] : SituationReader.SharedSeqs(conversation.Session, initiator, recipient, conversation.TriggerTick);
         var listenerWire = listenerPawns.Select(p => new ConversationListener(p.thingIDNumber, p.LabelShort, SituationReader.Activity(p) ?? KeyedText.Text("RWAI_ConvNearby") ?? "nearby")).ToList();
         var lines = conversation.Lines;
-        var request = new TopicRequest(plans, talked, topics, topicPhrases);
-        _ = Task.Run(() => Submit(conversation, trigger, speakers, listenerWire, sceneText, sharedSeqs, lines, names, tick, phrases, request));
+        var request = new TopicRequest(plans, talked, Topics, TopicReader.Phrases);
+        _ = Task.Run(() => Submit(conversation, trigger, wire, listenerWire, sceneText, sharedSeqs, lines, names, tick, phrases, request));
     }
 
     // The local 2B draws fewer topics (CONVERSATION.md 16.8).
@@ -329,14 +425,14 @@ internal sealed class Conversations(ConversationSettings settings)
     }
 
     // What the hold kept from vanilla, run now in vanilla's order: the def's thoughts, the fight its roll started (and
-    // the fight's sentence on the entry) while it can still start, then the Interaction event the log hook left alone.
-    // The worker's own outcome ran inside TryInteractWith for every phase 1 def, since none is consequential.
+    // the fight's sentence on the entry) while it can still start, a consequential worker (Outcomes.Fallback), then the
+    // Interaction event the log hook left alone. A situation held nothing: its failure only means no words.
     public static void Fallback(PendingConversation conversation, string reason)
     {
-        Feed.Info($"{conversation.Key}: vanilla runs ({reason})");
+        Feed.Info($"{conversation.Key}: {(conversation.Accompanies ? "no words" : "vanilla runs")} ({reason})");
+        if (conversation.Accompanies || conversation.Recipient is not { } recipient) return;
         var initiator = conversation.Initiator;
-        var recipient = conversation.Recipient;
-        var def = conversation.Def;
+        var def = conversation.Def!;
         if (conversation.ThoughtsHeld)
         {
             if (def.initiatorThought is { } mine && Alive(initiator) && Alive(recipient)) Pawn_InteractionsTracker.AddInteractionThought(initiator, recipient, mine);
@@ -344,27 +440,33 @@ internal sealed class Conversations(ConversationSettings settings)
         }
         if (ConversationEffects.FightOnFallback(conversation.FightRoll, Alive(initiator) && Alive(recipient), ConversationApply.FightPossible(initiator, recipient)))
             ConversationApply.StartFight(conversation);
+        var letter = conversation.WorkerHeld && conversation.FightRoll != true ? Outcomes.Fallback(conversation) : null;
         if (conversation.Entry is { } logged) _ = InteractionCapture.Record(logged);
+        letter?.Send(conversation);
     }
 
     public static bool Alive(Pawn pawn) => pawn is { Dead: false, Destroyed: false };
 
-    // Every frame from the UI update: the overlay's clock, the timeouts and the session.
+    // Every frame from the UI update: the overlay's clock, what was deferred, the queued situations, the timeouts and the
+    // session.
     public void Tick()
     {
         // Find.TickManager reads Current.Game, which is null at the main menu
         Overlay.Advance(Now, Current.Game?.tickManager?.Paused ?? true);
         if (Current.ProgramState != ProgramState.Playing)
         {
-            if (pending.Count > 0 || session is not null) Sync(null);
+            if (pending.Count > 0 || waiting.Count > 0 || session is not null) Sync(null);
+            deferred.Clear();
             return;
         }
         var current = AICoreMod.Ledger?.Session;
         if (!ReferenceEquals(current, session)) Sync(current);
         if (AICoreMod.Server?.Transport?.Provider?.Limit is { } limit) Scheduler.Limit(limit);
-        if (pending.Count == 0) return;
+        RunDeferred();
         var now = Now;
         var tick = (long)(Current.Game?.tickManager?.TicksGame ?? 0);
+        if (waiting.Count > 0) TakeWaiting(now, tick);
+        if (pending.Count == 0) return;
         var timeout = Hosted ? HostedTimeoutSeconds : LocalTimeoutSeconds;
         foreach (var conversation in pending.Values.Where(c => now - c.StartedReal >= timeout || tick - c.TriggerTick >= TimeoutTicks).ToList())
         {
@@ -373,11 +475,68 @@ internal sealed class Conversations(ConversationSettings settings)
         }
     }
 
+    private void RunDeferred()
+    {
+        if (deferred.Count == 0) return;
+        var run = deferred.ToList();
+        deferred.Clear();
+        foreach (var action in run)
+        {
+            try
+            {
+                action();
+            }
+            catch (Exception ex)
+            {
+                AIConversationsMod.LogOnce("deferred", $"A conversation trigger failed: {ex}");
+            }
+        }
+    }
+
+    // The queued situations the scheduler now lets go, each begun with its speakers as they are now; the ones it shed
+    // or let expire are forgotten.
+    private void TakeWaiting(double now, long tick)
+    {
+        foreach (var key in waiting.Keys.Where(k => !Scheduler.IsQueued(k)).ToList()) _ = waiting.Remove(key);
+        while (waiting.Count > 0 && Scheduler.TakeQueued(Gate(), now, tick) is { } candidate)
+        {
+            if (!waiting.Remove(candidate.Key, out var conversation))
+            {
+                Scheduler.Finished(candidate.Key);
+                continue;
+            }
+            if (!conversation.Speakers.All(Alive))
+            {
+                Scheduler.Withdraw(candidate.Key, tick);
+                continue;
+            }
+            Start(conversation);
+        }
+    }
+
+    // A breakup the pair talked out keeps their next one away for a while (the chat loop's pick weighs it 0).
+    public void HoldBreakup(Pawn a, Pawn b, long until) => breakupsHeld[Pair(a, b)] = until;
+
+    public bool BreakupHeld(Pawn a, Pawn b) =>
+        breakupsHeld.Count > 0 && breakupsHeld.TryGetValue(Pair(a, b), out var until) && Find.TickManager.TicksGame < until;
+
+    // Whether this fight's aftermath was already offered (each fighter's state ends on its own).
+    public bool AftermathSeen(Pawn a, Pawn b, long tick)
+    {
+        var pair = Pair(a, b);
+        if (aftermaths.TryGetValue(pair, out var at) && tick - at < AftermathTicks) return true;
+        aftermaths[pair] = tick;
+        return false;
+    }
+
+    private static (int Low, int High) Pair(Pawn a, Pawn b) =>
+        a.thingIDNumber < b.thingIDNumber ? (a.thingIDNumber, b.thingIDNumber) : (b.thingIDNumber, a.thingIDNumber);
+
     // The pawns waiting for their words, for the overlay's dots.
     public IEnumerable<(Pawn Pawn, double Seconds)> Waiting()
     {
         var now = Now;
-        return pending.Values.Where(c => c.Entry is not null || c.Forced).Select(c => (c.Initiator, now - c.StartedReal));
+        return pending.Values.Where(c => c.Entry is not null || c.Forced || c.Accompanies).Select(c => (c.Initiator, now - c.StartedReal));
     }
 
     // A new ledger session (or none): nothing pending carries over and the log index is filled again.
@@ -390,9 +549,12 @@ internal sealed class Conversations(ConversationSettings settings)
             if (conversation.JobId is { } id) AICoreMod.Client.Cancel(id);
         }
         pending.Clear();
+        waiting.Clear();
         logged.Clear();
         Topics = new TopicLedger();
         coldShoulders.Clear();
+        breakupsHeld.Clear();
+        aftermaths.Clear();
         Overlay.Clear();
         scheduler?.Reset();
         session = current;
@@ -461,13 +623,13 @@ internal sealed class Conversations(ConversationSettings settings)
             || (coldShoulders.TryGetValue((b.thingIDNumber, a.thingIDNumber), out until) && tick < until);
     }
 
-    public string Readout() => $"{Scheduler.Snapshot(Now).Render()}; {pending.Count} pending, {logged.Count} in the log, {Overlay.Describe()}";
+    public string Readout() => $"{Scheduler.Snapshot(Now).Render()}; {pending.Count} pending, {waiting.Count} waiting, {logged.Count} in the log, {Overlay.Describe()}";
 
     // Rendered for the dev dump and the feed: "Ada: ..." per line with the names as they read now.
     public static string Render(EventPayload.Conversation c)
     {
         var text = new StringBuilder();
-        text.Append(c.Def ?? c.Trigger).Append(": ").AppendJoin(", ", c.Speakers.Select(s => s.Name)).Append(" (").Append(c.Escalation).Append(")\n");
+        text.Append(c.Def ?? c.Trigger).Append(": ").AppendJoin(", ", c.Speakers.Select(s => s.Name)).Append(" (").Append(c.Escalation).Append(c.Ending is { } ending ? $", {ending}" : "").Append(")\n");
         if (c.Gist is { } gist) text.Append("  gist: ").Append(GameNames.Render(gist)).Append('\n');
         if (c.Topics is { Count: > 0 } used) text.Append("  topics: ").AppendJoin(", ", used.Select(t => $"{t.Speaker}:{t.Kind}:{t.Key}{(t.Told ? " told" : "")}")).Append('\n');
         foreach (var line in c.Lines)

@@ -2,6 +2,8 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Discussion entre colonistes</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>Lorsque deux colonistes ont une conversation profonde, échangent des paroles aimables, s'insultent ou se moquent l'un de l'autre, ou bavardent sous vos yeux, le modèle linguistique écrit ce qu'ils se disent. Les mots apparaissent au-dessus de leur tête et dans le journal social, et la tournure de la discussion détermine les pensées qu'elle laisse ainsi que son issue, qu'il s'agisse d'une indifférence polie ou d'une bagarre. Lorsque le modèle ne peut pas répondre à temps, le jeu déroule l'interaction comme il le fait toujours.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_VoiceRomances>Textes pour les romances, demandes en mariage et ruptures</RWAI_Conversations_VoiceRomances>
+    <RWAI_Conversations_VoiceRomancesInfo>Lorsqu'un colon fait une avance romantique, demande en mariage ou évoque une rupture, le jeu décide de l'issue selon ses probabilités habituelles et le modèle linguistique rédige les mots qui y mènent ; la lettre qui suit les retranscrit. Un colon qui évoque une rupture avec un partenaire qu'il ne déteste pas trop peut plutôt en discuter et rester ensemble pendant un certain temps. Si désactivé, ces événements se déroulent comme dans le jeu de base.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Fréquence à laquelle ils parlent</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Nombre de conversations demandées au modèle par minute, par rapport à ce qu'il peut gérer tout en rédigeant des souvenirs et des œuvres d'art. Une valeur Basse laisse plus de place aux autres tâches et coûte moins cher avec un forfait payant ; une valeur Élevée exprime davantage de discussions de la colonie.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Faible</RWAI_Conversations_RateLow>
@@ -58,6 +60,14 @@
     <RWAI_ConvBeatInsult>{0} insulte {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} dit des paroles chaleureuses à {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvBeatTopic>{0} bavarde simplement avec {1}. Ils en viennent à parler de {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvBeatRomanceAttempt>{0} fait des avances romantiques à {1}.</RWAI_ConvBeatRomanceAttempt>
+    <RWAI_ConvBeatMarriageProposal>{0} demande {1} en mariage.</RWAI_ConvBeatMarriageProposal>
+    <RWAI_ConvBeatBreakup>{0} aborde la fin de sa relation amoureuse avec {1}.</RWAI_ConvBeatBreakup>
+    <RWAI_ConvBeatRecruitAttempt>{0}, un geôlier, discute avec le prisonnier {1} pour le convaincre de rejoindre la colonie.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatFightAftermath>{0} et {1} se relèvent après leur bagarre à mains nues.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvAftermathCathartic>{0} a le sentiment que cette bagarre a permis de crever l'abcès.</RWAI_ConvAftermathCathartic>
+    <RWAI_ConvAftermathAngering>{0} est toujours en colère à cause de la bagarre.</RWAI_ConvAftermathAngering>
+    <RWAI_ConvBeatMentalBreak>{0} perd le contrôle ({1}) et parle à voix haute, sans s'adresser à personne en particulier.</RWAI_ConvBeatMentalBreak>
     <RWAI_ConvTopicDeny>roulette|blackjack|craps|céréales|jeu vidéo|jeux vidéo|dauphin|narval|kangourou|koala|pingouin|manchot|combinaison spatiale|casquette de baseball|chapeau melon|suspensoir|cravate|nœud papillon|vacances</RWAI_ConvTopicDeny>
     <RWAI_ConvTopicShared>vécu ensemble, {0}</RWAI_ConvTopicShared>
     <RWAI_ConvTopicToTell>à raconter, {0}</RWAI_ConvTopicToTell>
@@ -85,4 +95,11 @@
     <RWAI_ConvEventDownedBy>{0} s'est effondré(e) ({1})</RWAI_ConvEventDownedBy>
     <RWAI_Conversations_FeatureTalk>les conversations des colons</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Désactivé : n'a pas pu démarrer avec un autre mod</RWAI_Conversations_StatusPatchFailed>
+    <RWAI_Conversations_FeatureRomances>les dialogues pour les romances, les demandes en mariage et les ruptures</RWAI_Conversations_FeatureRomances>
+    <RWAI_Conversations_FeatureSituations>mots après les bagarres, les crises mentales et les discussions de recrutement</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_Recent>Conversations récentes</RWAI_Conversations_Recent>
+    <RWAI_Conversations_RecentWith>{0}, avec {1} : {2}</RWAI_Conversations_RecentWith>
+    <RWAI_Conversations_RecentAlone>{0}, en solo : {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KindFightAftermath>après une bagarre</RWAI_Conversations_KindFightAftermath>
+    <RWAI_Conversations_KindMentalBreak>pendant une crise mentale</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

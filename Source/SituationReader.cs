@@ -232,9 +232,35 @@ internal static class SituationReader
 
     // What happens, as it happens: the def's present-tense beat from its RWAI_ConvBeat* frame ("Ada insults Bo."), or the
     // def's label after the pair for a def without one.
-    public static string Beat(string def, InteractionDef interaction, Pawn initiator, Pawn recipient) => BeatFrame(def) is { } english
+    public static string Beat(string def, string label, Pawn initiator, Pawn recipient) => BeatFrame(def) is { } english
         ? Frame("RWAI_ConvBeat" + def, english, initiator.LabelShort, recipient.LabelShort)
-        : Frame("RWAI_ConvLabeled", "{0}: {1}", new[] { initiator.LabelShort, recipient.LabelShort }.ToCommaList(useAnd: true), interaction.label) + Phrases.FullStop;
+        : Frame("RWAI_ConvLabeled", "{0}: {1}", new[] { initiator.LabelShort, recipient.LabelShort }.ToCommaList(useAnd: true), label) + Phrases.FullStop;
+
+    // Two fighters picking themselves up, with how the game left each of them: the cathartic or angering thought it gave.
+    public static string AftermathBeat(Pawn initiator, Pawn recipient)
+    {
+        var parts = new List<string> { Frame("RWAI_ConvBeatFightAftermath", "{0} and {1} pick themselves up after their fist fight.", initiator.LabelShort, recipient.LabelShort) };
+        foreach (var (pawn, other) in new[] { (initiator, recipient), (recipient, initiator) })
+        {
+            if (FightThought(pawn, other) is not { } thought) continue;
+            parts.Add(thought == ThoughtDefOf.HadAngeringFight
+                ? Frame("RWAI_ConvAftermathAngering", "{0} is still angry about the fight.", pawn.LabelShort)
+                : Frame("RWAI_ConvAftermathCathartic", "{0} feels the fight cleared the air.", pawn.LabelShort));
+        }
+        return string.Join(" ", parts);
+    }
+
+    // The thought the end of a social fight gave the pawn about the other: HadCatharticFight or HadAngeringFight.
+    public static ThoughtDef? FightThought(Pawn pawn, Pawn other) =>
+        pawn.needs?.mood?.thoughts?.memories?.Memories
+            .Where(m => m.otherPawn == other && (m.def == ThoughtDefOf.HadAngeringFight || m.def == ThoughtDefOf.HadCatharticFight))
+            .OrderBy(m => m.age)
+            .Select(m => m.def)
+            .FirstOrDefault();
+
+    // A pawn whose mind just broke, speaking aloud with no one to answer.
+    public static string BreakBeat(Pawn pawn, string state) =>
+        Frame("RWAI_ConvBeatMentalBreak", "{0} is losing control ({1}) and speaks aloud, to no one in particular.", pawn.LabelShort, state);
 
     // A chitchat whose subject is vanilla's topic: the beat with the topic after it ("They get talking about pets.").
     public static string BeatTopic(Pawn initiator, Pawn recipient, string topic) =>
@@ -247,6 +273,10 @@ internal static class SituationReader
         "Slight" => "{0} slights {1}: a small cutting remark.",
         "Insult" => "{0} insults {1}.",
         "KindWords" => "{0} says kind words to {1}.",
+        "RomanceAttempt" => "{0} makes a romantic advance on {1}.",
+        "MarriageProposal" => "{0} asks {1} to marry.",
+        "Breakup" => "{0} raises ending the relationship with {1}.",
+        "RecruitAttempt" => "{0}, a warden, talks with {1}, a prisoner, about joining the colony.",
         _ => null,
     };
 

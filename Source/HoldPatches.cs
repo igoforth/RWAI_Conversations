@@ -1,4 +1,6 @@
+using System.Reflection;
 using AICore;
+using AICore.Conversations;
 using AICore.Perception;
 using HarmonyLib;
 using RimWorld;
@@ -21,8 +23,11 @@ internal static class HoldScope
 
     public static bool InRandomPick => randomDepth > 0;
 
-    // The pair and def the dev action asked for next, held whether or not the chat loop picked it.
+    // The pair and def the dev action asked for next, held whether or not the chat loop picked it, and the ending it
+    // asked for in place of the roll (a consequential def's).
     public static (Pawn Initiator, Pawn Recipient, InteractionDef Def)? Forced { get; set; }
+
+    public static ConversationEnding? ForcedEnding { get; set; }
 
     public static void EnterRandom() => randomDepth++;
 
@@ -66,12 +71,14 @@ public static class Pawn_InteractionsTracker_TryInteractWith_Patch
         if (AIConversationsMod.Conversations is not { } conversations || ___pawn is null || recipient is null || intDef is null) return;
         if (HoldScope.Current is not null || !UnityData.IsInMainThread || Current.ProgramState != ProgramState.Playing) return;
         var forced = HoldScope.Forced is { } asked && asked.Initiator == ___pawn && asked.Recipient == recipient && asked.Def == intDef;
-        if (!forced && !HoldScope.InRandomPick) return;
+        // Biotech's ordered romance comes from the try-romance job, outside the chat loop's pick
+        var ordered = intDef == InteractionDefOf.RomanceAttempt && JobDefOf.TryRomance is { } tryRomance && ___pawn.CurJobDef == tryRomance;
+        if (!forced && !ordered && !HoldScope.InRandomPick) return;
         try
         {
             // only what TryInteractWith would go through with: a refused interaction never takes a token
             if (___pawn == recipient || !__instance.CanInteractNowWith(recipient, intDef)) return;
-            if (conversations.Offer(___pawn, recipient, intDef, forced) is not { } conversation) return;
+            if (conversations.Offer(___pawn, recipient, intDef, forced, ordered, forced ? HoldScope.ForcedEnding : null) is not { } conversation) return;
             HoldScope.Open(conversation);
             __state = true;
         }
@@ -145,6 +152,61 @@ public static class Pawn_InteractionsTracker_CheckSocialFightStart_Patch
         conversation.FightRoll = DebugSettings.alwaysSocialFight || Rand.Value < chance;
         Conversations.Feed.Debug($"{conversation.Key}: fight {(conversation.FightRoll == true ? "rolled" : "passed")} at {chance:P1}");
         return false;
+    }
+}
+
+// A romance's, proposal's or breakup's worker waits for the conversation, which applies the branch the game rolled
+// (Outcomes); vanilla's Interacted runs only outside the hold.
+[PatchFeature("RWAI_Conversations_FeatureRomances")]
+[HarmonyPatch]
+public static class InteractionWorker_Interacted_Hold_Patch
+{
+    public static IEnumerable<MethodBase> TargetMethods() =>
+    [
+        AccessTools.Method(typeof(InteractionWorker_RomanceAttempt), nameof(InteractionWorker.Interacted)),
+        AccessTools.Method(typeof(InteractionWorker_MarriageProposal), nameof(InteractionWorker.Interacted)),
+        AccessTools.Method(typeof(InteractionWorker_Breakup), nameof(InteractionWorker.Interacted)),
+    ];
+
+    public static bool Prefix(Pawn initiator, Pawn recipient, ref string? letterText, ref string? letterLabel, ref LetterDef? letterDef, ref LookTargets? lookTargets)
+    {
+        if (!HoldScope.Holds(initiator, recipient) || !HoldScope.Current!.Spec.Consequential) return true;
+        HoldScope.Current.WorkerHeld = true;
+        letterText = null;
+        letterLabel = null;
+        letterDef = null;
+        lookTargets = null;
+        return false;
+    }
+}
+
+// The rolled branch, while the held worker runs (ForcedOutcome): 2 takes the yes, -1 the no.
+[PatchFeature("RWAI_Conversations_FeatureRomances")]
+[HarmonyPatch]
+public static class ForcedOutcome_Chance_Patch
+{
+    public static IEnumerable<MethodBase> TargetMethods() =>
+    [
+        AccessTools.Method(typeof(InteractionWorker_RomanceAttempt), nameof(InteractionWorker_RomanceAttempt.SuccessChance)),
+        AccessTools.Method(typeof(InteractionWorker_MarriageProposal), nameof(InteractionWorker_MarriageProposal.AcceptanceChance)),
+    ];
+
+    public static bool Prefix(ref float __result)
+    {
+        if (ForcedOutcome.Yes is not { } yes) return true;
+        __result = yes ? 2f : -1f;
+        return false;
+    }
+}
+
+// A breakup the pair talked out keeps the chat loop from picking their next one for a while.
+[PatchFeature("RWAI_Conversations_FeatureRomances")]
+[HarmonyPatch(typeof(InteractionWorker_Breakup), nameof(InteractionWorker_Breakup.RandomSelectionWeight))]
+public static class InteractionWorker_Breakup_RandomSelectionWeight_Patch
+{
+    public static void Postfix(Pawn initiator, Pawn recipient, ref float __result)
+    {
+        if (__result > 0f && AIConversationsMod.Conversations is { } conversations && conversations.BreakupHeld(initiator, recipient)) __result = 0f;
     }
 }
 

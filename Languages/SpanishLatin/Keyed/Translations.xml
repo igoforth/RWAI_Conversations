@@ -2,6 +2,8 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Los colonos hablan</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>Cuando dos colonos tienen una charla profunda, se dicen palabras amables, se desprecian o se insultan, o simplemente conversan donde puedas verlos, el modelo de lenguaje escribe lo que dicen. Las palabras aparecen sobre sus cabezas y en el registro social, y el rumbo de la conversación decide los pensamientos que deja y si termina en una indiferencia o en una pelea. Cuando el modelo no puede responder a tiempo, el juego ejecuta la interacción como siempre lo hace.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_VoiceRomances>Palabras para romances, propuestas y rupturas</RWAI_Conversations_VoiceRomances>
+    <RWAI_Conversations_VoiceRomancesInfo>Cuando un colono hace un avance romántico, propone matrimonio o plantea una ruptura, el juego decide el resultado con sus probabilidades habituales y el modelo de lenguaje escribe las palabras que conducen allí; la carta que sigue las contiene. Un colono que plantea una ruptura con una pareja que no le desagrada mucho puede hablarlo en su lugar y permanecer juntos por un tiempo. Desactivado, esto se mantiene como en el juego base.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Con qué frecuencia hablan</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Cuántas conversaciones se le piden al modelo por minuto, en relación con lo que puede procesar mientras también escribe recuerdos y arte. Un valor bajo deja más espacio para las otras tareas y cuesta menos en un plan de pago; un valor alto expresa más las charlas de la colonia.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Bajo</RWAI_Conversations_RateLow>
@@ -58,6 +60,14 @@
     <RWAI_ConvBeatInsult>{0} insulta a {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} le dice palabras amables a {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvBeatTopic>{0} charla informalmente con {1}. Terminan hablando de {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvBeatRomanceAttempt>{0} le hace una propuesta amorosa a {1}.</RWAI_ConvBeatRomanceAttempt>
+    <RWAI_ConvBeatMarriageProposal>{0} le pide matrimonio a {1}.</RWAI_ConvBeatMarriageProposal>
+    <RWAI_ConvBeatBreakup>{0} propone terminar la relación con {1}.</RWAI_ConvBeatBreakup>
+    <RWAI_ConvBeatRecruitAttempt>{0}, un alcaide, habla con {1}, un prisionero, sobre unirse a la colonia.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatFightAftermath>{0} y {1} se levantan después de su pelea a puñetazos.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvAftermathCathartic>{0} siente que la pelea sirvió para despejar las cosas.</RWAI_ConvAftermathCathartic>
+    <RWAI_ConvAftermathAngering>{0} todavía siente enojo por la pelea.</RWAI_ConvAftermathAngering>
+    <RWAI_ConvBeatMentalBreak>{0} está perdiendo el control ({1}) y habla en voz alta, sin dirigirse a nadie en particular.</RWAI_ConvBeatMentalBreak>
     <RWAI_ConvTopicDeny>ruleta|blackjack|dados craps|cereal|videojuego|delfín|delfin|narval|canguro|koala|pingüino|traje espacial|gorra de béisbol|bombín|suspensorio|corbata|moño|vacaciones</RWAI_ConvTopicDeny>
     <RWAI_ConvTopicShared>compartido, {0}</RWAI_ConvTopicShared>
     <RWAI_ConvTopicToTell>por contar, {0}</RWAI_ConvTopicToTell>
@@ -85,4 +95,11 @@
     <RWAI_ConvEventDownedBy>{0} cayó incapacitado/a ({1})</RWAI_ConvEventDownedBy>
     <RWAI_Conversations_FeatureTalk>las conversaciones de los colonos</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Desactivado: no pudo iniciarse junto con otro mod</RWAI_Conversations_StatusPatchFailed>
+    <RWAI_Conversations_FeatureRomances>diálogos para romances, propuestas de matrimonio y rupturas</RWAI_Conversations_FeatureRomances>
+    <RWAI_Conversations_FeatureSituations>palabras tras peleas, colapsos mentales y charlas de reclutamiento</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_Recent>Conversaciones recientes</RWAI_Conversations_Recent>
+    <RWAI_Conversations_RecentWith>{0}, con {1}: {2}</RWAI_Conversations_RecentWith>
+    <RWAI_Conversations_RecentAlone>{0}, a solas: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KindFightAftermath>después de una pelea a puño limpio</RWAI_Conversations_KindFightAftermath>
+    <RWAI_Conversations_KindMentalBreak>durante un colapso mental</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

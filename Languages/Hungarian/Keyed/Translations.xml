@@ -2,6 +2,8 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Telepesek beszélgetnek</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>Amikor két telepes mélyen beszélget, kedves szavakat vált egymással, megsérti vagy inzultálja a másikat, vagy ott csevegnek, ahol látod őket, a nyelvi modell megírja, amit mondanak. A szavak a fejük felett és a közösségi naplóban jelennek meg, és az, hogy hogyan telt a beszélgetés, meghatározza a hátrahagyott gondolatokat, valamint azt, hogy hűvös elutasítással vagy verekedéssel végződik-e. Ha a modell nem tud időben válaszolni, a játék a megszokott módon játssza le az interakciót.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_VoiceRomances>Flörtök, lánykérések és szakítások szövegei</RWAI_Conversations_VoiceRomances>
+    <RWAI_Conversations_VoiceRomancesInfo>Amikor egy telepes romantikus közeledést tesz, házasságot javasol vagy szakítást kezdeményez, a játék a szokásos esélyek alapján dönt az kimenetelről, a nyelvi modell pedig megírja az ahhoz vezető szavakat; az ezt követő levél tartalmazza azokat. Az a telepes, aki szakítást kezdeményez egy olyan partnerrel, akit nem utál túlságosan, ehelyett megbeszélheti a dolgot, és még egy ideig együtt maradhatnak. Kikapcsolt állapotban ezek az alapjáték szerint működnek.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Milyen gyakran beszélnek</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Perconként hány beszélgetésre kéri fel a modellt, ahhoz képest, amennyit az fel tud dolgozni, miközben emlékeket és műalkotásokat is ír. A low több helyet hagy a többi feladatnak, és kevesebbe kerül a fizetős csomagban; a high többet szólaltat meg a kolónia beszélgetéseiből.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Alacsony</RWAI_Conversations_RateLow>
@@ -58,6 +60,14 @@
     <RWAI_ConvBeatInsult>{0} sértegeti {1}-t.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} kedves szavakat mond {1} részére.</RWAI_ConvBeatKindWords>
     <RWAI_ConvBeatTopic>{0} kötetlenül beszélget vele: {1}. A szó erre terelődik: {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvBeatRomanceAttempt>{0} romantikus közeledést tesz {1} felé.</RWAI_ConvBeatRomanceAttempt>
+    <RWAI_ConvBeatMarriageProposal>{0} megkéri {1} kezét.</RWAI_ConvBeatMarriageProposal>
+    <RWAI_ConvBeatBreakup>{0} felveti a párkapcsolat felbontását {1} felé.</RWAI_ConvBeatBreakup>
+    <RWAI_ConvBeatRecruitAttempt>{0}, a fegyőr, arról beszélget {1} fogollyal, hogy csatlakozzon a kolóniához.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatFightAftermath>{0} és {1} feltápászkodik az ökölharcuk után.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvAftermathCathartic>{0} úgy érzi, a harc tisztázta a levegőt.</RWAI_ConvAftermathCathartic>
+    <RWAI_ConvAftermathAngering>{0} még mindig dühös a verekedés miatt.</RWAI_ConvAftermathAngering>
+    <RWAI_ConvBeatMentalBreak>{0} elveszíti az uralmát a tettei felett ({1}), és hangosan beszél a semmibe.</RWAI_ConvBeatMentalBreak>
     <RWAI_ConvTopicDeny>rulett|blackjack|craps|reggelizőpehely|számítógépes játék|delfin|narvál|kenguru|koala|pingvin|űrruha|baseballsapka|keménykalap|suspenzor|nyakkendő|csokornyakkendő|szabadság|nyaralás</RWAI_ConvTopicDeny>
     <RWAI_ConvTopicShared>közös emlék, {0}</RWAI_ConvTopicShared>
     <RWAI_ConvTopicToTell>elmesélnivaló, {0}</RWAI_ConvTopicToTell>
@@ -85,4 +95,11 @@
     <RWAI_ConvEventDownedBy>{0} cselekvőképtelenné vált ({1})</RWAI_ConvEventDownedBy>
     <RWAI_Conversations_FeatureTalk>a telepesek beszélgetései</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Kikapcsolva: nem tudott elindulni egy másik mod mellett</RWAI_Conversations_StatusPatchFailed>
+    <RWAI_Conversations_FeatureRomances>szövegek a románcokhoz, lánykérésekhez és szakításokhoz</RWAI_Conversations_FeatureRomances>
+    <RWAI_Conversations_FeatureSituations>verekedések, mentális összeomlások és toborzási beszélgetések utáni szavak</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_Recent>Legutóbbi beszélgetések</RWAI_Conversations_Recent>
+    <RWAI_Conversations_RecentWith>{0}, {1} társaságában: {2}</RWAI_Conversations_RecentWith>
+    <RWAI_Conversations_RecentAlone>{0}, egyedül: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KindFightAftermath>ökölharc utáni</RWAI_Conversations_KindFightAftermath>
+    <RWAI_Conversations_KindMentalBreak>összeomlás közben</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

@@ -85,9 +85,12 @@
         <Compile Include="BubbleOverlay.cs" />
         <Compile Include="ConversationApply.cs" />
         <Compile Include="ConversationDevActions.cs" />
+        <Compile Include="ConversationProfileSection.cs" />
         <Compile Include="ConversationSettings.cs" />
         <Compile Include="Conversations.cs" />
         <Compile Include="HoldPatches.cs" />
+        <Compile Include="Outcomes.cs" />
+        <Compile Include="SituationPatches.cs" />
         <Compile Include="SituationReader.cs" />
         <Compile Include="TopicCapture.cs" />
         <Compile Include="TopicReader.cs" />

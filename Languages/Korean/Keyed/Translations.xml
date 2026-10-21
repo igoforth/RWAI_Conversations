@@ -2,6 +2,8 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>정착민 대화</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>두 정착민이 깊은 대화를 나누거나, 친절한 말을 주고받거나, 모욕 및 험담을 하거나, 보이는 곳에서 잡담을 할 때 언어 모델이 그들의 대화 내용을 작성합니다. 대화 내용은 머리 위와 사교 기록에 표시되며, 대화 양상에 따라 남겨지는 기분과 무시하기 또는 주먹다짐으로 끝날지 여부가 결정됩니다. 모델이 제때 응답하지 못할 경우 게임은 기존 방식대로 상호작용을 진행합니다.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_VoiceRomances>연애, 청혼 및 결별 대사</RWAI_Conversations_VoiceRomances>
+    <RWAI_Conversations_VoiceRomancesInfo>정착민이 애정 표현이나 구혼을 하거나 이별을 요구할 때, 게임은 기존 확률에 따라 결과를 결정하고 언어 모델이 그로 이어지는 대화를 작성하며 이어지는 편지에 그 내용이 담깁니다. 상대를 아주 싫어하지 않는 정착민이 이별을 요구할 경우, 대화를 통해 문제를 풀고 당분간 연인 관계를 유지할 수도 있습니다. 꺼짐으로 설정하면 기본 게임과 동일하게 작동합니다.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>대화 빈도</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>모델이 기억 작성 및 아트 작업을 병행하면서 처리할 수 있는 능력 대비, 1분당 요청받는 대화의 수입니다. '낮음'은 다른 작업에 더 많은 여유를 주고 유료 플랜의 비용을 절감하며, '높음'은 정착지의 대화를 더 많이 음성으로 출력합니다.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>낮음</RWAI_Conversations_RateLow>
@@ -58,6 +60,14 @@
     <RWAI_ConvBeatInsult>{0}님이 {1}님을 모욕합니다.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0}(이)가 {1}에게 따뜻한 말을 건넸습니다.</RWAI_ConvBeatKindWords>
     <RWAI_ConvBeatTopic>{0} 님이 {1} 님과 가벼운 대화를 나눕니다. 이야기는 어느새 {2}(으)로 흘러갑니다.</RWAI_ConvBeatTopic>
+    <RWAI_ConvBeatRomanceAttempt>{0}이(가) {1}에게 고백합니다.</RWAI_ConvBeatRomanceAttempt>
+    <RWAI_ConvBeatMarriageProposal>{0}(이)가 {1}에게 결혼하자고 요청합니다.</RWAI_ConvBeatMarriageProposal>
+    <RWAI_ConvBeatBreakup>{0}(이)가 {1}과의 연인 관계를 정리하는 것에 대해 이야기를 꺼냅니다.</RWAI_ConvBeatBreakup>
+    <RWAI_ConvBeatRecruitAttempt>교도관인 {0}(이)가 포로인 {1}에게 정착지 영입을 설득하기 위해 대화를 나누고 있습니다.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatFightAftermath>{0}(와)과 {1}(이)가 주먹다짐을 마친 후 다시 일어섭니다.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvAftermathCathartic>{0}은(는) 이번 싸움으로 응어리가 풀렸다고 느낍니다.</RWAI_ConvAftermathCathartic>
+    <RWAI_ConvAftermathAngering>{0}(은)는 싸움에 대해 여전히 화가 나 있습니다.</RWAI_ConvAftermathAngering>
+    <RWAI_ConvBeatMentalBreak>{0}(이)가 정신적 붕괴 상태에 빠져 ({1}) 아무도 없는 공중에 대고 혼잣말을 합니다.</RWAI_ConvBeatMentalBreak>
     <RWAI_ConvTopicDeny>룰렛|블랙잭|크랩스|시리얼|컴퓨터 게임|돌고래|일각고래|캥거루|코알라|펭귄|우주복|야구모자|중절모|낭심보호대|넥타이|나비넥타이|휴가</RWAI_ConvTopicDeny>
     <RWAI_ConvTopicShared>함께한 일, {0}</RWAI_ConvTopicShared>
     <RWAI_ConvTopicToTell>들려줄 이야기, {0}</RWAI_ConvTopicToTell>
@@ -85,4 +95,11 @@
     <RWAI_ConvEventDownedBy>{0}(이)가 무력화됨({1})</RWAI_ConvEventDownedBy>
     <RWAI_Conversations_FeatureTalk>정착민 간의 대화</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>꺼짐: 다른 모드와 함께 시작할 수 없었습니다</RWAI_Conversations_StatusPatchFailed>
+    <RWAI_Conversations_FeatureRomances>연애, 구혼 및 결별을 위한 대사</RWAI_Conversations_FeatureRomances>
+    <RWAI_Conversations_FeatureSituations>싸움, 정신적 붕괴, 포로 포섭 대화 후의 대사</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_Recent>최근 대화</RWAI_Conversations_Recent>
+    <RWAI_Conversations_RecentWith>{0}, {1}와(과): {2}</RWAI_Conversations_RecentWith>
+    <RWAI_Conversations_RecentAlone>{0}, 혼잣말: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KindFightAftermath>주먹다짐 후</RWAI_Conversations_KindFightAftermath>
+    <RWAI_Conversations_KindMentalBreak>정신 붕괴 중</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

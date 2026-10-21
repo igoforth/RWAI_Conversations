@@ -2,6 +2,8 @@
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Kolonister pratar</RWAI_Conversations_ColonistsTalk>
     <RWAI_Conversations_ColonistsTalkInfo>När två kolonisatörer har ett djupt samtal, utväxlar snälla ord, hånar eller hånförolämpar varandra, eller chattar där du kan se dem, skriver språkmodellen vad de säger. Orden visas över deras huvuden och i den sociala loggen, och hur samtalet gick avgör tankarna det lämnar efter sig och om det slutar med kalla handen eller ett slagsmål. När modellen inte kan svara i tid spelas interaktionen upp som den alltid gör.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_VoiceRomances>Ord för romanser, frierier och uppbrott</RWAI_Conversations_VoiceRomances>
+    <RWAI_Conversations_VoiceRomancesInfo>När en kolonisatör gör ett romantiskt närmande, friar eller tar upp ett uppbrott avgör spelet resultatet med sina vanliga odds och språkmodellen skriver orden som leder dit; brevet som följer bär dem. En kolonisatör som tar upp ett uppbrott med en partner de inte ogillar skarpt kan prata igenom det istället och stanna tillsammans ett tag till. Avstängt förblir dessa som i grundspelet.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Hur ofta de pratar</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Hur många konversationer modellen tillfrågas om varje minut, i förhållande till vad den hinner med samtidigt som den skriver minnen och konst. Låg lämnar mer utrymme för övrigt arbete och kostar mindre på en betald plan; Hög gör att mer av kolonisatörernas prat får röst.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Låg</RWAI_Conversations_RateLow>
@@ -58,6 +60,14 @@
     <RWAI_ConvBeatInsult>{0} förolämpar {1}.</RWAI_ConvBeatInsult>
     <RWAI_ConvBeatKindWords>{0} säger snälla ord till {1}.</RWAI_ConvBeatKindWords>
     <RWAI_ConvBeatTopic>{0} småpratar med {1}. De kommer in på {2}.</RWAI_ConvBeatTopic>
+    <RWAI_ConvBeatRomanceAttempt>{0} gör ett romantiskt närmande gentemot {1}.</RWAI_ConvBeatRomanceAttempt>
+    <RWAI_ConvBeatMarriageProposal>{0} ber {1} att gifta sig med hen.</RWAI_ConvBeatMarriageProposal>
+    <RWAI_ConvBeatBreakup>{0} tar upp att avsluta relationen med {1}.</RWAI_ConvBeatBreakup>
+    <RWAI_ConvBeatRecruitAttempt>{0}, en fångvaktare, pratar med {1}, en fånge, om att gå med i kolonin.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatFightAftermath>{0} och {1} reser sig upp igen efter sitt slagsmål.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvAftermathCathartic>{0} känner att slagsmålet rensade luften.</RWAI_ConvAftermathCathartic>
+    <RWAI_ConvAftermathAngering>{0} är fortfarande arg över slagsmålet.</RWAI_ConvAftermathAngering>
+    <RWAI_ConvBeatMentalBreak>{0} håller på att förlora kontrollen ({1}) och talar högt, utan att vända sig till någon särskild.</RWAI_ConvBeatMentalBreak>
     <RWAI_ConvTopicDeny>roulette|blackjack|craps|frukostflingor|datorspel|delfin|narval|känguru|koala|pingvin|rymddräkt|baseballkeps|kubb|suspensoar|slips|fluga|semester</RWAI_ConvTopicDeny>
     <RWAI_ConvTopicShared>gemensamt minne, {0}</RWAI_ConvTopicShared>
     <RWAI_ConvTopicToTell>att berätta, {0}</RWAI_ConvTopicToTell>
@@ -85,4 +95,11 @@
     <RWAI_ConvEventDownedBy>{0} blev oskadliggjord ({1})</RWAI_ConvEventDownedBy>
     <RWAI_Conversations_FeatureTalk>kolonisternas samtal</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Av: kunde inte starta tillsammans med en annan mod</RWAI_Conversations_StatusPatchFailed>
+    <RWAI_Conversations_FeatureRomances>ord för romanser, frierier och uppbrott</RWAI_Conversations_FeatureRomances>
+    <RWAI_Conversations_FeatureSituations>ord efter slagsmål, sammanbrott och rekryteringssamtal</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_Recent>Senaste konversationer</RWAI_Conversations_Recent>
+    <RWAI_Conversations_RecentWith>{0}, med {1}: {2}</RWAI_Conversations_RecentWith>
+    <RWAI_Conversations_RecentAlone>{0}, ensam: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KindFightAftermath>efter ett knytnävsslagsmål</RWAI_Conversations_KindFightAftermath>
+    <RWAI_Conversations_KindMentalBreak>under ett mentalt sammanbrott</RWAI_Conversations_KindMentalBreak>
 </LanguageData>
