@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Kolonister taler</RWAI_Conversations_ColonistsTalk>
-    <RWAI_Conversations_ColonistsTalkInfo>Når to nybyggere har en dyb samtale, udveksler venlige ord, fornærmer eller sviner hinanden til, eller sludrer hvor du kan se dem, skriver sprogmodellen hvad de siger. Ordene vises over deres hoveder og i den sociale log, og hvordan samtalen gik afgør de tanker den efterlader, og om den ender i en kold skulder eller et slagsmål. Når modellen ikke kan svare i tide, afvikler spillet interaktionen som det plejer.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_ColonistsTalkInfo>Når to nybyggere har en dyb samtale, udveksler venlige ord, fornærmer eller sviner hinanden til, eller snakker, hvor du kan se dem, skriver sprogmodellen, hvad de siger. Ordene vises over deres hoveder og i den sociale log, og hvordan samtalen gik, afgør de tanker, den efterlader, samt om en af dem vender den kolde skulder til. Om det ender i slagsmål, er spillets eget kast. Når modellen ikke kan svare i tide, afspiller spillet interaktionen, som det altid gør.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Ord til romantik, frierier og brud</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Når en kolonisatør gør tilnærmelser, frier eller foreslår et brud, afgør spillet resultatet med de sædvanlige odds, og sprogmodellen skriver de ord, der fører dertil; det efterfølgende brev indeholder dem. En kolonisatør, der foreslår et brud med en partner, de ikke bryder sig overvældende lidt om, kan i stedet snakke om det og blive sammen i et stykke tid. Slået fra forbliver disse som i grundspillet.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Hvor ofte de taler</RWAI_Conversations_Rate>
@@ -65,6 +65,8 @@
     <RWAI_ConvBeatBreakup>{0} bringer det at afslutte forholdet med {1} på banen.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, en fangevogter, taler med {1}, en fange, om at tilslutte sig kolonien.</RWAI_ConvBeatRecruitAttempt>
     <RWAI_ConvBeatFightAftermath>{0} og {1} rejser sig op igen efter deres nævekamp.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvBeatFightAftermathOver>{0} står over {1}, som er slået ud efter deres slagsmål.</RWAI_ConvBeatFightAftermathOver>
+    <RWAI_ConvBeatFightAftermathDead>{0} står over {1}, som ligger død efter deres kamp.</RWAI_ConvBeatFightAftermathDead>
     <RWAI_ConvAftermathCathartic>{0} føler, at slagsmålet rensede luften.</RWAI_ConvAftermathCathartic>
     <RWAI_ConvAftermathAngering>{0} er stadig sur over slagsmålet.</RWAI_ConvAftermathAngering>
     <RWAI_ConvBeatMentalBreak>{0} mister kontrollen ({1}) og taler højt, uden at henvende sig til nogen bestemt.</RWAI_ConvBeatMentalBreak>

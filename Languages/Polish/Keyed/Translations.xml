@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Rozmowy kolonistów</RWAI_Conversations_ColonistsTalk>
-    <RWAI_Conversations_ColonistsTalkInfo>Gdy dwaj koloniści prowadzą głęboką rozmowę, wymieniają miłe słowa, lekceważą się lub obrażają albo rozmawiają w widocznym miejscu, model językowy tworzy ich wypowiedzi. Słowa pojawiają się nad ich głowami oraz w dzienniku relacji społecznych, a przebieg rozmowy decyduje o powstałych myślach oraz o tym, czy zakończy się ona chłodnym traktowaniem, czy walką. Gdy model nie odpowie na czas, gra przeprowadza interakcję w tradycyjny sposób.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_ColonistsTalkInfo>Gdy dwaj koloniści prowadzą głęboką rozmowę, wymieniają miłe słowa, lekceważą się lub obrażają albo rozmawiają w widocznym miejscu, model językowy tworzy wypowiadane przez nich kwestie. Słowa pojawiają się nad ich głowami oraz w dzienniku relacji, a przebieg rozmowy decyduje o jej konsekwencjach i o tym, czy któreś z nich się nie odwróci. To, czy dojdzie do rękoczynów, zależy już od samej gry. Gdy model nie zdąży odpowiedzieć na czas, gra odgrywa interakcję w tradycyjny sposób.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Kwestie romansów, oświadczyn i rozstań</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Gdy koloniści próbują się uwieść, oświadczają się lub chcą zerwać, gra decyduje o wyniku według zwykłego prawdopodobieństwa, a model językowy pisze słowa, które do niego prowadzą; informacje te zawiera następujący list. Kolonista, który próbuje zerwać z partnerem, którego niezbyt nielubi, może zamiast tego porozmawiać i pozostać z nim na jakiś czas. Gdy funkcja jest wyłączona, wydarzenia te przebiegają jak w grze podstawowej.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Jak często rozmawiają</RWAI_Conversations_Rate>
@@ -65,6 +65,8 @@
     <RWAI_ConvBeatBreakup>{0} porusza temat zakończenia związku z {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, strażnik, rozmawia z więźniem {1} o dołączeniu do koloni.</RWAI_ConvBeatRecruitAttempt>
     <RWAI_ConvBeatFightAftermath>{0} i {1} podnoszą się z ziemi po walce na pięści.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvBeatFightAftermathOver>{0} stoi nad postacią {1}, która leży bez sił po ich walce.</RWAI_ConvBeatFightAftermathOver>
+    <RWAI_ConvBeatFightAftermathDead>{0} stoi nad postacią {1}, która leży martwa po ich walce.</RWAI_ConvBeatFightAftermathDead>
     <RWAI_ConvAftermathCathartic>{0} czuje, że walka oczyściła atmosferę.</RWAI_ConvAftermathCathartic>
     <RWAI_ConvAftermathAngering>{0} wciąż czuje złość z powodu tej walki.</RWAI_ConvAftermathAngering>
     <RWAI_ConvBeatMentalBreak>{0} traci nad sobą kontrolę ({1}) i mówi na głos, do nikogo konkretnego.</RWAI_ConvBeatMentalBreak>

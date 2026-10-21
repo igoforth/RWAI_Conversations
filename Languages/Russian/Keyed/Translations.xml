@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Разговоры поселенцев</RWAI_Conversations_ColonistsTalk>
-    <RWAI_Conversations_ColonistsTalkInfo>Когда два поселенца общаются по душам, обмениваются любезностями, насмехаются, оскорбляют друг друга или просто разговаривают в поле вашего зрения, языковая модель пишет то, что они говорят. Слова появляются над их головами и в журнале общения, а исход разговора определяет их мысли и то, закончится ли всё отчуждением или дракой. Если модель не успевает ответить вовремя, игра проводит взаимодействие как обычно.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_ColonistsTalkInfo>Когда два поселенца общаются по душам, обмениваются любезностями, подшучивают или оскорбляют друг друга, либо просто разговаривают у вас на глазах, языковая модель пишет то, что они говорят. Слова появляются над их головами и в журнале общения, а то, как прошёл разговор, определяет их мысли и то, не проявит ли кто-то из них холодность. Дойдёт ли дело до драки, решает сама игра. Если модель не успевает ответить вовремя, игра проводит взаимодействие как обычно.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Текст для ухаживаний, предложений и расставаний</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Когда поселенец проявляет романтическую симпатию, делает предложение или заводит разговор о расставании, игра определяет исход по обычным правилам, а языковая модель генерирует слова, которые к нему приводят. В итоговом письме содержится весь этот диалог. Поселенец, решивший расстаться с партнером, к которому не испытывает сильной неприязни, может обсудить ситуацию и отложить расставание на время. Если опция отключена, всё работает как в оригинальной игре.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Как часто они говорят</RWAI_Conversations_Rate>
@@ -65,6 +65,8 @@
     <RWAI_ConvBeatBreakup>{0} заводит разговор о разрыве отношений с {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, надзиратель, убеждает узника по имени {1} присоединиться к поселению.</RWAI_ConvBeatRecruitAttempt>
     <RWAI_ConvBeatFightAftermath>{0} и {1} поднимаются на ноги после драки на кулаках.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvBeatFightAftermathOver>{0} стоит над {1}, лежащим без сознания после их драки.</RWAI_ConvBeatFightAftermathOver>
+    <RWAI_ConvBeatFightAftermathDead>{0} стоит над {1}, который лежит мертвым после их драки.</RWAI_ConvBeatFightAftermathDead>
     <RWAI_ConvAftermathCathartic>{0} чувствует, что драка разрядила обстановку.</RWAI_ConvAftermathCathartic>
     <RWAI_ConvAftermathAngering>{0} всё ещё злится из-за драки.</RWAI_ConvAftermathAngering>
     <RWAI_ConvBeatMentalBreak>{0} теряет над собой контроль ({1}) и говорит вслух, ни к кому конкретно не обращаясь.</RWAI_ConvBeatMentalBreak>

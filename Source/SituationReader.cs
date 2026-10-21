@@ -247,7 +247,25 @@ internal static class SituationReader
                 ? Frame("RWAI_ConvAftermathAngering", "{0} is still angry about the fight.", pawn.LabelShort)
                 : Frame("RWAI_ConvAftermathCathartic", "{0} feels the fight cleared the air.", pawn.LabelShort));
         }
-        return string.Join(" ", parts);
+        return string.Join(' ', parts);
+    }
+
+    // The one still standing over the fighter it knocked out (or who died), with how the game left the speaker.
+    public static string AftermathAloneBeat(Pawn standing, Pawn down)
+    {
+        var parts = new List<string>
+        {
+            down.Dead
+                ? Frame("RWAI_ConvBeatFightAftermathDead", "{0} stands over {1}, who lies dead after their fight.", standing.LabelShort, down.LabelShort)
+                : Frame("RWAI_ConvBeatFightAftermathOver", "{0} stands over {1}, who is down after their fight.", standing.LabelShort, down.LabelShort),
+        };
+        if (FightThought(standing, down) is { } thought)
+        {
+            parts.Add(thought == ThoughtDefOf.HadAngeringFight
+                ? Frame("RWAI_ConvAftermathAngering", "{0} is still angry about the fight.", standing.LabelShort)
+                : Frame("RWAI_ConvAftermathCathartic", "{0} feels the fight cleared the air.", standing.LabelShort));
+        }
+        return string.Join(' ', parts);
     }
 
     // The thought the end of a social fight gave the pawn about the other: HadCatharticFight or HadAngeringFight.

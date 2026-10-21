@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Kolonisté mluví</RWAI_Conversations_ColonistsTalk>
-    <RWAI_Conversations_ColonistsTalkInfo>Když mají dva kolonisiti hluboký rozhovor, vyměňují si milá slova, urážejí se nebo se baví tam, kde na ně vidíte, jazykový model napsat, co říkají. Slova se zobrazují nad jejich hlavami a v sociálním deníku, a to, jak rozhovor dopadl, určuje myšlenky, které zanechá, a zda skončí chladným přijetím nebo rvačkou. Pokud model nedokáže odpovědět včas, hra proběhne interakci jako vždy.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_ColonistsTalkInfo>Když vedou dva kolonisté hluboký rozhovor, vyměňují si vlídná slova, urážejí se nebo si povídají na dohled, jazykový model napíše, co říkají. Slova se zobrazují nad jejich hlavami a v sociálním deníku, a to, jak rozhovor dopadl, určuje myšlenky, které zanechá, a zda se jeden z nich neotočí zády. Zda dojde na pěsti, už závisí na samotné hře. Pokud model nestihne odpovědět včas, hra odehraje interakci jako vždy.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Texty pro románky, žádosti o ruku a rozchody</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Když kolonista učiní romantický návrh, požádá o ruku nebo vyvolá rozchod, hra rozhodne o výsledku podle svých běžných pravděpodobností a jazykový model napíše slova, která k němu vedou; dopis, který následuje, je pak obsahuje. Kolonista, který vyvolá rozchod s partnerem, kterého nemá příliš v nelásce, to s ním místo toho může probrat a zůstat ještě nějakou dobu spolu. Pokud je funkce vypnutá, zůstává vše jako v základní hře.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Jak často mluví</RWAI_Conversations_Rate>
@@ -65,6 +65,8 @@
     <RWAI_ConvBeatBreakup>{0} nadhazuje ukončení vztahu s {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, dozorce, mluví s vězněm jménem {1} o připojení ke kolonii.</RWAI_ConvBeatRecruitAttempt>
     <RWAI_ConvBeatFightAftermath>{0} a {1} se zvedají na nohy po vzájemné pěstní potyčce.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvBeatFightAftermathOver>{0} stojí nad postavou {1}, která leží na zemi po jejich pěstním souboji.</RWAI_ConvBeatFightAftermathOver>
+    <RWAI_ConvBeatFightAftermathDead>{0} stojí nad postavou {1}, která leží mrtvá po jejich souboji.</RWAI_ConvBeatFightAftermathDead>
     <RWAI_ConvAftermathCathartic>Postava {0} má pocit, že se tím bojem pročistil vzduch.</RWAI_ConvAftermathCathartic>
     <RWAI_ConvAftermathAngering>{0} se kvůli tátce stále zlobí.</RWAI_ConvAftermathAngering>
     <RWAI_ConvBeatMentalBreak>{0} ztrácí kontrolu ({1}) a mluví nahlas, aniž by se obracel{0_gender ? a : } na nikoho konkrétního.</RWAI_ConvBeatMentalBreak>

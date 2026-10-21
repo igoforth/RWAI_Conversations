@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>يتحدث المستوطنون</RWAI_Conversations_ColonistsTalk>
-    <RWAI_Conversations_ColonistsTalkInfo>عندما يجرى مستوطنان حديثًا عميقًا، أو يتبادلان الكلمات اللطيفة، أو يزدرى أو يهين أحدهما الآخر، أو يتجاذبان أطراف الحديث حيث يمكنك رؤيتهما، يكتب نموذج اللغة ما يقولانه. تظهر الكلمات فوق رأسيهما وفي السجل الاجتماعي، وتحدد مجريات الحديث الأفكار التي تتركها وما إذا كانت ستنتهي بالتجاهل أو بشجار. عندما لا يستجيب النموذج في الوقت المناسب، تعمل اللعبة بالتفاعل كما تفعل دائمًا.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_ColonistsTalkInfo>عندما يدور حديث عميق بين مستوطنَيْن، أو يتبادلان كلمات لطيفة، أو يزدرك أو يهين أحدهما الآخر، أو يتجاذبان أطراف الحديث حيث يمكنك رؤيتهما، يقوم نموذج اللغة بكتابة ما يقولانه. تظهر الكلمات فوق رأسيهما وفي السجل الاجتماعي، وتحديد كيفية سير المحادثة يترك أثرًا في أفكارهما وما إذا كان أحدهما يعامل الآخر بجفاء. أمّا مسألة تطور الأمر إلى عراك، فتعود لنظام اللعبة نفسه. وعندما لا يتمكن النموذج من الرد في الوقت المناسب، تعرض اللعبة التفاعل كما تفعل دائمًا.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>كلمات أساليب الغزل وتجهيزات الزواج وفك الارتباط</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>عندما يقوم مستوطن ببادرة رومانسية، أو يطلب الزواج، أو يطرح موضوع الانفصال، تحسم اللعبة النتيجة وفق أحتمالاتها المعتادة ويكتب نموذج اللغة الكلمات التي تؤدي إلى ذلك؛ والرسالة التي تليها تحمل تلك الكلمات. المستوطن الذي يطرح موضوع الانفصال مع شريك لا يكرهه كثيراً قد يناقش الأمر معه بدلاً من ذلك ويبقيان معاً لفترة. عند إيقاف التشغيل، تظل هذه الأمور كما هي في اللعبة الأساسية.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>معدل تحدثهم</RWAI_Conversations_Rate>
@@ -65,6 +65,8 @@
     <RWAI_ConvBeatBreakup>يقترح {0} إنهاء العلاقة مع {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}، وهو حارس، يتحدث مع السجين {1} حول الانضمام إلى المستعمرة.</RWAI_ConvBeatRecruitAttempt>
     <RWAI_ConvBeatFightAftermath>نهض {0} و{1} بعد عراكهما بالأيدي.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvBeatFightAftermathOver>يقف {0} فوق {1}، الذي سقط أرضًا بعد شجارهما.</RWAI_ConvBeatFightAftermathOver>
+    <RWAI_ConvBeatFightAftermathDead>يقف {0} فوق {1}، الذي يرقد ميتًا بعد شجارهما.</RWAI_ConvBeatFightAftermathDead>
     <RWAI_ConvAftermathCathartic>يشعر {0} أن العراك قد أزال التوتر وسيّد الجو.</RWAI_ConvAftermathCathartic>
     <RWAI_ConvAftermathAngering>ما زال {0} غاضبًا بسبب الشجار.</RWAI_ConvAftermathAngering>
     <RWAI_ConvBeatMentalBreak>يفقد {0} السيطرة على نفسه ({1}) ويتحدث بصوت عالٍ، دون أن يوجه كلامه لأحد على وجه الخصوص.</RWAI_ConvBeatMentalBreak>

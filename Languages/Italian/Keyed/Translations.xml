@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>I coloni parlano</RWAI_Conversations_ColonistsTalk>
-    <RWAI_Conversations_ColonistsTalkInfo>Quando due coloni hanno una conversazione profonda, si scambiano parole gentili, si snobbano, si insultano a vicenda o chiacchierano dove puoi vederli, il modello linguistico scrive ciò che dicono. Le parole appaiono sopra le loro teste e nel registro sociale, e l'andamento della conversazione determina i pensieri che lascia e se finisce con un atteggiamento distaccato o con una rissa. Quando il modello non può rispondere in tempo, il gioco gestisce l'interazione come fa sempre.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_ColonistsTalkInfo>Quando due coloni hanno una conversazione profonda, si scambiano parole gentili, si sminuiscono o si insultano a vicenda, oppure chiacchierano dove puoi vederli, il modello linguistico scrive ciò che dicono. Le parole appaiono sopra le loro teste e nel registro sociale, e l'andamento della conversazione determina i pensieri che lascia e se uno di loro volta le spalle all'altro. Che si arrivi alle mani o meno dipende dai dadi del gioco. Quando il modello non riesce a rispondere in tempo, il gioco gestisce l'interazione come fa sempre.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Testi per romance, proposte e rotture</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Quando un colonizzatore fa un'avanzata romantica, propone un matrimonio o propone una rottura, il gioco decide l'esito con le sue solite probabilità e il modello linguistico scrive le parole che ci portano a quel punto; la lettera che segue le riporterà. Un colonizzatore che propone una rottura con un partner che non gli dispiace troppo potrebbe invece parlarne insieme e rimanere legato per un po'. Se disattivato, queste opzioni rimangono come nel gioco base.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Quanto spesso parlano</RWAI_Conversations_Rate>
@@ -65,6 +65,8 @@
     <RWAI_ConvBeatBreakup>{0} propone di porre fine alla relazione con {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, un guardiano, parla con {1}, un prigioniero, del reclutamento nella colonia.</RWAI_ConvBeatRecruitAttempt>
     <RWAI_ConvBeatFightAftermath>{0} e {1} si rialzano dopo la loro zuffa a cazzotti.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvBeatFightAftermathOver>{0} sta in piedi sopra {1}, che è a terra dopo la loro zuffa.</RWAI_ConvBeatFightAftermathOver>
+    <RWAI_ConvBeatFightAftermathDead>{0} sta in piedi sopra {1}, che giace a terra senza vita dopo la loro zuffa.</RWAI_ConvBeatFightAftermathDead>
     <RWAI_ConvAftermathCathartic>{0} sente che la rissa ha chiarito l'aria.</RWAI_ConvAftermathCathartic>
     <RWAI_ConvAftermathAngering>{0} è ancora in collera per la rissa.</RWAI_ConvAftermathAngering>
     <RWAI_ConvBeatMentalBreak>{0} sta perdendo il controllo ({1}) e parla ad alta voce, senza rivolgersi a nessuno in particolare.</RWAI_ConvBeatMentalBreak>

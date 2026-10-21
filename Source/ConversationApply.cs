@@ -11,7 +11,8 @@ namespace AIConversations;
 // first: a dead speaker's side takes nothing and its escalation is dropped, a speaker on another map drops the escalation, and a fight whose
 // preconditions broke (apart, drafted, downed, in a mental state, not possible both ways) cools to a cold shoulder.
 // A fight vanilla's roll started is the outcome whatever the reply says. The lines are stored whatever happened; they
-// play over the pawns only when the reply came soon enough and the two are still near each other, and a fight then
+// play over the pawns while the speakers are still near each other and the moment holds (ConversationPlayback: an
+// interaction's reply only inside its late cut, a situation's whenever it lands before the timeout), and a fight then
 // starts once the last line has played. A romance, proposal or breakup applies the outcome the game rolled through its
 // held worker (Outcomes), and the worker's letter arrives with the lines on its log entry.
 internal static class ConversationApply
@@ -36,7 +37,7 @@ internal static class ConversationApply
             if (!sameMap) escalation = ConversationEscalation.None;
         }
         var tick = (long)Find.TickManager.TicksGame;
-        var played = allAlive && near && service.Now - conversation.StartedReal <= Conversations.LateSeconds;
+        var played = ConversationPlayback.Plays(conversation.Accompanies, service.Now - conversation.StartedReal, allAlive && near, conversation.Holds?.Invoke() ?? true);
 
         foreach (var side in sides)
         {

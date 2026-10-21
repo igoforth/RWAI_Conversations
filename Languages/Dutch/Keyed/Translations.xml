@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Kolonisten praten</RWAI_Conversations_ColonistsTalk>
-    <RWAI_Conversations_ColonistsTalkInfo>Wanneer twee kolonisten een diep gesprek voeren, vriendelijke woorden uitwisselen, elkaar beledigen of kleineren, of praten waar je ze kunt zien, schrijft het taalmodel wat ze zeggen. De woorden verschijnen boven hun hoofd en in het sociale logboek, en het verloop van het gesprek bepaalt de gedachten die het achterlaat en of het eindigt in een negeersessie weigering of een gevecht. Wanneer het model niet op tijd kan antwoorden, verloopt de interactie zoals het spel dat altijd doet.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_ColonistsTalkInfo>Wanneer twee kolonisten een diep gesprek voeren, vriendelijke woorden uitwisselen, elkaar beledigen of kleineren, of praten waar je het kunt zien, schrijft het taalmodel wat ze zeggen. De woorden verschijnen boven hun hoofd en in het sociale logboek, en het verloop van het gesprek bepaalt de gedachten die het achterlaat en of een van hen de ander de koude schouder toekeert. Of het tot een opstootje komt, is de eigen worp van het spel. Wanneer het model niet op tijd kan antwoorden, verloopt de interactie zoals het spel dat normaal doet.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Woorden voor romances, huwelijksaanzoeken en breuken</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Wanneer een kolonist romantische toenadering zoekt, een huwelijksaanzoek doet of een relatiebreuk voorstelt, bepaalt het spel de uitkomst volgens de gebruikelijke kansen en schrijft het taalmodel de woorden die daartoe leiden; de brief die volgt bevat deze woorden. Een kolonist die een relatiebreuk voorstelt met een partner waaraan deze geen grote hekel heeft, kan het in plaats daarvan uitpraten en nog een tijdje bij elkaar blijven. Uitgeschakeld blijven deze zoals in het basisspel.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Hoe vaak ze praten</RWAI_Conversations_Rate>
@@ -65,6 +65,8 @@
     <RWAI_ConvBeatBreakup>{0} begint over het beëindigen van de relatie met {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, een cipier, praat met {1}, een gevangene, over het aansluiten bij de kolonie.</RWAI_ConvBeatRecruitAttempt>
     <RWAI_ConvBeatFightAftermath>{0} en {1} krabbelen weer overeind na hun vuistgevecht.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvBeatFightAftermathOver>{0} staat boven {1}, die op de grond ligt na hun gevecht.</RWAI_ConvBeatFightAftermathOver>
+    <RWAI_ConvBeatFightAftermathDead>{0} staat boven {1}, die dood ligt te wezen na hun gevecht.</RWAI_ConvBeatFightAftermathDead>
     <RWAI_ConvAftermathCathartic>{0} heeft het gevoel dat het gevecht de lucht heeft geklaard.</RWAI_ConvAftermathCathartic>
     <RWAI_ConvAftermathAngering>{0} is nog steeds boos over het gevecht.</RWAI_ConvAftermathAngering>
     <RWAI_ConvBeatMentalBreak>{0} verliest de controle ({1}) and spreekt hardop, tegen niemand in het bijzonder.</RWAI_ConvBeatMentalBreak>

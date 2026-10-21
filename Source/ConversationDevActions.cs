@@ -49,12 +49,17 @@ internal static class ConversationDevActions
             () =>
             {
                 var pawn = SelectedPawn() ?? throw new InvalidOperationException("select exactly one pawn first");
-                var states = DefDatabase<MentalStateDef>.AllDefsListForReading
-                    .Where(d => d != MentalStateDefOf.SocialFighting && (d.beginLetterDef is not null || !d.beginLetter.NullOrEmpty()))
-                    .OrderBy(d => d.label, StringComparer.CurrentCulture)
-                    .Select(d => new FloatMenuOption(d.LabelCap, () => Report("break line", Situations.Break(conversations, pawn, d.label, forced: true))))
+                // the states a colonist breaks into: those of the game's mental breaks
+                var breakable = DefDatabase<MentalBreakDef>.AllDefsListForReading
+                    .Select(b => b.mentalState)
+                    .OfType<MentalStateDef>()
+                    .Where(d => d != MentalStateDefOf.SocialFighting)
+                    .Distinct()
+                    .ToDictionary(d => d.defName, StringComparer.Ordinal);
+                var states = BreakMenu.Entries(breakable.Values.Select(d => (d.defName, (string?)d.label)))
+                    .Select(e => new FloatMenuOption(e.Text, () => Report("break line", Situations.Break(conversations, pawn, breakable[e.DefName], forced: true))))
                     .ToList();
-                if (pawn.MentalStateDef is { } now) states.Insert(0, new FloatMenuOption($"{now.LabelCap} (current)", () => Report("break line", Situations.Break(conversations, pawn, now.label, forced: true))));
+                if (pawn.MentalStateDef is { } now) states.Insert(0, new FloatMenuOption($"{BreakMenu.Label(now.defName, now.label)} (current)", () => Report("break line", Situations.Break(conversations, pawn, now, forced: true))));
                 Find.WindowStack.Add(new FloatMenu(states));
             },
             DevActions.Throttled(() => SelectedPawn()?.LabelShort ?? "select one pawn", StatusInterval),
@@ -110,7 +115,7 @@ internal static class ConversationDevActions
 
     private static void Report(string what, SchedulerVerdict? verdict)
     {
-        if (verdict is null) Conversations.Feed.Info($"{what}: not offered (a speaker cannot speak now, or no session)");
+        if (verdict is null) Conversations.Feed.Info($"{what}: not offered (the Debug line before this says why)");
         else Conversations.Feed.Info($"{what}: {verdict.Admission} ({verdict.Reason})");
     }
 
@@ -173,4 +178,28 @@ internal static class ConversationDevActions
         File.WriteAllText(path, text);
         return path;
     }
+}
+
+// The break-line action's menu: one entry per mental state, labelled as the game labels it, the defName after a label
+// two states share ("berserk (BerserkShort)"), states without a label left out, in label order.
+internal static class BreakMenu
+{
+    public static IReadOnlyList<(string DefName, string Text)> Entries(IEnumerable<(string DefName, string? Label)> states)
+    {
+        var named = states
+            .Where(s => !string.IsNullOrWhiteSpace(s.Label))
+            .DistinctBy(s => s.DefName, StringComparer.Ordinal)
+            .ToList();
+        var shared = named.GroupBy(s => s.Label!.Trim(), StringComparer.CurrentCultureIgnoreCase).Where(g => g.Skip(1).Any()).Select(g => g.Key).ToHashSet(StringComparer.CurrentCultureIgnoreCase);
+        return
+        [
+            .. named
+                .Select(s => (s.DefName, Text: shared.Contains(s.Label!.Trim()) ? $"{Label(s.DefName, s.Label)} ({s.DefName})" : Label(s.DefName, s.Label)))
+                .OrderBy(e => e.Text, StringComparer.CurrentCulture),
+        ];
+    }
+
+    // The label capitalized as the game's LabelCap would show it, or the defName for a state without one.
+    public static string Label(string defName, string? label) =>
+        string.IsNullOrWhiteSpace(label) ? defName : char.ToUpper(label.Trim()[0], CultureInfo.CurrentCulture) + label.Trim()[1..];
 }

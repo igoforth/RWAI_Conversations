@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Kolonistid räägivad</RWAI_Conversations_ColonistsTalk>
-    <RWAI_Conversations_ColonistsTalkInfo>Kui kaks koloonia elanikku vestlevad sügavuti, vahetavad lahkeid sõnu, vaenavad või solvavad üksteist või lihtsalt vestlevad sinu silme all, kirjutab keelemudel selle, mida nad ütlevad. Sõnad ilmuvad nende peade kohale ja suhtluslogisse ning vestluse käik otsustab, millised mõtted see jtab ja kas see lõpeb eiramise või kaklusega. Kui mudel ei jõua õigeaegselt vastata, toimib suhtlus mängus nii, nagu see alati toimib.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_ColonistsTalkInfo>Kui kaks asunikku räägivad sügavatel teemadel, vahetavad lahkeid sõnu, solvavad või nääklevad teineteisega või lihtsalt vestlevad Sinu silme all, kirjutab keelemudel selle, mida nad ütlevad. Sõnad ilmuvad nende peade kohale ja suhtluslogisse ning vestluse kulg määrab sellest jäävad mõtted ja selle, kas keegi neist pöörab teisele selja. See, kas asi päädib kaklusega, on mängu enda otsustada. Kui mudel ei jõua õigel ajal vastata, toimib suhtlus nii nagu tavaliselt.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Romantiliste suhete, abieluettepanekute ja lahutuste tekstid</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Kui asunik teeb romantilise lähenemise, abieluettepaneku või algatab lahku mineku, otsustab mäng tulemuse tavapäraste tõenäosuste alusel ja keelemudel kirjutab sõnad, mis selleni viivad; järgnev kiri kannab neid endaga. Asunik, kes algatab lahku mineku partneriga, kes talle väga ebameeldiv ei ole, võib asja hoopis läbi rääkida ja mõneks ajaks kokku jääda. Kui see on välja lülitatud, jäävad need samaks nagu põhimängus.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Kui tihti nad räägivad</RWAI_Conversations_Rate>
@@ -65,6 +65,8 @@
     <RWAI_ConvBeatBreakup>{0} võtab teemaks suhtelõpetamise isikuga {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, vangivalvur, räägib vangiga {1} asundusega liitumisest.</RWAI_ConvBeatRecruitAttempt>
     <RWAI_ConvBeatFightAftermath>{0} ja {1} tõusevad pärast rusikavõitlust püsti.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvBeatFightAftermathOver>{0} seisab {1} kohal, kes vaitles pärast nende kaklust.</RWAI_ConvBeatFightAftermathOver>
+    <RWAI_ConvBeatFightAftermathDead>{0} seisab {1} kohal, kes lebab pärast nende kaklust surnuna.</RWAI_ConvBeatFightAftermathDead>
     <RWAI_ConvAftermathCathartic>{0} tunneb, et kaklus tegi õhu puhtaks.</RWAI_ConvAftermathCathartic>
     <RWAI_ConvAftermathAngering>{0} on kakluse pärast ikka veel vihane.</RWAI_ConvAftermathAngering>
     <RWAI_ConvBeatMentalBreak>{0} kaotab enesevalitsemise ({1}) ja räägib valjusti, ilma et keegi konkreetne teda kuulaks.</RWAI_ConvBeatMentalBreak>

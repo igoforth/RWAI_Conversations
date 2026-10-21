@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Siirtolaiset puhuvat</RWAI_Conversations_ColonistsTalk>
-    <RWAI_Conversations_ColonistsTalkInfo>Kun kaksi siirtolaista käy syvällisen keskustelun, vaihtaa ystävällisiä sanoja, väheksyy tai loukkaa toisiaan tai juttelee näköetäisyydelläsi, kielimalli kirjoittaa mitä he sanovat. Sanat näkyvät heidän päänsä päällä sekä sosiaalisessa lokissa, ja keskustelun kulku määrittää sen jättämät ajatukset sekä sen, päättyykö se viileisiin väleihin tai tappeluun. Kun kielimalli ei ehdi vastata ajoissa, peli suorittaa vuorovaikutuksen kuten aina ennenkin.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_ColonistsTalkInfo>Kun kaksi uudisasukasta käy syvällisen keskustelun, vaihtaa ystävällisiä sanoja, väheksyy tai loukkaa toisiaan tai juttelee näkyvillä, kielimalli kirjoittaa, mitä he sanovat. Sanat näkyvät heidän päänsä päällä sekä sosiaalisessa lokissa, ja keskustelun kulku määrää sen jättämät ajatukset sekä sen, kääntääkö jompikumpi selkänsä. Se, kärjistyykö tilanne nyrkkitappeluksi, on pelin oman satunnaisuuden varassa. Jos malli ei ehdi vastata ajoissa, peli toteuttaa vuorovaikutuksen kuten tavallisesti.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Sanat romansseille, kosinnoille ja eroille</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Kun siirtolainen tekee romanttisen lähestymisen, kosii tai ottaa eron puheeksi, peli päättää tuloksen tavanomaisilla kertoimillaan ja kielimalli kirjoittaa sanat, jotka johtavat siihen; sitä seuraava kirje kantaa ne mukanaan. Siirtolainen, joka ottaa eron puheeksi kumppanin kanssa, josta hän ei pidä paljoa pahaa, saattaa sen sijaan puhua asiat halki ja pysyä yhdessä vielä jonkin aikaa. Pois päältä ollessaan nämä pysyvät kuten peruspelissä.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Kuinka usein he puhuvat</RWAI_Conversations_Rate>
@@ -65,6 +65,8 @@
     <RWAI_ConvBeatBreakup>{0} ottaa puheeksi suhteen lopettamisen henkilön {1} kanssa.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, vanginvartija, keskustelee {1}:n, vangin, kanssa siirtokuntaan liittymisestä.</RWAI_ConvBeatRecruitAttempt>
     <RWAI_ConvBeatFightAftermath>{0} ja {1} nousevat ylös nyrkkitappelunsa jälkeen.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvBeatFightAftermathOver>{0} seisoo henkeään vetävän henkilön {1} yläpuolella, joka on maassa heidän tappelunsa jälkeen.</RWAI_ConvBeatFightAftermathOver>
+    <RWAI_ConvBeatFightAftermathDead>{0} seisoo henkilön {1} yläpuolella, joka makaa kuolleena heidän tappelunsa jälkeen.</RWAI_ConvBeatFightAftermathDead>
     <RWAI_ConvAftermathCathartic>Henkilöstä {0} tuntuu, että tappelu puhdisti ilmaa.</RWAI_ConvAftermathCathartic>
     <RWAI_ConvAftermathAngering>{0} on edelleen vihainen tappelusta.</RWAI_ConvAftermathAngering>
     <RWAI_ConvBeatMentalBreak>{0} on menettämässä hallinnan ({1}) ja puhuu ääneen ilman tiettyä kuulijaa.</RWAI_ConvBeatMentalBreak>

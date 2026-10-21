@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Los colonos hablan</RWAI_Conversations_ColonistsTalk>
-    <RWAI_Conversations_ColonistsTalkInfo>Cuando dos colonos tienen una conversación profunda, se dedican palabras amables, se desprecian, se insultan o charlan donde puedas verlos, el modelo de lenguaje escribe lo que dicen. Las palabras aparecen sobre sus cabezas y en el registro social, y la forma en que se desarrolla la conversación decide los pensamientos que deja y si termina en una indiferencia total o en una pelea. Cuando el modelo no puede responder a tiempo, el juego ejecuta la interacción como lo hace habitualmente.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_ColonistsTalkInfo>Cuando dos colonos tienen una conversación profunda, intercambian palabras amables, se desairan o se insultan, o simplemente charlan donde puedes verlos, el modelo de lenguaje escribe lo que dicen. Las palabras aparecen sobre sus cabezas y en el registro social, y el desarrollo de la conversación determina los pensamientos que deja y si uno de ellos le muestra la espalda al otro. Si la cosa llega a las manos, sigue siendo una tirada del propio juego. Cuando el modelo no puede responder a tiempo, el juego ejecuta la interacción como lo hace habitualmente.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Texto para romances, propuestas y rupturas</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Cuando un colono intenta ligar, propone matrimonio o plantea una ruptura, el juego decide el resultado con las probabilidades habituales y el modelo de lenguaje escribe las palabras que llevan a él; la carta posterior las incluye. Un colono que plantea una ruptura con una pareja que no le disgusta mucho puede aclararlo hablando y seguir juntos un tiempo. Si está desactivado, todo esto se mantiene como en el juego base.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Con qué frecuencia hablan</RWAI_Conversations_Rate>
@@ -65,6 +65,8 @@
     <RWAI_ConvBeatBreakup>{0} propone romper la relación con {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, un celador, habla con {1}, un prisionero, sobre unirse a la colonia.</RWAI_ConvBeatRecruitAttempt>
     <RWAI_ConvBeatFightAftermath>{0} y {1} se levantan tras su pelea a puñetazos.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvBeatFightAftermathOver>{0} está de pie sobre {1}, que yace en el suelo tras su pelea.</RWAI_ConvBeatFightAftermathOver>
+    <RWAI_ConvBeatFightAftermathDead>{0} se yergue sobre {1}, que yace muerto tras su pelea.</RWAI_ConvBeatFightAftermathDead>
     <RWAI_ConvAftermathCathartic>{0} siente que la pelea ha servido para despejar el ambiente.</RWAI_ConvAftermathCathartic>
     <RWAI_ConvAftermathAngering>{0} todavía está de mal humor por la pelea.</RWAI_ConvAftermathAngering>
     <RWAI_ConvBeatMentalBreak>{0} está perdiendo el control ({1}) y habla en voz alta, sin dirigirse a nadie en particular.</RWAI_ConvBeatMentalBreak>

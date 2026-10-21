@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>入植者の会話</RWAI_Conversations_ColonistsTalk>
-    <RWAI_Conversations_ColonistsTalkInfo>2人の入植者が深い話をしたり、優しい言葉を交わしたり、侮辱し合ったり、目に見える場所で雑談をしたりする時、言語モデルがその会話内容を生成します。発言は頭上や社交ログに表示され、会話の盛り上がりによって残る心情や、無視やケンカに発展するかどうか決まります。モデルが時間内に応答できない場合、ゲームは通常通りに相互作用を処理します。</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_ColonistsTalkInfo>2人の入植者が深い話をしたり、優しい言葉を交わしたり、軽蔑や侮辱をし合ったり、視界に入る場所で雑談をしたりすると、言語モデルがその会話内容を生成します。言葉は彼らの頭上と社交ログに表示され、会話の展開によって残る心情や、片方が冷たい態度を取るかどうかが決まります。殴り合いに発展するかどうかはゲーム自体のダイス判定によります。モデルの応答が間に合わない場合、ゲームは通常通りのやり取りを行います。</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>ロマンス、プロポーズ、破局の会話テキスト</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>入植者がロマンチックなアプローチ、プロポーズ、破局の告白を行う際、ゲームは通常の確率で結果を決定し、言語モデルがそこに至る言葉を執筆して、その後の手紙に記載されます。あまり嫌っていないパートナーに破局を持ちかけた入植者は、代わりに話し合ってしばらく一緒に留まることもあります。オフにすると、これらはベースゲーム通りの挙動になります。</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>会話の頻度</RWAI_Conversations_Rate>
@@ -65,6 +65,8 @@
     <RWAI_ConvBeatBreakup>{0}は{1}との恋愛関係を終わらせることを持ち出しています。</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>看守の{0}は、コロニーへの勧誘のために囚人の{1}と話をしている。</RWAI_ConvBeatRecruitAttempt>
     <RWAI_ConvBeatFightAftermath>殴り合いのケンカを終えた{0}と{1}が立ち上がる。</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvBeatFightAftermathOver>{0}は、殴り合いの末に倒れた{1}を見下ろしている。</RWAI_ConvBeatFightAftermathOver>
+    <RWAI_ConvBeatFightAftermathDead>{0}は、殴り合いの末に息絶えた{1}を見下ろしています。</RWAI_ConvBeatFightAftermathDead>
     <RWAI_ConvAftermathCathartic>{0}は殴り合いによってわだかまりが解けたと感じています。</RWAI_ConvAftermathCathartic>
     <RWAI_ConvAftermathAngering>{0}は喧嘩のことについてまだ怒っています。</RWAI_ConvAftermathAngering>
     <RWAI_ConvBeatMentalBreak>{0}は自制心を失っており（{1}）、誰に向けたわけでもなく独り言を呟いています。</RWAI_ConvBeatMentalBreak>

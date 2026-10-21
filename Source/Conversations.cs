@@ -29,6 +29,9 @@ internal sealed class PendingConversation
     public bool Forced { get; init; }
     // the beat the situation wrote ("Ada and Bo pick themselves up after their fist fight."), else the def's own
     public string? Seed { get; init; }
+    // whether the situation's moment still holds (a break line's break goes on); null when nothing but the speakers'
+    // being together decides
+    public Func<bool>? Holds { get; init; }
     // the outcome the game decided before the words: rolled at admission for a romance, proposal or breakup, read
     // from vanilla's settled worker for a recruit attempt; a rolled fight replaces it in Begin
     public ConversationEnding? Ending { get; set; }
@@ -87,8 +90,6 @@ internal sealed class Conversations(ConversationSettings settings)
     public const double LocalTimeoutSeconds = 30;
     public const double HostedTimeoutSeconds = 45;
     public const long TimeoutTicks = 7_500;
-    // lines play only when the reply lands this soon after the trigger
-    public const double LateSeconds = 20;
     public const float BubbleRange = 12f;
     public const long ColdShoulderTicks = 30_000;
     // the conversations a session reads back for the told index and the pairs' past talks
@@ -102,7 +103,7 @@ internal sealed class Conversations(ConversationSettings settings)
     private readonly Dictionary<(int Offended, int Other), long> coldShoulders = [];
     private readonly Dictionary<(int Low, int High), long> breakupsHeld = [];
     private readonly Dictionary<(int Low, int High), long> aftermaths = [];
-    private readonly List<Action> deferred = [];
+    private readonly List<(long Due, Action Run)> deferred = [];
     private readonly Stopwatch real = Stopwatch.StartNew();
     private ConversationScheduler? scheduler;
     private (ModelProvider, ModelSize)? schedulerFor;
@@ -197,16 +198,18 @@ internal sealed class Conversations(ConversationSettings settings)
     // once a token and the lane allow; it starts with the speakers as they are then. Returns the verdict for the dev
     // feed.
     public SchedulerVerdict? Situation(TriggerSpec spec, IReadOnlyList<Pawn> speakers, string seed, ConversationEnding? ending = null,
-        InteractionDef? def = null, PlayLogEntry_Interaction? entry = null, bool forced = false)
+        InteractionDef? def = null, PlayLogEntry_Interaction? entry = null, bool forced = false, Func<bool>? holds = null)
     {
-        if (AICoreMod.Ledger?.Session is not { } current || speakers.Count == 0) return null;
+        var what = $"{spec.Def} {string.Join(", ", speakers.Select(p => p.LabelShort))}";
+        if (AICoreMod.Ledger?.Session is not { } current || speakers.Count == 0) return Situations.Skipped(what, "no ledger session");
         Sync(current);
-        if (!speakers.Any(p => p.Faction == Faction.OfPlayer) || !speakers.All(p => p.RaceProps.Humanlike)) return null;
+        if (!speakers.Any(p => p.Faction == Faction.OfPlayer)) return Situations.Skipped(what, "no speaker is the colony's");
+        if (!speakers.All(p => p.RaceProps.Humanlike)) return Situations.Skipped(what, "a speaker is not humanlike");
         var tick = (long)Find.TickManager.TicksGame;
         var key = NextKey(speakers[0], speakers.Count > 1 ? speakers[1] : speakers[0]);
         var candidate = Candidate(key, spec, speakers, intercepted: false, forced);
         var verdict = Scheduler.Offer(candidate, Gate(), Now, tick);
-        Feed.Debug($"{spec.Def} {string.Join(", ", speakers.Select(p => p.LabelShort))}: {verdict.Admission} ({verdict.Reason})");
+        Feed.Debug($"{what}: {verdict.Admission} ({verdict.Reason})");
         if (verdict.Admission == Admission.Decline) return verdict;
         var conversation = new PendingConversation
         {
@@ -222,6 +225,7 @@ internal sealed class Conversations(ConversationSettings settings)
             Seed = seed,
             Ending = ending,
             Entry = entry,
+            Holds = holds,
         };
         if (verdict.Admitted) Start(conversation);
         else waiting[key] = conversation;
@@ -269,8 +273,9 @@ internal sealed class Conversations(ConversationSettings settings)
         Scheduler.Withdraw(conversation.Key, conversation.TriggerTick);
     }
 
-    // Runs on the next frame, once the game has finished what it was doing (a fight's two ends both ran).
-    public void Defer(Action action) => deferred.Add(action);
+    // Runs on the next frame, once the game has finished what it was doing (a fight's two ends both ran), or once the
+    // game has run `ticks` more ticks.
+    public void Defer(Action action, int ticks = 0) => deferred.Add(((Current.Game?.tickManager?.TicksGame ?? 0) + ticks, action));
 
     // The conversation can start: its log entry exists (or, for a forced pair the game would not let talk, none).
     // Builds the request on the game thread and submits it from a worker that first reads the shared events.
@@ -462,9 +467,9 @@ internal sealed class Conversations(ConversationSettings settings)
         var current = AICoreMod.Ledger?.Session;
         if (!ReferenceEquals(current, session)) Sync(current);
         if (AICoreMod.Server?.Transport?.Provider?.Limit is { } limit) Scheduler.Limit(limit);
-        RunDeferred();
         var now = Now;
         var tick = (long)(Current.Game?.tickManager?.TicksGame ?? 0);
+        RunDeferred(tick);
         if (waiting.Count > 0) TakeWaiting(now, tick);
         if (pending.Count == 0) return;
         var timeout = Hosted ? HostedTimeoutSeconds : LocalTimeoutSeconds;
@@ -475,11 +480,12 @@ internal sealed class Conversations(ConversationSettings settings)
         }
     }
 
-    private void RunDeferred()
+    private void RunDeferred(long tick)
     {
         if (deferred.Count == 0) return;
-        var run = deferred.ToList();
-        deferred.Clear();
+        var run = deferred.Where(d => d.Due <= tick).Select(d => d.Run).ToList();
+        if (run.Count == 0) return;
+        _ = deferred.RemoveAll(d => d.Due <= tick);
         foreach (var action in run)
         {
             try
@@ -505,8 +511,9 @@ internal sealed class Conversations(ConversationSettings settings)
                 Scheduler.Finished(candidate.Key);
                 continue;
             }
-            if (!conversation.Speakers.All(Alive))
+            if (!conversation.Speakers.All(Alive) || conversation.Holds?.Invoke() == false)
             {
+                Feed.Debug($"{conversation.Key}: {conversation.Spec.Def} dropped from the queue, {(conversation.Speakers.All(Alive) ? "its moment passed" : "a speaker died")}");
                 Scheduler.Withdraw(candidate.Key, tick);
                 continue;
             }
@@ -555,6 +562,7 @@ internal sealed class Conversations(ConversationSettings settings)
         coldShoulders.Clear();
         breakupsHeld.Clear();
         aftermaths.Clear();
+        deferred.Clear();
         Overlay.Clear();
         scheduler?.Reset();
         session = current;

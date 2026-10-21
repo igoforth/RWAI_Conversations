@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Поселенці розмовляють</RWAI_Conversations_ColonistsTalk>
-    <RWAI_Conversations_ColonistsTalkInfo>Коли двоє поселенців спілкуються на душевні теми, обмінюються люб'язностями, висловлюють зневагу, ображають один одного чи просто теревенять у вас на очах, мовна модель генерує їхні слова. Вони з'являються над їхніми головами та в соціальному журналі, а перебіг розмови визначає їхні подальші думки та те, чи закінчиться вона ігноруванням, чи то бійкою. Якщо модель не встигає відповісти вчасно, гра відтворює взаємодію у звичний спосіб.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_ColonistsTalkInfo>Коли два поселенці ведуть глибоку розмову, обмінюються люб'язностями, принижують або ображають один одного, чи просто спілкуються у вас на очах, мовна модель генерує їхні слова. Вони з'являються над їхніми головами та в соціальному журналі, а перебіг розмови визначає їхні подальші думки та те, чи не почне хтось із них виявляти байдужість. Чи дійде справа до бійки — вирішує вже сама гра. Якщо модель не встигає відповісти вчасно, гра відтворює взаємодію у звичний спосіб.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Слова для залицянь, пропозицій та розривів</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Коли поселенець робить романтичний крок, освідчується або ініціює розрив стосунків, гра визначає результат за звичайними шансами, а мовна модель пише слова, які до цього ведуть; лист, який ви отримаєте, міститиме їх. Поселенець, який ініціює розрив з партнером, до якого не відчуває сильної неприязні, може замість цього обговорити все та залишитися разом ще на якийсь час. Якщо вимкнено, ці події відбуваються як у базовій грі.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Як часто вони розмовляють</RWAI_Conversations_Rate>
@@ -65,6 +65,8 @@
     <RWAI_ConvBeatBreakup>{0} порушує питання про припинення стосунків із {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, наглядач, розмовляє з в'язнем на ім'я {1} про приєднання до поселення.</RWAI_ConvBeatRecruitAttempt>
     <RWAI_ConvBeatFightAftermath>{0} та {1} підводяться на ноги після бійки на кулаках.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvBeatFightAftermathOver>{0} стоїть над {1}, який лежить без тями після їхньої бійки.</RWAI_ConvBeatFightAftermathOver>
+    <RWAI_ConvBeatFightAftermathDead>{0} стоїть над {1}, який лежить мертвим після їхньої бійки.</RWAI_ConvBeatFightAftermathDead>
     <RWAI_ConvAftermathCathartic>{0} відчуває, що бійка розрядила обстановку.</RWAI_ConvAftermathCathartic>
     <RWAI_ConvAftermathAngering>{0} все ще злиться через бойку.</RWAI_ConvAftermathAngering>
     <RWAI_ConvBeatMentalBreak>{0} втрачає контроль над собою ({1}) і говорить уголос, ні до кого конкретно не звертаючись.</RWAI_ConvBeatMentalBreak>

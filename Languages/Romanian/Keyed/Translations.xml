@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <RWAI_Conversations_ColonistsTalk>Coloniștii vorbesc</RWAI_Conversations_ColonistsTalk>
-    <RWAI_Conversations_ColonistsTalkInfo>Când doi coloniști au o discuție profundă, își spun vorbe frumoase, se jignesc sau se insultă, ori pur și simplu discută unde îi poți vedea, modelul de limbaj scrie ceea ce își spun. Cuvintele apar deasupra capetelor lor și în jurnalul social, iar modul în care decurge conversația determină gândurile pe care le lasă și dacă se încheie cu o ignorare sau cu o luptă. Când modelul nu poate răspunde la timp, jocul desfășoară interacțiunea așa cum o face de obicei.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_ColonistsTalkInfo>Când doi coloniști au o discuție profundă, își spun cuvinte amabile, se jignesc sau se insultă, ori pur și simplu chatuiesc unde îi poți vedea, modelul de limbaj scrie ceea ce își spun. Cuvintele apar deasupra capetelor lor și în jurnalul social, iar modul în care a decurs conversația determină gândurile rămase și dacă vreunul dintre ei îi întoarce celuilalt spatele. Dacă se ajunge la bătaie sau nu, rămâne la latitudinea jocului. Când modelul nu poate răspunde la timp, jocul desfășoară interacțiunea așa cum o face de obicei.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Cuvinte pentru relații romantice, cereri în căsătorie și despărțiri</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Când un colonist face o avansare romantică, cere în căsătorie sau aduce în discuție o despărțire, jocul decide rezultatul cu șansele sale obișnuite, iar modelul lingvistic scrie cuvintele care duc acolo; scrisoarea care urmează le conține. Un colonist care aduce în discuție o despărțire cu un partener pe care nu îl displace prea mult poate să discute problema în schimb și să rămână împreună pentru o vreme. Dacă este dezactivată, acestea rămân ca în jocul de bază.</RWAI_Conversations_VoiceRomancesInfo>
     <RWAI_Conversations_Rate>Cât de des vorbesc</RWAI_Conversations_Rate>
@@ -65,6 +65,8 @@
     <RWAI_ConvBeatBreakup>{0} aduce în discuție încheierea relației cu {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, un gardian, vorbește cu {1}, un prizonier, despre alăturarea la colonie.</RWAI_ConvBeatRecruitAttempt>
     <RWAI_ConvBeatFightAftermath>{0} și {1} se ridică în picioare după lupta lor cu pumnii.</RWAI_ConvBeatFightAftermath>
+    <RWAI_ConvBeatFightAftermathOver>{0} stă deasupra lui {1}, care este la pământ după lupta lor.</RWAI_ConvBeatFightAftermathOver>
+    <RWAI_ConvBeatFightAftermathDead>{0} stă deasupra lui {1}, care zace mort după lupta dintre ei.</RWAI_ConvBeatFightAftermathDead>
     <RWAI_ConvAftermathCathartic>{0} simte că bătaia a mai limpezit apele.</RWAI_ConvAftermathCathartic>
     <RWAI_ConvAftermathAngering>{0} încă este supărat(ă) din cauza bătaii.</RWAI_ConvAftermathAngering>
     <RWAI_ConvBeatMentalBreak>{0} își pierde controlul ({1}) și vorbește tare, fără să se adreseze cuiva în mod special.</RWAI_ConvBeatMentalBreak>

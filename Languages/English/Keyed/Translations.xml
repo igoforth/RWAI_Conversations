@@ -2,7 +2,7 @@
 <LanguageData>
 
     <RWAI_Conversations_ColonistsTalk>Colonists talk</RWAI_Conversations_ColonistsTalk>
-    <RWAI_Conversations_ColonistsTalkInfo>When two colonists have a deep talk, trade kind words, slight or insult each other, or chat where you can see them, the language model writes what they say. The words show over their heads and in the social log, and how the talk went decides the thoughts it leaves and whether it ends in a cold shoulder or a fight. When the model cannot answer in time, the game plays the interaction as it always does.</RWAI_Conversations_ColonistsTalkInfo>
+    <RWAI_Conversations_ColonistsTalkInfo>When two colonists have a deep talk, trade kind words, slight or insult each other, or chat where you can see them, the language model writes what they say. The words show over their heads and in the social log, and how the talk went decides the thoughts it leaves and whether one of them turns a cold shoulder. Whether it comes to blows is the game's own roll. When the model cannot answer in time, the game plays the interaction as it always does.</RWAI_Conversations_ColonistsTalkInfo>
     <!-- A setting's label: whether the mod writes the dialogue (text, not audio) colonists say when one makes a romantic advance, proposes marriage or raises a breakup. -->
     <RWAI_Conversations_VoiceRomances>Words for romances, proposals and breakups</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>When a colonist makes a romantic advance, proposes marriage or raises a breakup, the game decides the outcome at its usual odds and the language model writes the words that lead there; the letter that follows carries them. A colonist who raises a breakup with a partner they do not dislike much may talk it through instead and stay together for a while. Off, these stay as in the base game.</RWAI_Conversations_VoiceRomancesInfo>
@@ -122,6 +122,10 @@
     <RWAI_ConvBeatRecruitAttempt>{0}, a warden, talks with {1}, a prisoner, about joining the colony.</RWAI_ConvBeatRecruitAttempt>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} and {1} (two people's names) get back up just after a fist fight between them. -->
     <RWAI_ConvBeatFightAftermath>{0} and {1} pick themselves up after their fist fight.</RWAI_ConvBeatFightAftermath>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} (a person's name) stands over {1} (another person's name), who was knocked down and out cold in the fist fight between them that just ended. -->
+    <RWAI_ConvBeatFightAftermathOver>{0} stands over {1}, who is down after their fight.</RWAI_ConvBeatFightAftermathOver>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} (a person's name) stands over {1} (another person's name), who died in or right after the fist fight between them that just ended. -->
+    <RWAI_ConvBeatFightAftermathDead>{0} stands over {1}, who lies dead after their fight.</RWAI_ConvBeatFightAftermathDead>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. After a fist fight: {0} (a person's name) feels better for it, as if the fight settled something. -->
     <RWAI_ConvAftermathCathartic>{0} feels the fight cleared the air.</RWAI_ConvAftermathCathartic>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. After a fist fight: {0} (a person's name) is still angry about it. -->
