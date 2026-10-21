@@ -68,12 +68,12 @@ internal static class Situations
         return conversations.Situation(ConversationCatalog.RecruitAttempt, [warden, prisoner], seed, ending, def, entry, forced);
     }
 
-    // Whether the pawn can say something aloud now: alive, on a map, conscious (downed is fine), awake and able to
-    // talk; else what keeps it quiet.
+    // Whether the pawn can say something aloud now: alive, on a map (or carried there, a downed fighter being rescued),
+    // conscious (downed is fine), awake and able to talk; else what keeps it quiet.
     public static SpeakerState State(Pawn pawn)
     {
         if (pawn.Dead) return SpeakerState.Dead;
-        if (pawn.Destroyed || !pawn.Spawned || pawn.health?.capacities is not { } capacities) return SpeakerState.Silent;
+        if (pawn.Destroyed || !(pawn.Spawned || pawn.CarriedBy is { Spawned: true }) || pawn.health?.capacities is not { } capacities) return SpeakerState.Silent;
         if (!capacities.CanBeAwake) return SpeakerState.Unconscious;
         return pawn.Awake() && capacities.CapableOf(PawnCapacityDefOf.Talking) ? SpeakerState.Speaks : SpeakerState.Silent;
     }
@@ -131,7 +131,7 @@ public static class MentalStateHandler_TryStartMentalState_Conversations_Patch
 public static class Pawn_InteractionsTracker_TryInteractWith_Recruit_Patch
 {
     public static void Prefix(Pawn recipient, InteractionDef intDef, out float __state) =>
-        __state = intDef == InteractionDefOf.RecruitAttempt && recipient is { guest: { } guest } && recipient.RaceProps.Humanlike ? guest.resistance : -1f;
+        __state = intDef is not null && HoldScope.Effective(intDef) == InteractionDefOf.RecruitAttempt && recipient is { guest: { } guest } && recipient.RaceProps.Humanlike ? guest.resistance : -1f;
 
     public static void Postfix(bool __result, Pawn ___pawn, Pawn recipient, float __state)
     {

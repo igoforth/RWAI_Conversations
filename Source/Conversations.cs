@@ -154,21 +154,23 @@ internal sealed class Conversations(ConversationSettings settings)
     }
 
     // The hold's question: may this interaction become a conversation? Admits through the scheduler and returns the
-    // pending conversation, or null for vanilla to run untouched. A romance, proposal or breakup is rolled here, at
-    // vanilla's odds, and the roll is the conversation's ending (the dev action may name the ending instead).
-    public PendingConversation? Offer(Pawn initiator, Pawn recipient, InteractionDef def, bool forced, bool ordered = false, ConversationEnding? askedEnding = null)
+    // pending conversation, or null for vanilla to run untouched, with the refusal's reason. A romance, proposal or
+    // breakup is rolled here, at vanilla's odds, and the roll is the conversation's ending (the dev action may name the
+    // ending instead).
+    public PendingConversation? Offer(Pawn initiator, Pawn recipient, InteractionDef def, bool forced, out string? refusal, bool ordered = false, ConversationEnding? askedEnding = null)
     {
-        if (ConversationCatalog.For(def.defName) is not { } spec) return null;
-        if (spec.Consequential && !settings.VoiceRomances) return null;
-        if (AICoreMod.Ledger?.Session is not { } current) return null;
-        Sync(current);
-        if (initiator.Faction != Faction.OfPlayer || !recipient.RaceProps.Humanlike || !initiator.RaceProps.Humanlike) return null;
+        refusal = Refusal(initiator, recipient, def, out var spec);
+        if (refusal is not null || spec is null || AICoreMod.Ledger?.Session is not { } current) return null;
         var tick = (long)Find.TickManager.TicksGame;
         var key = NextKey(initiator, recipient);
         var candidate = Candidate(key, spec, [initiator, recipient], intercepted: true, forced);
         var verdict = Scheduler.Offer(candidate, Gate(), Now, tick);
         Feed.Debug($"{spec.Def} {initiator.LabelShort} -> {recipient.LabelShort}: {verdict.Admission} ({verdict.Reason})");
-        if (!verdict.Admitted) return null;
+        if (!verdict.Admitted)
+        {
+            refusal = $"the scheduler declined ({verdict.Reason})";
+            return null;
+        }
         ConversationEnding? ending = null;
         if (spec.Consequential)
         {
@@ -192,6 +194,18 @@ internal sealed class Conversations(ConversationSettings settings)
         };
         pending[key] = conversation;
         return conversation;
+    }
+
+    // Why the interaction is not one this feature voices, or null when the scheduler may weigh it.
+    private string? Refusal(Pawn initiator, Pawn recipient, InteractionDef def, out TriggerSpec? spec)
+    {
+        spec = ConversationCatalog.For(def.defName);
+        if (spec is null) return $"{def.defName} is not voiced";
+        if (spec.Consequential && !settings.VoiceRomances) return "words for romances, proposals and breakups are off";
+        if (AICoreMod.Ledger?.Session is not { } current) return "no ledger session";
+        Sync(current);
+        if (initiator.Faction != Faction.OfPlayer) return $"{initiator.LabelShort} is not the colony's";
+        return recipient.RaceProps.Humanlike && initiator.RaceProps.Humanlike ? null : "a pawn is not humanlike";
     }
 
     // A situation that accompanies what the game did: admitted now, or queued for the budget and started from Tick
@@ -246,7 +260,9 @@ internal sealed class Conversations(ConversationSettings settings)
             History: a != b && SituationReader.History(a, b),
             PairKey: spec.PairThrottleTicks > 0 ? ConversationKeys.Pair(spec.Def, a.thingIDNumber, b.thingIDNumber) : null,
             PairThrottleTicks: spec.PairThrottleTicks,
-            Forced: forced);
+            Forced: forced,
+            // a situation voices what the game just did, which the talk before it may have led to
+            FollowsEvent: !intercepted);
     }
 
     // An admitted situation begins: pending from now, with its real-time clock started now.

@@ -129,30 +129,55 @@ internal static class ConversationDevActions
 
     // A dyad now between the pair: through TryInteractWith when the game lets them talk (so the hold, the log entry and
     // the fallback all run), else straight to the job without a log entry. A consequential def takes the asked ending
-    // in place of its roll.
+    // in place of its roll. The interaction runs held or not at all: when the hold refuses the pair (a speaker busy,
+    // the runtime offline) nothing happens, and the feed and a message say why.
     private static void Force(Conversations conversations, Pawn a, Pawn b, InteractionDef def, ConversationEnding? ending)
     {
+        // the debug setting turns the interaction into an insult, which an asked ending cannot survive
+        if (ending is { } asked && HoldScope.Effective(def) != def)
+        {
+            Refused(a, b, def, $"the debug setting \"always social fight\" turns it into an insult; turn it off to ask for {ConversationWords.Of(asked)}");
+            return;
+        }
         HoldScope.Forced = (a, b, def);
         HoldScope.ForcedEnding = ending;
         bool interacted;
+        string? refused;
         try
         {
             interacted = a.interactions.TryInteractWith(b, def);
         }
         finally
         {
+            refused = HoldScope.TakeRefusal();
             HoldScope.Forced = null;
             HoldScope.ForcedEnding = null;
         }
-        if (interacted)
+        if (refused is not null)
         {
-            Conversations.Feed.Info($"{a.LabelShort} and {b.LabelShort}: {def.defName} through the interaction");
+            Refused(a, b, def, refused);
             return;
         }
-        if (conversations.Offer(a, b, def, forced: true, askedEnding: ending) is not { } conversation)
-            throw new InvalidOperationException("the scheduler declined (see the feed for the reason)");
+        if (interacted)
+        {
+            Conversations.Feed.Info($"{a.LabelShort} and {b.LabelShort}: {HoldScope.Effective(def).defName} through the interaction");
+            return;
+        }
+        if (conversations.Offer(a, b, def, forced: true, out var refusal, askedEnding: ending) is not { } conversation)
+        {
+            Refused(a, b, def, refusal ?? "it was not admitted");
+            return;
+        }
         conversations.Begin(conversation);
         Conversations.Feed.Info($"{a.LabelShort} and {b.LabelShort}: {def.defName} without an interaction (they could not talk now)");
+    }
+
+    // The menu option runs outside the action, so its refusal goes to the feed and the screen rather than the status.
+    private static void Refused(Pawn a, Pawn b, InteractionDef def, string reason)
+    {
+        var text = $"{a.LabelShort} and {b.LabelShort}: {def.defName} not run, {reason}";
+        Conversations.Feed.Warning($"{text}");
+        Messages.Message(text, new LookTargets(a), MessageTypeDefOf.RejectInput, historical: false);
     }
 
     private static Pawn? SelectedPawn()

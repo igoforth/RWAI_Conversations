@@ -29,6 +29,21 @@ internal static class HoldScope
 
     public static ConversationEnding? ForcedEnding { get; set; }
 
+    // Why the dev action's pair was not held, when it was refused: the interaction did not run.
+    public static string? ForcedRefusal { get; set; }
+
+    // The refusal of the last forced call, cleared as it is read.
+    public static string? TakeRefusal()
+    {
+        var refusal = ForcedRefusal;
+        ForcedRefusal = null;
+        return refusal;
+    }
+
+    // The def TryInteractWith goes through with: vanilla's debug setting "always social fight" makes every interaction
+    // an insult before anything else runs.
+    public static InteractionDef Effective(InteractionDef def) => DebugSettings.alwaysSocialFight ? InteractionDefOf.Insult : def;
+
     public static void EnterRandom() => randomDepth++;
 
     public static void ExitRandom() => randomDepth = Math.Max(0, randomDepth - 1);
@@ -62,30 +77,40 @@ public static class Pawn_InteractionsTracker_TryInteractRandomly_Patch
     public static void Finalizer() => HoldScope.ExitRandom();
 }
 
+// The dev action's forced pair is held or does not interact at all: a refused one (a speaker busy, the gate closed)
+// skips TryInteractWith, which returns false, so a forced ending is never replaced by vanilla's own roll.
 [HarmonyPatch(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.TryInteractWith))]
 public static class Pawn_InteractionsTracker_TryInteractWith_Patch
 {
-    public static void Prefix(Pawn_InteractionsTracker __instance, Pawn ___pawn, Pawn recipient, InteractionDef intDef, out bool __state)
+    public static bool Prefix(Pawn_InteractionsTracker __instance, Pawn ___pawn, Pawn recipient, InteractionDef intDef, ref bool __result, out bool __state)
     {
         __state = false;
-        if (AIConversationsMod.Conversations is not { } conversations || ___pawn is null || recipient is null || intDef is null) return;
-        if (HoldScope.Current is not null || !UnityData.IsInMainThread || Current.ProgramState != ProgramState.Playing) return;
+        if (AIConversationsMod.Conversations is not { } conversations || ___pawn is null || recipient is null || intDef is null) return true;
+        if (HoldScope.Current is not null || !UnityData.IsInMainThread || Current.ProgramState != ProgramState.Playing) return true;
         var forced = HoldScope.Forced is { } asked && asked.Initiator == ___pawn && asked.Recipient == recipient && asked.Def == intDef;
+        var def = HoldScope.Effective(intDef);
         // Biotech's ordered romance comes from the try-romance job, outside the chat loop's pick
-        var ordered = intDef == InteractionDefOf.RomanceAttempt && JobDefOf.TryRomance is { } tryRomance && ___pawn.CurJobDef == tryRomance;
-        if (!forced && !ordered && !HoldScope.InRandomPick) return;
+        var ordered = def == InteractionDefOf.RomanceAttempt && JobDefOf.TryRomance is { } tryRomance && ___pawn.CurJobDef == tryRomance;
+        if (!forced && !ordered && !HoldScope.InRandomPick) return true;
         try
         {
             // only what TryInteractWith would go through with: a refused interaction never takes a token
-            if (___pawn == recipient || !__instance.CanInteractNowWith(recipient, intDef)) return;
-            if (conversations.Offer(___pawn, recipient, intDef, forced, ordered, forced ? HoldScope.ForcedEnding : null) is not { } conversation) return;
+            if (___pawn == recipient || !__instance.CanInteractNowWith(recipient, def)) return true;
+            if (conversations.Offer(___pawn, recipient, def, forced, out var refusal, ordered, forced ? HoldScope.ForcedEnding : null) is not { } conversation)
+            {
+                if (!forced) return true;
+                HoldScope.ForcedRefusal = refusal;
+                __result = false;
+                return false;
+            }
             HoldScope.Open(conversation);
             __state = true;
         }
         catch (Exception ex)
         {
-            AIConversationsMod.Log.Error($"The conversation hold failed for {intDef.defName}: {ex}");
+            AIConversationsMod.Log.Error($"The conversation hold failed for {def.defName}: {ex}");
         }
+        return true;
     }
 
     public static void Postfix(bool __result, Pawn ___pawn, Pawn recipient, bool __state)
@@ -148,8 +173,15 @@ public static class Pawn_InteractionsTracker_CheckSocialFightStart_Patch
             conversation.FightRoll = false;
             return false;
         }
+        if (DebugSettings.alwaysSocialFight)
+        {
+            // vanilla fights then without its chance or SocialFightPossible
+            conversation.FightRoll = true;
+            Conversations.Feed.Debug($"{conversation.Key}: fight rolled (debug setting: always social fight)");
+            return false;
+        }
         var chance = __instance.SocialFightChance(interaction, initiator);
-        conversation.FightRoll = DebugSettings.alwaysSocialFight || Rand.Value < chance;
+        conversation.FightRoll = Rand.Value < chance;
         Conversations.Feed.Debug($"{conversation.Key}: fight {(conversation.FightRoll == true ? "rolled" : "passed")} at {chance:P1}");
         return false;
     }

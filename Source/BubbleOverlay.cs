@@ -70,7 +70,8 @@ internal sealed class Playback(string key, IReadOnlyList<Pawn> speakers, IReadOn
 // The text bubbles drawn over the map (CONVERSATION.md 8.1): a Harmony postfix on MapInterface's OnGUI draws them, so
 // nothing is saved with the map and removing the mod leaves no trace. A bubble shows over a speaker on the current
 // map, unfogged, in view and at the middle zoom or closer; at most four at once, the selected pawn's first. Each is
-// sized to its whole text and placed clear of the others by BubbleLayout; the text is never cut.
+// sized to its whole text and placed clear of the others by BubbleLayout; the text is never cut. A pawn carried off (a
+// downed fighter being rescued) speaks from over its carrier.
 internal sealed class BubbleOverlay
 {
     public const int MaxBubbles = 4;
@@ -82,7 +83,7 @@ internal sealed class BubbleOverlay
 
     private readonly List<Playback> playing = [];
     private readonly Dictionary<string, Vector2> sized = new(StringComparer.Ordinal);
-    private readonly List<(Pawn Pawn, string Text, float Alpha)> shown = [];
+    private readonly List<(Thing Anchor, string Text, float Alpha)> shown = [];
     private float sizedForWidth = float.NaN;
     private double lastAdvance = double.NaN;
     // what the last draw passes did, for the Budget readout
@@ -147,21 +148,25 @@ internal sealed class BubbleOverlay
             if (shown.Count == MaxBubbles) break;
             if (BubbleTimeline.At(playback.Lengths, playback.Clock) is not { } at) { lastSkip = $"no line at {playback.Clock:0.0} s"; continue; }
             var (speaker, text) = playback.Lines[at.Line];
-            if (speaker < 0 || speaker >= playback.Speakers.Count || !Visible(playback.Speakers[speaker], map)) { lastSkip = "speaker not visible"; continue; }
-            shown.Add((playback.Speakers[speaker], text, at.Alpha));
+            if (speaker < 0 || speaker >= playback.Speakers.Count || Anchor(playback.Speakers[speaker], map) is not { } anchor) { lastSkip = "speaker not visible"; continue; }
+            shown.Add((anchor, text, at.Alpha));
         }
         foreach (var (pawn, seconds) in waiting)
         {
             if (shown.Count == MaxBubbles) break;
-            if (seconds > WaitingSeconds || !Visible(pawn, map)) continue;
-            shown.Add((pawn, new string('.', BubbleTimeline.Dots(seconds)) + " ", 1f));
+            if (seconds > WaitingSeconds || Anchor(pawn, map) is not { } anchor) continue;
+            shown.Add((anchor, new string('.', BubbleTimeline.Dots(seconds)) + " ", 1f));
         }
         if (shown.Count == 0) return;
         DrawShown();
     }
 
-    private static bool Visible(Pawn pawn, Map map) =>
-        pawn is { Spawned: true } && pawn.Map == map && !pawn.Position.Fogged(map) && Find.CameraDriver.CurrentViewRect.ExpandedBy(1).Contains(pawn.Position);
+    // What the pawn's bubble rises over when it shows: the pawn, or whoever carries it, on the current map, unfogged and
+    // in view; else null.
+    private static Thing? Anchor(Pawn pawn, Map map) =>
+        pawn.SpawnedParentOrMe is { } anchor && anchor.Map == map && !anchor.Position.Fogged(map) && Find.CameraDriver.CurrentViewRect.ExpandedBy(1).Contains(anchor.Position)
+            ? anchor
+            : null;
 
     private void DrawShown()
     {
@@ -176,7 +181,7 @@ internal sealed class BubbleOverlay
             Text.WordWrap = true;
             var screenWidth = (float)UI.screenWidth;
             if (screenWidth != sizedForWidth) { sized.Clear(); sizedForWidth = screenWidth; }
-            var boxes = shown.Select(s => (GenMapUI.LabelDrawPosFor(s.Pawn, HeadOffset), SizeOf(s.Text, screenWidth))).ToList();
+            var boxes = shown.Select(s => (GenMapUI.LabelDrawPosFor(s.Anchor, HeadOffset), SizeOf(s.Text, screenWidth))).ToList();
             var placed = BubbleLayout.Place(boxes, screenWidth, UI.screenHeight);
             for (var i = 0; i < shown.Count; i++)
             {
