@@ -343,13 +343,17 @@ internal sealed class Conversations(ConversationSettings settings)
         conversation.Names = new NameSet(names);
         // in a group each speaker's stances name the other speakers only, which keeps five of them inside the local context
         var facts = speakers.Select(p => SituationReader.Speaker(p, spec.Group ? speakers : speakers.Concat(listenerPawns))).ToList();
-        var wire = speakers.Select((p, i) => Speaker(p, facts[i])).ToList();
+        // a dyad's card tells what its speaker would tell the other; a group's what it would tell the least close of
+        // everyone present, listeners included, its origin held to the group's share (GroupRules.OriginChars)
+        IReadOnlyList<Pawn> audience = spec.Group ? [.. speakers, .. listenerPawns] : speakers;
+        var maxOrigin = spec.Group ? GroupRules.OriginChars(speakers.Count) : ProfileLimits.MaxOrigin;
+        var wire = speakers.Select((p, i) => Speaker(p, facts[i], audience, maxOrigin)).ToList();
         IReadOnlyList<TopicPlan> plans = [];
         IReadOnlyList<string> talked = [];
         if (spec.Group)
         {
             var counts = TopicSampler.GroupCounts(speakers.Count, Small);
-            plans = [.. speakers.Select((p, i) => TopicReader.Plan(i, p, i == 0 ? speakers[1] : initiator, counts[i], facts[i], conversation.Session, tick, TopicSampler.Seed(logId, tick, p.thingIDNumber)))];
+            plans = [.. speakers.Select((p, i) => TopicReader.Plan(i, p, i == 0 ? speakers[1] : initiator, counts[i], facts[i], conversation.Session, tick, TopicSampler.Seed(logId, tick, p.thingIDNumber), audience))];
             talked = TopicReader.Talked(Topics, speakers, tick);
         }
         else if (recipient is not null)
@@ -374,24 +378,24 @@ internal sealed class Conversations(ConversationSettings settings)
             : SituationReader.SharedSeqs(conversation.Session, initiator, recipient, conversation.TriggerTick);
         var listenerWire = listenerPawns.Select(p => new ConversationListener(p.thingIDNumber, p.LabelShort, SituationReader.Activity(p) ?? KeyedText.Text("RWAI_ConvNearby") ?? "nearby")).ToList();
         var lines = conversation.Lines;
-        var request = new TopicRequest(plans, talked, Topics, TopicReader.Phrases);
+        var request = new TopicRequest(plans, talked, Topics, TopicReader.Phrases, PairKnowledge.For(conversation, TopicReader.Phrases));
         _ = Task.Run(() => Submit(conversation, trigger, wire, listenerWire, sceneText, sharedSeqs, lines, names, tick, phrases, request));
     }
 
     // The local 2B draws fewer topics (CONVERSATION.md 16.8).
     private static bool Small => (AICoreMod.Settings?.Provider ?? ModelProvider.Local) == ModelProvider.Local && AICoreMod.Settings?.ActiveModelSize == ModelSize.MINI;
 
-    private static ConversationSpeaker Speaker(Pawn pawn, SpeakerFacts facts) => new(
+    private static ConversationSpeaker Speaker(Pawn pawn, SpeakerFacts facts, IEnumerable<Pawn> audience, int maxOrigin) => new(
         pawn.thingIDNumber,
         pawn.LabelShort,
         pawn.gender == Gender.None ? null : pawn.gender.GetLabel(),
         pawn.ageTracker.AgeBiologicalYears,
-        SituationReader.Card(pawn),
+        SituationReader.Card(pawn, audience, maxOrigin),
         SituationText.Speaker(facts, SituationReader.Phrases));
 
     // What the worker draws the topics from: the speakers' plans, the pair's past talks rendered, the told index and the
     // topics' labels.
-    private sealed record TopicRequest(IReadOnlyList<TopicPlan> Plans, IReadOnlyList<string> Talked, TopicLedger Told, TopicPhrases Phrases);
+    private sealed record TopicRequest(IReadOnlyList<TopicPlan> Plans, IReadOnlyList<string> Talked, TopicLedger Told, TopicPhrases Phrases, PairKnowledge.Plan? Knowledge);
 
     // On a worker: the shared events' payloads and the topics, then the job. A conversation the timeout already settled
     // is not sent.
@@ -406,11 +410,22 @@ internal sealed class Conversations(ConversationSettings settings)
                 var events = conversation.Session.Query.EventsBySeq(sharedSeqs).OrderByDescending(e => e.Seq);
                 shared = SituationText.Events(events.Select(e => SituationReader.Describe(e, tick)).OfType<string>(), SituationText.Measure(scene), phrases);
             }
+            // what the speakers know of each other (pair knowledge): impressions for the prompt, facts for the draw
+            var known = PairKnowledge.Read.None;
+            try
+            {
+                known = PairKnowledge.Gather(conversation.Session, topics.Knowledge);
+                if (known.Stale.Count > 0) _ = GameThread.Perform(() => PairKnowledge.Queue(known));
+            }
+            catch (Exception ex)
+            {
+                Feed.Warning($"{conversation.Key}: reading what they know of each other failed: {ex.Message}");
+            }
             // a draw that cannot read the ledger leaves the talk to the scene rather than to vanilla
             List<(int Speaker, TopicItem Item)> drawn;
             try
             {
-                drawn = TopicReader.Draw(conversation.Session, topics.Plans, conversation.Spec.Def, tick, topics.Told, topics.Phrases);
+                drawn = TopicReader.Draw(conversation.Session, topics.Plans, conversation.Spec.Def, tick, topics.Told, topics.Phrases, known.Facts);
             }
             catch (Exception ex)
             {
@@ -422,7 +437,8 @@ internal sealed class Conversations(ConversationSettings settings)
                 Feed.Debug($"{conversation.Key}: topics {TopicReader.Describe(drawn)}{(conversation.VanillaTopic is { } vanilla ? $", vanilla's {vanilla}" : "")}");
             if (conversation.Done) return;
             var offers = drawn.Select(d => new TopicOffer(d.Speaker, d.Item.Label, d.Item.Text)).ToList();
-            var job = new Job.Conversation(conversation.Key, trigger, speakers, listeners, scene, shared, lines, names, topics.Talked, offers);
+            var job = new Job.Conversation(conversation.Key, trigger, speakers, listeners, scene, shared, lines, names, topics.Talked, offers,
+                known.Impressions, topics.Knowledge?.Asks ?? []);
             var id = AICoreMod.Client.Submit<JobResult.Conversation>(job,
                 result => GameThread.Perform(() => Answered(conversation, result)),
                 (outcome, reason) => _ = GameThread.Perform(() => Failed(conversation, $"{outcome}: {reason}")));

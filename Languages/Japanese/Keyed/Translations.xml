@@ -4,6 +4,8 @@
     <RWAI_Conversations_ColonistsTalkInfo>2人の入植者が深い話をしたり、優しい言葉を交わしたり、軽蔑や侮辱をし合ったり、視界に入る場所で雑談をしたりすると、言語モデルがその会話内容を生成します。言葉は彼らの頭上と社交ログに表示され、会話の展開によって残る心情や、片方が冷たい態度を取るかどうかが決まります。殴り合いに発展するかどうかはゲーム自体のダイス判定によります。モデルの応答が間に合わない場合、ゲームは通常通りのやり取りを行います。</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>ロマンス、プロポーズ、破局の会話テキスト</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>入植者がロマンチックなアプローチ、プロポーズ、破局の告白を行う際、ゲームは通常の確率で結果を決定し、言語モデルがそこに至る言葉を執筆して、その後の手紙に記載されます。あまり嫌っていないパートナーに破局を持ちかけた入植者は、代わりに話し合ってしばらく一緒に留まることもあります。オフにすると、これらはベースゲーム通りの挙動になります。</RWAI_Conversations_VoiceRomancesInfo>
+    <RWAI_Conversations_PairKnowledge>お互いについて知ったことを記憶する</RWAI_Conversations_PairKnowledge>
+    <RWAI_Conversations_PairKnowledgeInfo>会話の後に言語モデルは、一方の入植者が他方について学んだことや、現在の互いの印象を記録します。その後の会話ではそれが活かされ、時間をかけて友情や不和が形成されていきます。この記録はChatGPT、Claude、またはカスタムサーバー使用時のみ作成されます。ローカルPC上のモデルを使用する場合でも、以前に作成された記録は使用されます。記録はプロファイルタブに表示され、会話の結末に影響を与えることはありません。なお、各会話の処理時間が数秒長くなります。</RWAI_Conversations_PairKnowledgeInfo>
     <RWAI_Conversations_Rate>会話の頻度</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>モデルが記憶の記録やアートの制作を行いながら処理できる限界に対して、毎分どれだけの会話が要求されるかを設定します。「低」にすると他の作業に余裕ができ、有料プランの消費も抑えられます。「高」にするとコロニー内の会話がより多く発声されます。</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>低</RWAI_Conversations_RateLow>
@@ -76,14 +78,15 @@
     <RWAI_ConvTopicToTell>話すこと、{0}</RWAI_ConvTopicToTell>
     <RWAI_ConvTopicSharedPlain>共有</RWAI_ConvTopicSharedPlain>
     <RWAI_ConvTopicToTellPlain>話すこと</RWAI_ConvTopicToTellPlain>
-    <RWAI_ConvTopicFromPast>話すこと、昔のこと</RWAI_ConvTopicFromPast>
     <RWAI_ConvTopicWant>望み</RWAI_ConvTopicWant>
-    <RWAI_ConvTopicFear>親しい相手にしか言わない恐れ</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicFear>恐れていること</RWAI_ConvTopicFear>
     <RWAI_ConvTopicHabit>言うより行いに出る癖</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicSecret>極めて親しい者にしか明かさない秘密</RWAI_ConvTopicSecret>
     <RWAI_ConvTopicFeeling>今の気分</RWAI_ConvTopicFeeling>
     <RWAI_ConvTopicGear>身につけているもの</RWAI_ConvTopicGear>
     <RWAI_ConvTopicJob>取り組んでいること</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>近くにあるもの</RWAI_ConvTopicNearby>
+    <RWAI_ConvTopicKnownOf>{0}について知っていること</RWAI_ConvTopicKnownOf>
     <RWAI_ConvTalkedItem>{0}（{1}）</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>近くにたたずんでいる</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>{0}として育った</RWAI_ConvCardGrewUp>
@@ -103,6 +106,9 @@
     <RWAI_Conversations_Recent>最近の会話</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}、{1}と：{2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}、独り言：{1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KnowsOf>他者について知っていること</RWAI_Conversations_KnowsOf>
+    <RWAI_Conversations_KnowsOfImpression>{0}: {1}</RWAI_Conversations_KnowsOfImpression>
+    <RWAI_Conversations_KnowsOfFact>– {0}</RWAI_Conversations_KnowsOfFact>
     <RWAI_Conversations_KindFightAftermath>殴り合いの後</RWAI_Conversations_KindFightAftermath>
     <RWAI_Conversations_KindMentalBreak>精神崩壊中</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

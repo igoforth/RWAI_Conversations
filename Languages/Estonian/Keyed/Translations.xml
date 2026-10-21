@@ -4,6 +4,8 @@
     <RWAI_Conversations_ColonistsTalkInfo>Kui kaks asunikku räägivad sügavatel teemadel, vahetavad lahkeid sõnu, solvavad või nääklevad teineteisega või lihtsalt vestlevad Sinu silme all, kirjutab keelemudel selle, mida nad ütlevad. Sõnad ilmuvad nende peade kohale ja suhtluslogisse ning vestluse kulg määrab sellest jäävad mõtted ja selle, kas keegi neist pöörab teisele selja. See, kas asi päädib kaklusega, on mängu enda otsustada. Kui mudel ei jõua õigel ajal vastata, toimib suhtlus nii nagu tavaliselt.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Romantiliste suhete, abieluettepanekute ja lahutuste tekstid</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Kui asunik teeb romantilise lähenemise, abieluettepaneku või algatab lahku mineku, otsustab mäng tulemuse tavapäraste tõenäosuste alusel ja keelemudel kirjutab sõnad, mis selleni viivad; järgnev kiri kannab neid endaga. Asunik, kes algatab lahku mineku partneriga, kes talle väga ebameeldiv ei ole, võib asja hoopis läbi rääkida ja mõneks ajaks kokku jääda. Kui see on välja lülitatud, jäävad need samaks nagu põhimängus.</RWAI_Conversations_VoiceRomancesInfo>
+    <RWAI_Conversations_PairKnowledge>Mäleta, mida nad üksteise kohta teada saavad</RWAI_Conversations_PairKnowledge>
+    <RWAI_Conversations_PairKnowledgeInfo>Pärast iga vestlust märgib keelemudel üles midagi, mida üks asunik teise kohta teada sai ja kuidas nad teineteist nüüd näevad. Hilisemad vestlused saavad sellele tugineda, seega tekib aja jooksul sõprus või tüli. Märkmeid kirjutatakse ainult ChatGPT, Claude'i või kohandatud serveriga; sinu enda arvutis oleva mudeliga kasutavad vestlused ikka varem kirjutatud märkmeid. Need ilmuvad vahekaardil Profiil ega muuda kunagi vestluse tulemust. Iga vestlus võtab mõne sekundi kauem aega.</RWAI_Conversations_PairKnowledgeInfo>
     <RWAI_Conversations_Rate>Kui tihti nad räägivad</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Mitu vestlust mudelilt iga minuti jooksul küsitakse võrreldes sellega, millega see jõuab samal ajal mälestusi ja kunsti luues sammu pidada. Madal jätab teistele tegevustele rohkem ruumi ning maksab tasulises paketis vähem; Kõrge esitab rohkem koloonia vestlusi.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Madal</RWAI_Conversations_RateLow>
@@ -76,14 +78,15 @@
     <RWAI_ConvTopicToTell>rääkida, {0}</RWAI_ConvTopicToTell>
     <RWAI_ConvTopicSharedPlain>ühine mälestus</RWAI_ConvTopicSharedPlain>
     <RWAI_ConvTopicToTellPlain>rääkida</RWAI_ConvTopicToTellPlain>
-    <RWAI_ConvTopicFromPast>rääkida, minevikust</RWAI_ConvTopicFromPast>
     <RWAI_ConvTopicWant>soov</RWAI_ConvTopicWant>
-    <RWAI_ConvTopicFear>hirm, mida usaldatakse ainult lähedasele</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicFear>hirm</RWAI_ConvTopicFear>
     <RWAI_ConvTopicHabit>harjumus, rohkem tehtud kui öeldud</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicSecret>miski, mida varjatakse kõigi peale kõige lähedasemate</RWAI_ConvTopicSecret>
     <RWAI_ConvTopicFeeling>tunne praegu</RWAI_ConvTopicFeeling>
     <RWAI_ConvTopicGear>seljas või kaasas</RWAI_ConvTopicGear>
     <RWAI_ConvTopicJob>parajasti ametis</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>midagi lähedal</RWAI_ConvTopicNearby>
+    <RWAI_ConvTopicKnownOf>teada olev teave isiku {0} kohta</RWAI_ConvTopicKnownOf>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>lähedal</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>kasvas üles kui {0}</RWAI_ConvCardGrewUp>
@@ -103,6 +106,9 @@
     <RWAI_Conversations_Recent>Viimased vestlused</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, isikuga {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, üksinda: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KnowsOf>Mida nad teavad teistest</RWAI_Conversations_KnowsOf>
+    <RWAI_Conversations_KnowsOfImpression>{0}: {1}</RWAI_Conversations_KnowsOfImpression>
+    <RWAI_Conversations_KnowsOfFact>– {0}</RWAI_Conversations_KnowsOfFact>
     <RWAI_Conversations_KindFightAftermath>pärast Rusikavõitlust</RWAI_Conversations_KindFightAftermath>
     <RWAI_Conversations_KindMentalBreak>vaimse murdumise ajal</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

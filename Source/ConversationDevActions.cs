@@ -4,6 +4,7 @@ using AICore;
 using AICore.Conversations;
 using AICore.Diagnostics;
 using AICore.Ledger;
+using AICore.Profiles;
 using RimWorld;
 using Verse;
 
@@ -12,8 +13,8 @@ namespace AIConversations;
 // The Actions tab's Conversations group (Debug builds): force a dyad between the two selected pawns with a def picked
 // from a menu (a romance, proposal or breakup rolled or with the ending picked), a fight's aftermath for the pair, a
 // break line for one pawn, a recruit talk between a warden and a prisoner, a group talk among the selected pawns and
-// a readout of who the group scan finds gathered; dump the game's conversations to
-// RWAI/logs/, and read out the scheduler's budget.
+// a readout of who the group scan finds gathered; show what a pair knows of each other; dump the game's conversations
+// to RWAI/logs/, and read out the scheduler's budget.
 internal static class ConversationDevActions
 {
     private static readonly TimeSpan StatusInterval = TimeSpan.FromSeconds(1);
@@ -111,6 +112,23 @@ internal static class ConversationDevActions
                 Conversations.Feed.Info($"Conversations written to {path}");
             },
             enabled: () => AICoreMod.Ledger?.Session is not null));
+        handles.Add(DevActions.Register("Conversations", "Show knowledge: selected pair",
+            () =>
+            {
+                var (a, b) = SelectedPair() ?? throw new InvalidOperationException("select exactly two pawns first");
+                var session = AICoreMod.Ledger?.Session ?? throw new InvalidOperationException("no ledger session");
+                foreach (var (holder, other) in new[] { (a, b), (b, a) })
+                {
+                    var row = PairKnowledge.Row(session, holder.thingIDNumber, other.thingIDNumber);
+                    var text = row is null || row.IsEmpty
+                        ? "nothing yet"
+                        : $"tick {row.Tick}, impression ({row.ImpressionLanguage?.ToString() ?? "-"}): {(row.Impression is null ? "-" : GameNames.Render(row.Impression))}; facts: "
+                            + string.Join(" | ", row.Facts.Select(f => $"[{f.EventSeq} {f.Language?.ToString() ?? "-"}] {GameNames.Render(f.Text)}"));
+                    Conversations.Feed.Info($"{holder.LabelShort} of {other.LabelShort}: {text}");
+                }
+            },
+            DevActions.Throttled(() => SelectedPair() is { } pair ? $"{pair.A.LabelShort} and {pair.B.LabelShort}{(PairKnowledge.Enabled ? "" : " (setting off)")}" : "select two pawns", StatusInterval),
+            () => SelectedPair() is not null && AICoreMod.Ledger?.Session is not null));
         handles.Add(DevActions.Register("Conversations", "Budget",
             () => Conversations.Feed.Info($"{conversations.Readout()}"),
             DevActions.Throttled(conversations.Readout, StatusInterval)));

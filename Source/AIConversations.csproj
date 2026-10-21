@@ -91,6 +91,7 @@
         <Compile Include="GroupTalk.cs" />
         <Compile Include="HoldPatches.cs" />
         <Compile Include="Outcomes.cs" />
+        <Compile Include="PairKnowledge.cs" />
         <Compile Include="SituationPatches.cs" />
         <Compile Include="SituationReader.cs" />
         <Compile Include="TopicCapture.cs" />

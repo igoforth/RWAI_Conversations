@@ -4,6 +4,8 @@
     <RWAI_Conversations_ColonistsTalkInfo>Quando due coloni hanno una conversazione profonda, si scambiano parole gentili, si sminuiscono o si insultano a vicenda, oppure chiacchierano dove puoi vederli, il modello linguistico scrive ciò che dicono. Le parole appaiono sopra le loro teste e nel registro sociale, e l'andamento della conversazione determina i pensieri che lascia e se uno di loro volta le spalle all'altro. Che si arrivi alle mani o meno dipende dai dadi del gioco. Quando il modello non riesce a rispondere in tempo, il gioco gestisce l'interazione come fa sempre.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Testi per romance, proposte e rotture</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Quando un colonizzatore fa un'avanzata romantica, propone un matrimonio o propone una rottura, il gioco decide l'esito con le sue solite probabilità e il modello linguistico scrive le parole che ci portano a quel punto; la lettera che segue le riporterà. Un colonizzatore che propone una rottura con un partner che non gli dispiace troppo potrebbe invece parlarne insieme e rimanere legato per un po'. Se disattivato, queste opzioni rimangono come nel gioco base.</RWAI_Conversations_VoiceRomancesInfo>
+    <RWAI_Conversations_PairKnowledge>Ricorda ciò che imparano l'uno dell'altro</RWAI_Conversations_PairKnowledge>
+    <RWAI_Conversations_PairKnowledgeInfo>Dopo ogni conversazione, il modello linguistico annota ciò che un colono ha imparato sull'altro e come si vedono ora; le conversazioni successive tra loro potranno basarsi su questo, in modo che un'amicizia o un litigio si sviluppino nel tempo. Le note vengono scritte solo con ChatGPT, Claude o un server personalizzato; con il modello sul proprio computer, le conversazioni usano comunque le note scritte in precedenza. Vengono mostrate nella scheda Profilo e non cambiano mai l'esito di una conversazione. Ogni conversazione richiede alcuni secondi in più.</RWAI_Conversations_PairKnowledgeInfo>
     <RWAI_Conversations_Rate>Quanto spesso parlano</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Quante conversazioni vengono richieste al modello ogni minuto, rispetto a quelle che riesce a gestire mentre scrive anche ricordi e arte. Un valore basso lascia più spazio agli altri compiti e costa meno su un piano a pagamento; un valore alto dà voce a una parte maggiore dei discorsi della colonia.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Basso</RWAI_Conversations_RateLow>
@@ -76,14 +78,15 @@
     <RWAI_ConvTopicToTell>da raccontare, {0}</RWAI_ConvTopicToTell>
     <RWAI_ConvTopicSharedPlain>vissuto insieme</RWAI_ConvTopicSharedPlain>
     <RWAI_ConvTopicToTellPlain>da raccontare</RWAI_ConvTopicToTellPlain>
-    <RWAI_ConvTopicFromPast>da raccontare, dal passato</RWAI_ConvTopicFromPast>
     <RWAI_ConvTopicWant>un desiderio</RWAI_ConvTopicWant>
-    <RWAI_ConvTopicFear>una paura, confidata solo a chi è vicino</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicFear>una paura</RWAI_ConvTopicFear>
     <RWAI_ConvTopicHabit>un'abitudine, più fatta che detta</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicSecret>un segreto rivelato solo ai più cari</RWAI_ConvTopicSecret>
     <RWAI_ConvTopicFeeling>come si sente ora</RWAI_ConvTopicFeeling>
     <RWAI_ConvTopicGear>indossato o portato</RWAI_ConvTopicGear>
     <RWAI_ConvTopicJob>impegnato in</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>qualcosa lì vicino</RWAI_ConvTopicNearby>
+    <RWAI_ConvTopicKnownOf>cosa sa di {0}</RWAI_ConvTopicKnownOf>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>nelle vicinanze</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>è cresciuto/a come {0}</RWAI_ConvCardGrewUp>
@@ -103,6 +106,9 @@
     <RWAI_Conversations_Recent>Conversazioni recenti</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, con {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, da solo: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KnowsOf>Cosa sa degli altri</RWAI_Conversations_KnowsOf>
+    <RWAI_Conversations_KnowsOfImpression>{0}: {1}</RWAI_Conversations_KnowsOfImpression>
+    <RWAI_Conversations_KnowsOfFact>– {0}</RWAI_Conversations_KnowsOfFact>
     <RWAI_Conversations_KindFightAftermath>dopo una rissa a pugni</RWAI_Conversations_KindFightAftermath>
     <RWAI_Conversations_KindMentalBreak>durante un crollo mentale</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

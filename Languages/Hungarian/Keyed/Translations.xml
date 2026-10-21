@@ -4,6 +4,8 @@
     <RWAI_Conversations_ColonistsTalkInfo>Amikor két telepes mély elbeszélgetést folytat, kedves szavakat vált egymással, megsérti vagy inzultálja a másikat, vagy ott csevegnek, ahol látod őket, a nyelvi modell megírja, amit mondanak. A szavak megjelennek a fejük felett és a közösségi naplóban, és a beszélgetés kimenetele határozza meg a hagyott gondolatokat, valamint azt, hogy az egyikük hűvös magatartást tanúsít-e. Az, hogy tettlegességig fajul-e a dolog, a játék saját dobásán múlik. Amikor a modell nem tud időben válaszolni, a játék a megszokott módon játssza le az interakciót.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Flörtök, lánykérések és szakítások szövegei</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Amikor egy telepes romantikus közeledést tesz, házasságot javasol vagy szakítást kezdeményez, a játék a szokásos esélyek alapján dönt az kimenetelről, a nyelvi modell pedig megírja az ahhoz vezető szavakat; az ezt követő levél tartalmazza azokat. Az a telepes, aki szakítást kezdeményez egy olyan partnerrel, akit nem utál túlságosan, ehelyett megbeszélheti a dolgot, és még egy ideig együtt maradhatnak. Kikapcsolt állapotban ezek az alapjáték szerint működnek.</RWAI_Conversations_VoiceRomancesInfo>
+    <RWAI_Conversations_PairKnowledge>Emlékezzenek rá, mit tudtak meg egymásról</RWAI_Conversations_PairKnowledge>
+    <RWAI_Conversations_PairKnowledgeInfo>Minden beszélgetés után a nyelvi modell feljegyzi, mit tudott meg az egyik telepes a másikról, és hogyan tekintenek most egymásra, a későbbi beszélgetéseik pedig építhetnek erre, így idővel barátság vagy viszály alakulhat ki. A jegyzetek csak a ChatGPT, Claude vagy egy egyedi szerver használatával íródnak; a saját számítógépeden lévő modellel a beszélgetések továbbra is a korábban írt jegyzeteket használják. Ezek a Profil fülön jelennek meg, és soha nem változtatják meg a beszélgetések kimenetelét. Minden beszélgetés pár másodperccel tovább tart.</RWAI_Conversations_PairKnowledgeInfo>
     <RWAI_Conversations_Rate>Milyen gyakran beszélnek</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Perconként hány beszélgetésre kéri fel a modellt, ahhoz képest, amennyit az fel tud dolgozni, miközben emlékeket és műalkotásokat is ír. A low több helyet hagy a többi feladatnak, és kevesebbe kerül a fizetős csomagban; a high többet szólaltat meg a kolónia beszélgetéseiből.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Alacsony</RWAI_Conversations_RateLow>
@@ -76,14 +78,15 @@
     <RWAI_ConvTopicToTell>elmesélnivaló, {0}</RWAI_ConvTopicToTell>
     <RWAI_ConvTopicSharedPlain>közös emlék</RWAI_ConvTopicSharedPlain>
     <RWAI_ConvTopicToTellPlain>elmesélnivaló</RWAI_ConvTopicToTellPlain>
-    <RWAI_ConvTopicFromPast>elmesélnivaló a múltból</RWAI_ConvTopicFromPast>
     <RWAI_ConvTopicWant>egy vágy</RWAI_ConvTopicWant>
-    <RWAI_ConvTopicFear>egy félelem, amit csak közeli embernek mond el</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicFear>egy félelem</RWAI_ConvTopicFear>
     <RWAI_ConvTopicHabit>egy szokás, inkább tett, mint szó</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicSecret>titok, melyet csak a legközelebbiek ismernek</RWAI_ConvTopicSecret>
     <RWAI_ConvTopicFeeling>hogy érzi most magát</RWAI_ConvTopicFeeling>
     <RWAI_ConvTopicGear>rajta vagy nála</RWAI_ConvTopicGear>
     <RWAI_ConvTopicJob>épp ezzel foglalatoskodik</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>valami a közelben</RWAI_ConvTopicNearby>
+    <RWAI_ConvTopicKnownOf>{0} kapcsán ismert:</RWAI_ConvTopicKnownOf>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>a közelben</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>gyerekkora: {0}</RWAI_ConvCardGrewUp>
@@ -103,6 +106,9 @@
     <RWAI_Conversations_Recent>Legutóbbi beszélgetések</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, {1} társaságában: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, egyedül: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KnowsOf>Amit másokról tudnak</RWAI_Conversations_KnowsOf>
+    <RWAI_Conversations_KnowsOfImpression>{0}: {1}</RWAI_Conversations_KnowsOfImpression>
+    <RWAI_Conversations_KnowsOfFact>– {0}</RWAI_Conversations_KnowsOfFact>
     <RWAI_Conversations_KindFightAftermath>ökölharc utáni</RWAI_Conversations_KindFightAftermath>
     <RWAI_Conversations_KindMentalBreak>összeomlás közben</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

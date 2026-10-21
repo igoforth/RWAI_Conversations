@@ -6,6 +6,9 @@
     <!-- A setting's label: whether the mod writes the dialogue (text, not audio) colonists say when one makes a romantic advance, proposes marriage or raises a breakup. -->
     <RWAI_Conversations_VoiceRomances>Words for romances, proposals and breakups</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>When a colonist makes a romantic advance, proposes marriage or raises a breakup, the game decides the outcome at its usual odds and the language model writes the words that lead there; the letter that follows carries them. A colonist who raises a breakup with a partner they do not dislike much may talk it through instead and stay together for a while. Off, these stay as in the base game.</RWAI_Conversations_VoiceRomancesInfo>
+    <!-- A setting's label: whether conversations remember what each colonist learned about the other in earlier talks (the facts the other told and how one sees the other) and let later talks draw on it. -->
+    <RWAI_Conversations_PairKnowledge>Remember what they learn of each other</RWAI_Conversations_PairKnowledge>
+    <RWAI_Conversations_PairKnowledgeInfo>After each talk the language model notes something one colonist learned about the other and how they see each other now, and later talks between them can draw on it, so a friendship or a quarrel builds over time. The notes are written only with ChatGPT, Claude or a custom server; with the model on your own computer, talks still use the notes written before. They show on the Profile tab and never change how a talk ends. Each talk takes a few seconds longer.</RWAI_Conversations_PairKnowledgeInfo>
     <RWAI_Conversations_Rate>How often they talk</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>How many conversations the model is asked for each minute, relative to what it can keep up with while it also writes memories and art. Low leaves more room for the other work and costs less on a paid plan; High voices more of the colony's talk.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Low</RWAI_Conversations_RateLow>
@@ -144,14 +147,14 @@
     <RWAI_ConvTopicSharedPlain>shared</RWAI_ConvTopicSharedPlain>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a story the listener has not heard. -->
     <RWAI_ConvTopicToTellPlain>to tell</RWAI_ConvTopicToTellPlain>
-    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a piece of the colonist's life before the colony, news to the listener. -->
-    <RWAI_ConvTopicFromPast>to tell, from the past</RWAI_ConvTopicFromPast>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: something the colonist wants. -->
     <RWAI_ConvTopicWant>a want</RWAI_ConvTopicWant>
-    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: something the colonist fears, which they tell only to someone close. -->
-    <RWAI_ConvTopicFear>a fear, said only to someone close</RWAI_ConvTopicFear>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: something the colonist fears. -->
+    <RWAI_ConvTopicFear>a fear</RWAI_ConvTopicFear>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a habit, which shows in what the colonist does more than in what they say. -->
     <RWAI_ConvTopicHabit>a habit, done more than said</RWAI_ConvTopicHabit>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: the colonist's secret, which they share only with a partner or close family. -->
+    <RWAI_ConvTopicSecret>something kept from all but the closest</RWAI_ConvTopicSecret>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: how the colonist feels in body or mood right now (hungry, tired, in pain). -->
     <RWAI_ConvTopicFeeling>feeling right now</RWAI_ConvTopicFeeling>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a weapon or piece of clothing the colonist has on them. -->
@@ -160,6 +163,8 @@
     <RWAI_ConvTopicJob>busy with</RWAI_ConvTopicJob>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a thing standing near them. -->
     <RWAI_ConvTopicNearby>something nearby</RWAI_ConvTopicNearby>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a thing the colonist learned earlier about the other colonist in the talk. {0} is that other colonist's name. -->
+    <RWAI_ConvTopicKnownOf>known of {0}</RWAI_ConvTopicKnownOf>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. One thing two colonists already talked about in an earlier conversation: {0} what they talked about (a short phrase), {1} how long ago (3 hours ago). -->
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What a bystander is doing when the game reports nothing: just standing nearby. -->
@@ -198,6 +203,12 @@
     <RWAI_Conversations_RecentWith>{0}, with {1}: {2}</RWAI_Conversations_RecentWith>
     <!-- One moment in the Profile tab's list when the colonist spoke aloud alone: {0} how long ago (3 hours ago), {1} what it was. -->
     <RWAI_Conversations_RecentAlone>{0}, alone: {1}</RWAI_Conversations_RecentAlone>
+    <!-- The heading of a section on a colonist's Profile tab that lists what the colonist knows of other people, from their conversations. -->
+    <RWAI_Conversations_KnowsOf>What they know of others</RWAI_Conversations_KnowsOf>
+    <!-- One person in the Profile tab's list of what the colonist knows of others: {0} the other person's name, {1} how the colonist sees them, in the colonist's words. -->
+    <RWAI_Conversations_KnowsOfImpression>{0}: {1}</RWAI_Conversations_KnowsOfImpression>
+    <!-- One thing the colonist learned about another person, listed under that person's name on the Profile tab: {0} the fact. -->
+    <RWAI_Conversations_KnowsOfFact>  – {0}</RWAI_Conversations_KnowsOfFact>
     <!-- The kind of a conversation in the Profile tab's list: one held right after a fist fight. -->
     <RWAI_Conversations_KindFightAftermath>after a fist fight</RWAI_Conversations_KindFightAftermath>
     <!-- The kind of a moment in the Profile tab's list: something said aloud during a mental break. -->

@@ -13,7 +13,7 @@ public class AIConversationsMod : Mod, ISettingsCardProvider
     // sections), so it needs at least
     // this AICore version; the mods are released together on the Workshop. An older AICore gets a readable error and no
     // patches.
-    public const string MinimumCoreVersion = "0.0.16.0";
+    public const string MinimumCoreVersion = "0.0.17.0";
 
     // Interaction Bubbles draws the log's text in bubbles of its own; with it active, the log keeps vanilla's sentence
     // for an entry the overlay already played.
@@ -63,6 +63,7 @@ public class AIConversationsMod : Mod, ISettingsCardProvider
         }
         TopicCapture.Install(harmony);
         ProfileTabSections.Add(new ConversationProfileSection(Conversations));
+        ProfileTabSections.Add(new KnowledgeProfileSection());
 #if DEVLOG
         ConversationDevActions.Install(Conversations);
 #endif

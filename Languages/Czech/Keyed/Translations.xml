@@ -4,6 +4,8 @@
     <RWAI_Conversations_ColonistsTalkInfo>Když vedou dva kolonisté hluboký rozhovor, vyměňují si vlídná slova, urážejí se nebo si povídají na dohled, jazykový model napíše, co říkají. Slova se zobrazují nad jejich hlavami a v sociálním deníku, a to, jak rozhovor dopadl, určuje myšlenky, které zanechá, a zda se jeden z nich neotočí zády. Zda dojde na pěsti, už závisí na samotné hře. Pokud model nestihne odpovědět včas, hra odehraje interakci jako vždy.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Texty pro románky, žádosti o ruku a rozchody</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Když kolonista učiní romantický návrh, požádá o ruku nebo vyvolá rozchod, hra rozhodne o výsledku podle svých běžných pravděpodobností a jazykový model napíše slova, která k němu vedou; dopis, který následuje, je pak obsahuje. Kolonista, který vyvolá rozchod s partnerem, kterého nemá příliš v nelásce, to s ním místo toho může probrat a zůstat ještě nějakou dobu spolu. Pokud je funkce vypnutá, zůstává vše jako v základní hře.</RWAI_Conversations_VoiceRomancesInfo>
+    <RWAI_Conversations_PairKnowledge>Pamatovat si, co se o sobě dozvědí</RWAI_Conversations_PairKnowledge>
+    <RWAI_Conversations_PairKnowledgeInfo>Po každém rozhovoru si jazykový model poznamená, co se jeden kolonista dozvěděl o druhém a jak se navzájem vidí nyní. Pozdější rozhovory mezi nimi z toho mohou čerpat, takže se postupem času buduje přátelství nebo nevážnost. Poznámky se píší pouze pomocí ChatGPT, Claude nebo vlastního serveru; s modelem na vašem vlastním počítači rozhovory stále používají dříve napsané poznámky. Zobrazují se na kartě Profil a nikdy nemění to, jak rozhovor skončí. Každý rozhovor trvá o několik sekund déle.</RWAI_Conversations_PairKnowledgeInfo>
     <RWAI_Conversations_Rate>Jak často mluví</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Kolik konverzací je model požádán vygenerovat každou minutu vzhledem k tomu, co zvládá současně se zápisem vzpomínek a tvorbou umění. Nízká hodnota ponechává více prostoru pro ostatní úkoly a stojí méně u placeného plánu; Vysoká hodnota ozvučí větší část rozhovorů v koloniích.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Nízké</RWAI_Conversations_RateLow>
@@ -76,14 +78,15 @@
     <RWAI_ConvTopicToTell>k vyprávění, {0}</RWAI_ConvTopicToTell>
     <RWAI_ConvTopicSharedPlain>společně prožité</RWAI_ConvTopicSharedPlain>
     <RWAI_ConvTopicToTellPlain>k vyprávění</RWAI_ConvTopicToTellPlain>
-    <RWAI_ConvTopicFromPast>k vyprávění, z minulosti</RWAI_ConvTopicFromPast>
     <RWAI_ConvTopicWant>přání</RWAI_ConvTopicWant>
-    <RWAI_ConvTopicFear>strach, svěřený jen někomu blízkému</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicFear>obava</RWAI_ConvTopicFear>
     <RWAI_ConvTopicHabit>zvyk, víc dělaný než vyslovený</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicSecret>něco tajeného před všemi kromě těch nejbližších</RWAI_ConvTopicSecret>
     <RWAI_ConvTopicFeeling>jak se teď cítí</RWAI_ConvTopicFeeling>
     <RWAI_ConvTopicGear>na sobě nebo u sebe</RWAI_ConvTopicGear>
     <RWAI_ConvTopicJob>právě zaměstnán</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>něco poblíž</RWAI_ConvTopicNearby>
+    <RWAI_ConvTopicKnownOf>co ví o kolonistovi {0}</RWAI_ConvTopicKnownOf>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>poblíž</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>vyrůstal jako {0}</RWAI_ConvCardGrewUp>
@@ -103,6 +106,9 @@
     <RWAI_Conversations_Recent>Nedávné konverzace</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, s uživatelem {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, o samotě: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KnowsOf>Co vědí o ostatních</RWAI_Conversations_KnowsOf>
+    <RWAI_Conversations_KnowsOfImpression>{0}: {1}</RWAI_Conversations_KnowsOfImpression>
+    <RWAI_Conversations_KnowsOfFact>– {0}</RWAI_Conversations_KnowsOfFact>
     <RWAI_Conversations_KindFightAftermath>Po pěstním souboji</RWAI_Conversations_KindFightAftermath>
     <RWAI_Conversations_KindMentalBreak>byl vysloven během psychického zhroucení</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

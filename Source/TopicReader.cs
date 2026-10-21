@@ -67,14 +67,15 @@ internal static class TopicReader
             ToTell = KeyedText.Frame("RWAI_ConvTopicToTell", e.ToTell),
             SharedPlain = Word("RWAI_ConvTopicSharedPlain", e.SharedPlain),
             ToTellPlain = Word("RWAI_ConvTopicToTellPlain", e.ToTellPlain),
-            FromPast = Word("RWAI_ConvTopicFromPast", e.FromPast),
             Want = Word("RWAI_ConvTopicWant", e.Want),
             Fear = Word("RWAI_ConvTopicFear", e.Fear),
             Habit = Word("RWAI_ConvTopicHabit", e.Habit),
+            Secret = Word("RWAI_ConvTopicSecret", e.Secret),
             Feeling = Word("RWAI_ConvTopicFeeling", e.Feeling),
             Gear = Word("RWAI_ConvTopicGear", e.Gear),
             Job = Word("RWAI_ConvTopicJob", e.Job),
             Nearby = Word("RWAI_ConvTopicNearby", e.Nearby),
+            KnownOf = KeyedText.Frame("RWAI_ConvTopicKnownOf", e.KnownOf),
             ClauseSeparator = SituationReader.Phrases.ClauseSeparator,
         };
         // the active language's words, and English's, which a topic resolved from untranslated rules may still hold
@@ -116,11 +117,20 @@ internal static class TopicReader
         return relations.Exists(r => r.familyByBloodRelation) ? TopicTie.Kin : TopicTie.None;
     }
 
-    // The speaker's plan for one listener: count items under seed.
-    public static TopicPlan Plan(int speaker, Pawn pawn, Pawn listener, int count, SpeakerFacts facts, LedgerSession session, long tick, int seed)
+    // How close the pawn is to the one it speaks to (TopicWeights.Closeness): its opinion, raised by a tie.
+    public static double Closeness(Pawn pawn, Pawn listener) => TopicWeights.Closeness(pawn.relations?.OpinionOf(listener) ?? 0, Tie(pawn, listener));
+
+    // How close the pawn is to the least close of an audience (itself left out); with no one else, a stranger's 0.
+    public static double LeastClose(Pawn pawn, IEnumerable<Pawn> audience) =>
+        TopicWeights.LeastClose(audience.Where(other => other != pawn).Select(other => Closeness(pawn, other)));
+
+    // The speaker's plan for one listener: count items under seed. In a group everyone present hears what it brings up,
+    // so how willing it is goes by the least close of the audience rather than by the listener alone.
+    public static TopicPlan Plan(int speaker, Pawn pawn, Pawn listener, int count, SpeakerFacts facts, LedgerSession session, long tick, int seed,
+        IEnumerable<Pawn>? audience = null)
     {
         var records = count > 0 && AICoreMod.Profiles is { } profiles ? profiles.PromptRecords(pawn.thingIDNumber) : new PawnRecords(null, null, null, null);
-        var closeness = TopicWeights.Closeness(pawn.relations?.OpinionOf(listener) ?? 0, Tie(pawn, listener));
+        var closeness = audience is null ? Closeness(pawn, listener) : LeastClose(pawn, audience);
         return new TopicPlan(speaker, pawn.thingIDNumber, listener.thingIDNumber, records,
             count > 0 ? Situation(pawn, facts) : [], count > 0 ? SawSeq(session, pawn, listener, tick) : null, closeness, count, seed);
     }
@@ -205,14 +215,17 @@ internal static class TopicReader
     public static string Ago(long ticks) => "TimeAgo".Translate(((int)Math.Clamp(ticks, 0, int.MaxValue)).ToStringTicksToPeriodVague()).Resolve();
 
     // On a worker: each speaker's pool from its plan and its scored events, weighed for its listener and the def, and
-    // drawn; an item one speaker drew is not drawn again for the other. The offers go on the wire in speaker order.
-    public static List<(int Speaker, TopicItem Item)> Draw(LedgerSession session, IReadOnlyList<TopicPlan> plans, string def, long tick, TopicLedger told, TopicPhrases labels)
+    // drawn; an item one speaker drew is not drawn again for the other. Facts are each speaker's pair-knowledge items
+    // (PairKnowledge), weighed with the rest. The offers go on the wire in speaker order.
+    public static List<(int Speaker, TopicItem Item)> Draw(LedgerSession session, IReadOnlyList<TopicPlan> plans, string def, long tick, TopicLedger told, TopicPhrases labels,
+        IReadOnlyDictionary<int, IReadOnlyList<TopicItem>>? facts = null)
     {
         var drawn = new List<(int Speaker, TopicItem Item)>();
         var taken = new HashSet<string>(StringComparer.Ordinal);
         foreach (var plan in plans.Where(p => p.Count > 0).OrderBy(p => p.Speaker))
         {
-            var pool = TopicPool.Build(Memories(session, plan, tick), Profile(session, plan), Situation(session, plan, tick), labels);
+            IEnumerable<TopicItem> pool = TopicPool.Build(Memories(session, plan, tick), Profile(session, plan), Situation(session, plan, tick), labels);
+            if (facts is not null && facts.TryGetValue(plan.Speaker, out var known)) pool = pool.Concat(known);
             var weighted = pool.Select(item => (item, item.Base
                 * TopicWeights.Willing(item.Openness, plan.Closeness)
                 * TopicWeights.Fit(def, item, plan.Speaker == 0)
@@ -238,7 +251,7 @@ internal static class TopicReader
             var reason = reasons && memory.Salience.Reason is { Length: > 0 } r ? GameNames.Render(r) : null;
             var age = Math.Max(0, tick - stored.Tick);
             yield return new TopicMemory(stored.Seq, what, reason, memory.Salience.Score, memory.Salience.Decay, memory.Weight,
-                age / (double)DecayPolicy.TicksPerDay, Ago(age), stored.Pawns.Any(p => p.Pawn == plan.Listener));
+                age / (double)DecayPolicy.TicksPerDay, Ago(age), stored.Pawns.Any(p => p.Pawn == plan.Listener), memory.Salience.Openness);
         }
     }
 
@@ -250,12 +263,14 @@ internal static class TopicReader
         var shared = seqs.Count == 0
             ? []
             : session.Query.EventsBySeq(seqs).Where(e => e.Pawns.Any(p => p.Pawn == plan.Listener)).Select(e => e.Seq).ToHashSet();
-        return new TopicProfile(
-            records.Origin?.Text,
-            [.. entries.Select(e => new TopicSagaEntry(e.Tick, e.Text, e.EventSeq is { } seq && shared.Contains(seq)))],
-            records.Persona?.Wants,
-            records.Persona?.Fears,
-            records.Persona?.Habit);
+        // an entry is as open as the pawn judged its event
+        List<TopicSagaEntry> saga = [];
+        foreach (var e in entries)
+        {
+            var openness = e.EventSeq is { } scored ? session.Query.LatestSalience(plan.Pawn, scored)?.Openness : null;
+            saga.Add(new TopicSagaEntry(e.Tick, e.Text, e.EventSeq is { } seq && shared.Contains(seq), openness));
+        }
+        return TopicProfile.For(saga, records.Persona, plan.Closeness);
     }
 
     private static IEnumerable<TopicSituation> Situation(LedgerSession session, TopicPlan plan, long tick)

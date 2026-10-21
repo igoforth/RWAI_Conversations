@@ -302,14 +302,16 @@ internal static class SituationReader
     // A keyed frame filled in: the active language's when it takes the English one's placeholders, else the English.
     public static string Frame(string key, string english, params object[] args) => TextFrame.Format(KeyedText.Frame(key, english), args);
 
-    // The card a conversation voices the pawn with: its voice card (the persona's three words and the origin's first
-    // sentence) when it has a profile, else the thin card (and the pawn is offered to the profile backlog as dealt
-    // with). What the pawn might talk about is drawn apart (TopicReader).
-    public static string Card(Pawn pawn)
+    // The card a conversation voices the pawn with: its voice card (the persona's three words and as much of the origin
+    // as it would tell its audience, by the least close of them: the other speaker of a dyad, everyone present in a
+    // group; with no one to answer, only what it would tell anyone; a group's origin held to maxOrigin) when it has a
+    // profile, else the thin card (and the pawn is offered to the profile backlog as dealt with). What the pawn might
+    // talk about is drawn apart (TopicReader).
+    public static string Card(Pawn pawn, IEnumerable<Pawn> audience, int maxOrigin = ProfileLimits.MaxOrigin)
     {
         if (AICoreMod.Profiles is { } profiles)
         {
-            if (profiles.VoiceCard(pawn.thingIDNumber) is { } card) return card;
+            if (profiles.VoiceCard(pawn.thingIDNumber, TopicReader.LeastClose(pawn, audience), maxOrigin) is { } card) return card;
             if (ProfileService.Eligible(pawn)) profiles.Offer(pawn, ProfileTrigger.Dealt);
         }
         return ThinCard(pawn);

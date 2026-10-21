@@ -4,6 +4,8 @@
     <RWAI_Conversations_ColonistsTalkInfo>Når to nybyggere har en dyb samtale, udveksler venlige ord, fornærmer eller sviner hinanden til, eller snakker, hvor du kan se dem, skriver sprogmodellen, hvad de siger. Ordene vises over deres hoveder og i den sociale log, og hvordan samtalen gik, afgør de tanker, den efterlader, samt om en af dem vender den kolde skulder til. Om det ender i slagsmål, er spillets eget kast. Når modellen ikke kan svare i tide, afspiller spillet interaktionen, som det altid gør.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Ord til romantik, frierier og brud</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Når en kolonisatør gør tilnærmelser, frier eller foreslår et brud, afgør spillet resultatet med de sædvanlige odds, og sprogmodellen skriver de ord, der fører dertil; det efterfølgende brev indeholder dem. En kolonisatør, der foreslår et brud med en partner, de ikke bryder sig overvældende lidt om, kan i stedet snakke om det og blive sammen i et stykke tid. Slået fra forbliver disse som i grundspillet.</RWAI_Conversations_VoiceRomancesInfo>
+    <RWAI_Conversations_PairKnowledge>Husk hvad de lærer om hinanden</RWAI_Conversations_PairKnowledge>
+    <RWAI_Conversations_PairKnowledgeInfo>Efter hver samtale noterer sprogmodellen noget, som den ene koloniarbejder lærte om den anden, og hvordan de ser hinanden nu, og senere samtaler mellem dem kan bygge videre på det, så et venskab eller et skænderi opbygges over tid. Noterne skrives kun med ChatGPT, Claude eller en brugerdefineret server; med modellen på din egen computer bruger samtaler stadig de noter, der er skrevet tidligere. De vises på fanen Profil og ændrer aldrig, hvordan en samtale slutter. Hver samtale tager et par sekunder længere.</RWAI_Conversations_PairKnowledgeInfo>
     <RWAI_Conversations_Rate>Hvor ofte de taler</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Hvor mange samtaler modellen bliver bedt om i minuttet, i forhold til hvad den kan følge med til, mens den også skriver minder og kunst. Lav giver mere plads til det andet arbejde og koster mindre på en betalt abonnement; Høj udtrykker mere af koloniens snak.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Lav</RWAI_Conversations_RateLow>
@@ -76,14 +78,15 @@
     <RWAI_ConvTopicToTell>at fortælle, {0}</RWAI_ConvTopicToTell>
     <RWAI_ConvTopicSharedPlain>fælles minde</RWAI_ConvTopicSharedPlain>
     <RWAI_ConvTopicToTellPlain>at fortælle</RWAI_ConvTopicToTellPlain>
-    <RWAI_ConvTopicFromPast>at fortælle, fra fortiden</RWAI_ConvTopicFromPast>
     <RWAI_ConvTopicWant>et ønske</RWAI_ConvTopicWant>
-    <RWAI_ConvTopicFear>en frygt, kun betroet til nogen nær</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicFear>en frygt</RWAI_ConvTopicFear>
     <RWAI_ConvTopicHabit>en vane, mere gjort end sagt</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicSecret>noget der holdes skjult for alle undtagen de nærmeste</RWAI_ConvTopicSecret>
     <RWAI_ConvTopicFeeling>lige nu føles det</RWAI_ConvTopicFeeling>
     <RWAI_ConvTopicGear>båret eller medbragt</RWAI_ConvTopicGear>
     <RWAI_ConvTopicJob>i gang med</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>noget i nærheden</RWAI_ConvTopicNearby>
+    <RWAI_ConvTopicKnownOf>viden om {0}</RWAI_ConvTopicKnownOf>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>i nærheden</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>voksede op som {0}</RWAI_ConvCardGrewUp>
@@ -103,6 +106,9 @@
     <RWAI_Conversations_Recent>Seneste samtaler</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, med {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, alene: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KnowsOf>Hvad de ved om andre</RWAI_Conversations_KnowsOf>
+    <RWAI_Conversations_KnowsOfImpression>{0}: {1}</RWAI_Conversations_KnowsOfImpression>
+    <RWAI_Conversations_KnowsOfFact>– {0}</RWAI_Conversations_KnowsOfFact>
     <RWAI_Conversations_KindFightAftermath>efter en nævekamp</RWAI_Conversations_KindFightAftermath>
     <RWAI_Conversations_KindMentalBreak>under et mentalt sammenbrud</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

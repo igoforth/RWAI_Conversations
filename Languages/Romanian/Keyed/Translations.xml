@@ -4,6 +4,8 @@
     <RWAI_Conversations_ColonistsTalkInfo>Când doi coloniști au o discuție profundă, își spun cuvinte amabile, se jignesc sau se insultă, ori pur și simplu chatuiesc unde îi poți vedea, modelul de limbaj scrie ceea ce își spun. Cuvintele apar deasupra capetelor lor și în jurnalul social, iar modul în care a decurs conversația determină gândurile rămase și dacă vreunul dintre ei îi întoarce celuilalt spatele. Dacă se ajunge la bătaie sau nu, rămâne la latitudinea jocului. Când modelul nu poate răspunde la timp, jocul desfășoară interacțiunea așa cum o face de obicei.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Cuvinte pentru relații romantice, cereri în căsătorie și despărțiri</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Când un colonist face o avansare romantică, cere în căsătorie sau aduce în discuție o despărțire, jocul decide rezultatul cu șansele sale obișnuite, iar modelul lingvistic scrie cuvintele care duc acolo; scrisoarea care urmează le conține. Un colonist care aduce în discuție o despărțire cu un partener pe care nu îl displace prea mult poate să discute problema în schimb și să rămână împreună pentru o vreme. Dacă este dezactivată, acestea rămân ca în jocul de bază.</RWAI_Conversations_VoiceRomancesInfo>
+    <RWAI_Conversations_PairKnowledge>Reține ce află unul despre celălalt</RWAI_Conversations_PairKnowledge>
+    <RWAI_Conversations_PairKnowledgeInfo>După fiecare conversație, modelul lingvistic notează ceva ce un colonist a aflat despre celălalt și modul în care se văd acum, iar conversațiile ulterioare dintre ei se pot baza pe aceste informații, construind în timp o prietenie sau o ceartă. Notele sunt scrise doar cu ChatGPT, Claude sau un server personalizat; cu modelul de pe propriul computer, conversațiile folosesc în continuare notele scrise anterior. Acestea apar în fila Profil și nu schimbă niciodată modul în care se încheie o conversație. Fiecare conversație durează cu câteva secunde mai mult.</RWAI_Conversations_PairKnowledgeInfo>
     <RWAI_Conversations_Rate>Cât de des vorbesc</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Câte conversații i se cer modelului în fiecare minut, raportat la ceea ce poate gestiona în timp ce scrie și amintiri și artă. Scăzut lasă mai mult loc pentru celelalte sarcini și costă mai puțin pe un plan plătit; Ridicat exprimă mai mult din discuțiile coloniei.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Scăzut</RWAI_Conversations_RateLow>
@@ -76,14 +78,15 @@
     <RWAI_ConvTopicToTell>de povestit, {0}</RWAI_ConvTopicToTell>
     <RWAI_ConvTopicSharedPlain>trăit împreună</RWAI_ConvTopicSharedPlain>
     <RWAI_ConvTopicToTellPlain>de povestit</RWAI_ConvTopicToTellPlain>
-    <RWAI_ConvTopicFromPast>de povestit, din trecut</RWAI_ConvTopicFromPast>
     <RWAI_ConvTopicWant>o dorință</RWAI_ConvTopicWant>
-    <RWAI_ConvTopicFear>o teamă, mărturisită doar cuiva apropiat</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicFear>o frică</RWAI_ConvTopicFear>
     <RWAI_ConvTopicHabit>un obicei, mai mult făcut decât spus</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicSecret>ceva tăinuit față de toți, cu excepția celor mai apropiați</RWAI_ConvTopicSecret>
     <RWAI_ConvTopicFeeling>cum se simte acum</RWAI_ConvTopicFeeling>
     <RWAI_ConvTopicGear>purtat sau la el</RWAI_ConvTopicGear>
     <RWAI_ConvTopicJob>ocupat cu</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>ceva în apropiere</RWAI_ConvTopicNearby>
+    <RWAI_ConvTopicKnownOf>știut despre {0}</RWAI_ConvTopicKnownOf>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>în apropiere</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>a crescut ca {0}</RWAI_ConvCardGrewUp>
@@ -103,6 +106,9 @@
     <RWAI_Conversations_Recent>Conversații recente</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, cu {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, singur: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KnowsOf>Ce știe despre alții</RWAI_Conversations_KnowsOf>
+    <RWAI_Conversations_KnowsOfImpression>{0}: {1}</RWAI_Conversations_KnowsOfImpression>
+    <RWAI_Conversations_KnowsOfFact>– {0}</RWAI_Conversations_KnowsOfFact>
     <RWAI_Conversations_KindFightAftermath>după o luptă cu pumnii</RWAI_Conversations_KindFightAftermath>
     <RWAI_Conversations_KindMentalBreak>în timpul unei căderi psihice</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

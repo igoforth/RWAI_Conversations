@@ -4,6 +4,8 @@
     <RWAI_Conversations_ColonistsTalkInfo>Lorsque deux colonistes ont une conversation profonde, s'échangent des mots gentils, se snobent, s'insultent ou discutent sous vos yeux, le modèle de langage rédige ce qu'ils se disent. Les mots apparaissent au-dessus de leur tête et dans le journal social, et la tournure de la discussion détermine les pensées qui en découlent et si l'un d'eux finit par faire la sourde oreille. L'escalade vers une bagarre dépend uniquement du jeu. Lorsque le modèle ne peut pas répondre à temps, le jeu gère l'interaction comme il le fait toujours.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Textes pour les romances, demandes en mariage et ruptures</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Lorsqu'un colon fait une avance romantique, demande en mariage ou évoque une rupture, le jeu décide de l'issue selon ses probabilités habituelles et le modèle linguistique rédige les mots qui y mènent ; la lettre qui suit les retranscrit. Un colon qui évoque une rupture avec un partenaire qu'il ne déteste pas trop peut plutôt en discuter et rester ensemble pendant un certain temps. Si désactivé, ces événements se déroulent comme dans le jeu de base.</RWAI_Conversations_VoiceRomancesInfo>
+    <RWAI_Conversations_PairKnowledge>Se souvenir de ce qu'ils apprennent l'un sur l'autre</RWAI_Conversations_PairKnowledge>
+    <RWAI_Conversations_PairKnowledgeInfo>Après chaque conversation, le modèle linguistique note ce qu'un colon a appris sur l'autre et la façon dont ils se voient désormais. Les conversations ultérieures entre eux peuvent s'en inspirer, de sorte qu'une amitié ou une querelle se développe au fil du temps. Les notes sont rédigées uniquement avec ChatGPT, Claude ou un serveur personnalisé ; avec le modèle présent sur votre propre ordinateur, les conversations utilisent toujours les notes rédigées auparavant. Elles apparaissent dans l'onglet Profil et ne modifient jamais la façon dont une conversation se termine. Chaque conversation prend quelques secondes de plus.</RWAI_Conversations_PairKnowledgeInfo>
     <RWAI_Conversations_Rate>Fréquence à laquelle ils parlent</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Nombre de conversations demandées au modèle par minute, par rapport à ce qu'il peut gérer tout en rédigeant des souvenirs et des œuvres d'art. Une valeur Basse laisse plus de place aux autres tâches et coûte moins cher avec un forfait payant ; une valeur Élevée exprime davantage de discussions de la colonie.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Faible</RWAI_Conversations_RateLow>
@@ -76,14 +78,15 @@
     <RWAI_ConvTopicToTell>à raconter, {0}</RWAI_ConvTopicToTell>
     <RWAI_ConvTopicSharedPlain>vécu ensemble</RWAI_ConvTopicSharedPlain>
     <RWAI_ConvTopicToTellPlain>à raconter</RWAI_ConvTopicToTellPlain>
-    <RWAI_ConvTopicFromPast>à raconter, du passé</RWAI_ConvTopicFromPast>
     <RWAI_ConvTopicWant>un désir</RWAI_ConvTopicWant>
-    <RWAI_ConvTopicFear>une peur, confiée seulement à un proche</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicFear>une peur</RWAI_ConvTopicFear>
     <RWAI_ConvTopicHabit>une habitude, plus faite que dite</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicSecret>un secret gardé pour les plus proches uniquement</RWAI_ConvTopicSecret>
     <RWAI_ConvTopicFeeling>ressenti du moment</RWAI_ConvTopicFeeling>
     <RWAI_ConvTopicGear>porté ou tenu</RWAI_ConvTopicGear>
     <RWAI_ConvTopicJob>occupé à</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>quelque chose à proximité</RWAI_ConvTopicNearby>
+    <RWAI_ConvTopicKnownOf>ce qu'on sait sur {0}</RWAI_ConvTopicKnownOf>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>à proximité</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>a grandi en tant que {0}</RWAI_ConvCardGrewUp>
@@ -103,6 +106,9 @@
     <RWAI_Conversations_Recent>Conversations récentes</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, avec {1} : {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, en solo : {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KnowsOf>Ce qu'ils savent des autres</RWAI_Conversations_KnowsOf>
+    <RWAI_Conversations_KnowsOfImpression>{0} : {1}</RWAI_Conversations_KnowsOfImpression>
+    <RWAI_Conversations_KnowsOfFact>– {0}</RWAI_Conversations_KnowsOfFact>
     <RWAI_Conversations_KindFightAftermath>après une bagarre</RWAI_Conversations_KindFightAftermath>
     <RWAI_Conversations_KindMentalBreak>pendant une crise mentale</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

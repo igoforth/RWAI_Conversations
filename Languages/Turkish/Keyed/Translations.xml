@@ -4,6 +4,8 @@
     <RWAI_Conversations_ColonistsTalkInfo>İki koloni sakini derin bir sohbet ettiğinde, güzel sözler söylediğinde, birbirini küçümsediğinde veya hakaret ettiğinde ya da görebileceğiniz bir yerde sohbet ettiğinde, dil modeli ne söylediklerini yazar. Sözler başlarının üzerinde ve sosyal günlükte görünür ve konuşmanın gidişatı, bıraktığı düşünceleri ve birinin soğuk davranıp davranmayacağını belirler. İşin kavgaya varıp varmayacağı ise oyunun kendi zarına bağlıdır. Model zamanında yanıt veremediğinde, oyun etkileşimi her zamanki gibi oynatır.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Romantik teklifler, evlilik teklifleri ve ayrılıklar için diyaloglar</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Bir koloni sakini romantik bir hamlede bulunduğunda, evlilik teklif ettiğinde veya ayrılık konusunu açtığında, oyun sonuca kendi alışılagelmiş oranlarıyla karar verir ve dil modeli bu sonuca götüren kelimeleri yazar; ardından gelen mektup da bunları taşır. Çok fazla nefret etmediği bir partnerine ayrılma teklifinde bulunan bir koloni sakini, bunun yerine durum üzerine konuşabilir ve bir süre daha birlikte kalabilirler. Kapalı olduğunda, bunlar ana oyundaki gibi kalır.</RWAI_Conversations_VoiceRomancesInfo>
+    <RWAI_Conversations_PairKnowledge>Birbirleri hakkında öğrendiklerini hatırla</RWAI_Conversations_PairKnowledge>
+    <RWAI_Conversations_PairKnowledgeInfo>Her konuşmadan sonra dil modeli, bir koloni sakininin diğeri hakkında öğrendiği bir şeyi ve birbirlerini şu anda nasıl gördüklerini not eder; daha sonraki konuşmalar bundan faydalanabilir, böylece zamanla bir dostluk veya tartışma gelişir. Notlar yalnızca ChatGPT, Claude veya özel bir sunucu ile yazılır; kendi bilgisayarınızdaki modelle yapılan konuşmalar daha önce yazılmış notları kullanmaya devam eder. Bunlar Profil sekmesinde görünür ve bir konuşmanın nasıl biteceğini asla değiştirmez. Her konuşma birkaç saniye daha uzun sürer.</RWAI_Conversations_PairKnowledgeInfo>
     <RWAI_Conversations_Rate>Ne sıklıkla konuştukları</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Modelin anıları yazarken ve sanat üretirken aynı zamanda ayak uydurabileceği hıza kıyasla, her dakika kaç konuşma için istek alacağı. Düşük ayar, diğer işlere daha fazla alan bırakır ve ücretli planlarda daha az maliyet çıkarır; Yüksek ayar ise koloninin konuşmalarını daha fazla seslendirir.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Düşük</RWAI_Conversations_RateLow>
@@ -76,14 +78,15 @@
     <RWAI_ConvTopicToTell>anlatılacak, {0}</RWAI_ConvTopicToTell>
     <RWAI_ConvTopicSharedPlain>birlikte yaşanan</RWAI_ConvTopicSharedPlain>
     <RWAI_ConvTopicToTellPlain>anlatılacak</RWAI_ConvTopicToTellPlain>
-    <RWAI_ConvTopicFromPast>anlatılacak, geçmişten</RWAI_ConvTopicFromPast>
     <RWAI_ConvTopicWant>bir istek</RWAI_ConvTopicWant>
-    <RWAI_ConvTopicFear>yalnızca yakın birine açılan bir korku</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicFear>korkulan bir şey</RWAI_ConvTopicFear>
     <RWAI_ConvTopicHabit>sözden çok davranışta görülen bir alışkanlık</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicSecret>yalnızca en yakınlarından saklanan bir sır</RWAI_ConvTopicSecret>
     <RWAI_ConvTopicFeeling>şu anki hâli</RWAI_ConvTopicFeeling>
     <RWAI_ConvTopicGear>üstünde ya da yanında</RWAI_ConvTopicGear>
     <RWAI_ConvTopicJob>şununla meşgul</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>yakında bir şey</RWAI_ConvTopicNearby>
+    <RWAI_ConvTopicKnownOf>{0} hakkında bilinenler</RWAI_ConvTopicKnownOf>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>yakınlarda</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>{0} olarak büyüdü</RWAI_ConvCardGrewUp>
@@ -103,6 +106,9 @@
     <RWAI_Conversations_Recent>Son konuşmalar</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, {1} ile: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, yalnızken: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KnowsOf>Başkaları hakkında bildikleri</RWAI_Conversations_KnowsOf>
+    <RWAI_Conversations_KnowsOfImpression>{0}: {1}</RWAI_Conversations_KnowsOfImpression>
+    <RWAI_Conversations_KnowsOfFact>– {0}</RWAI_Conversations_KnowsOfFact>
     <RWAI_Conversations_KindFightAftermath>yumruk kavgasından sonra</RWAI_Conversations_KindFightAftermath>
     <RWAI_Conversations_KindMentalBreak>zihinsel çöküş sırasında</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

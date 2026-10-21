@@ -4,6 +4,8 @@
     <RWAI_Conversations_ColonistsTalkInfo>Wanneer twee kolonisten een diep gesprek voeren, vriendelijke woorden uitwisselen, elkaar beledigen of kleineren, of praten waar je het kunt zien, schrijft het taalmodel wat ze zeggen. De woorden verschijnen boven hun hoofd en in het sociale logboek, en het verloop van het gesprek bepaalt de gedachten die het achterlaat en of een van hen de ander de koude schouder toekeert. Of het tot een opstootje komt, is de eigen worp van het spel. Wanneer het model niet op tijd kan antwoorden, verloopt de interactie zoals het spel dat normaal doet.</RWAI_Conversations_ColonistsTalkInfo>
     <RWAI_Conversations_VoiceRomances>Woorden voor romances, huwelijksaanzoeken en breuken</RWAI_Conversations_VoiceRomances>
     <RWAI_Conversations_VoiceRomancesInfo>Wanneer een kolonist romantische toenadering zoekt, een huwelijksaanzoek doet of een relatiebreuk voorstelt, bepaalt het spel de uitkomst volgens de gebruikelijke kansen en schrijft het taalmodel de woorden die daartoe leiden; de brief die volgt bevat deze woorden. Een kolonist die een relatiebreuk voorstelt met een partner waaraan deze geen grote hekel heeft, kan het in plaats daarvan uitpraten en nog een tijdje bij elkaar blijven. Uitgeschakeld blijven deze zoals in het basisspel.</RWAI_Conversations_VoiceRomancesInfo>
+    <RWAI_Conversations_PairKnowledge>Unthoud wat ze over elkaar leren</RWAI_Conversations_PairKnowledge>
+    <RWAI_Conversations_PairKnowledgeInfo>Na elk gesprek noteert het taalmodel iets wat de ene kolonist over de andere heeft geleerd en hoe ze elkaar nu zien, en latere gesprekken tussen hen kunnen hierop voortbouwen, zodat er in de loop van de tijd een vriendschap of ruzie ontstaat. De notities worden alleen geschreven met ChatGPT, Claude of een aangepaste server; met het model op je eigen computer gebruiken gesprekken nog steeds de eerder geschreven notities. Ze worden weergegeven op het tabblad Profiel en veranderen nooit hoe een gesprek eindigt. Elk gesprek duurt een paar seconden langer.</RWAI_Conversations_PairKnowledgeInfo>
     <RWAI_Conversations_Rate>Hoe vaak ze praten</RWAI_Conversations_Rate>
     <RWAI_Conversations_RateInfo>Hoeveel gesprekken er per minuut aan het model worden gevraagd, gerelateerd aan wat het kan bijhouden terwijl het ook herinneringen en kunst schrijft. Laag laat meer ruimte over voor het andere werk en kost minder bij een betaald abonnement; Hoog spreekt meer van de gesprekken van de kolonie uit.</RWAI_Conversations_RateInfo>
     <RWAI_Conversations_RateLow>Laag</RWAI_Conversations_RateLow>
@@ -76,14 +78,15 @@
     <RWAI_ConvTopicToTell>te vertellen, {0}</RWAI_ConvTopicToTell>
     <RWAI_ConvTopicSharedPlain>samen beleefd</RWAI_ConvTopicSharedPlain>
     <RWAI_ConvTopicToTellPlain>te vertellen</RWAI_ConvTopicToTellPlain>
-    <RWAI_ConvTopicFromPast>te vertellen, uit het verleden</RWAI_ConvTopicFromPast>
     <RWAI_ConvTopicWant>een wens</RWAI_ConvTopicWant>
-    <RWAI_ConvTopicFear>een angst, alleen aan naasten verteld</RWAI_ConvTopicFear>
+    <RWAI_ConvTopicFear>een angst</RWAI_ConvTopicFear>
     <RWAI_ConvTopicHabit>een gewoonte, meer gedaan dan gezegd</RWAI_ConvTopicHabit>
+    <RWAI_ConvTopicSecret>iets wat voor iedereen behalve de naasten geheim blijft</RWAI_ConvTopicSecret>
     <RWAI_ConvTopicFeeling>gevoel op dit moment</RWAI_ConvTopicFeeling>
     <RWAI_ConvTopicGear>gedragen of bij zich</RWAI_ConvTopicGear>
     <RWAI_ConvTopicJob>bezig met</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>iets in de buurt</RWAI_ConvTopicNearby>
+    <RWAI_ConvTopicKnownOf>bekend over {0}</RWAI_ConvTopicKnownOf>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>in de buurt</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>groeide op als {0}</RWAI_ConvCardGrewUp>
@@ -103,6 +106,9 @@
     <RWAI_Conversations_Recent>Recente gesprekken</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, met {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, alleen: {1}</RWAI_Conversations_RecentAlone>
+    <RWAI_Conversations_KnowsOf>Wat zij weten over anderen</RWAI_Conversations_KnowsOf>
+    <RWAI_Conversations_KnowsOfImpression>{0}: {1}</RWAI_Conversations_KnowsOfImpression>
+    <RWAI_Conversations_KnowsOfFact>– {0}</RWAI_Conversations_KnowsOfFact>
     <RWAI_Conversations_KindFightAftermath>na een vuastgevecht</RWAI_Conversations_KindFightAftermath>
     <RWAI_Conversations_KindMentalBreak>tijdens een mentale inzinking</RWAI_Conversations_KindMentalBreak>
 </LanguageData>

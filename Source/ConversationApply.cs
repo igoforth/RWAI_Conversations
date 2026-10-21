@@ -103,6 +103,7 @@ internal static class ConversationApply
         var severity = ConversationSeverity.Of(ConversationSeverity.Base(conversation.Spec, outcome), escalation, storedSides);
         var seq = AICoreMod.Events?.Record(new EventEnvelope(tick, severity, payload, pawns), conversation.Key) ?? 0;
         service.Topics.Add(payload);
+        PairKnowledge.Apply(conversation, result.Knows, seq, tick);
 
         if (conversation.Entry is { } log)
         {
