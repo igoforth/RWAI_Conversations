@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} megkéri {1} kezét.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} felveti a párkapcsolat felbontását {1} felé.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, a fegyőr, arról beszélget {1} fogollyal, hogy csatlakozzon a kolóniához.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} beszélgetést kezdeményez a következő társasággal: {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} és {1} feltápászkodik az ökölharcuk után.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} {1} felett áll, aki a harcuk után a földre került.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} áll {1} felett, aki holtan fekszik a harcuk után.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Kikapcsolva: nem tudott elindulni egy másik mod mellett</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>szövegek a románcokhoz, lánykérésekhez és szakításokhoz</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>verekedések, mentális összeomlások és toborzási beszélgetések utáni szavak</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>beszélgetések néhány összegyűlt telepes között</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Legutóbbi beszélgetések</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, {1} társaságában: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, egyedül: {1}</RWAI_Conversations_RecentAlone>

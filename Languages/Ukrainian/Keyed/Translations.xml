@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} пропонує {1} одружитися.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} порушує питання про припинення стосунків із {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, наглядач, розмовляє з в'язнем на ім'я {1} про приєднання до поселення.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} зав'язує розмову з {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} та {1} підводяться на ноги після бійки на кулаках.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} стоїть над {1}, який лежить без тями після їхньої бійки.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} стоїть над {1}, який лежить мертвим після їхньої бійки.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Вимкнено: не вдалося запустити разом з іншим модом</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>слова для романів, пропозицій і розривів стосунків</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>слова після бійок, нервових зривів та розмов під час вербування</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>розмови між кількома зібраними поселенцями</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Останні розмови</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, з {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, наодинці: {1}</RWAI_Conversations_RecentAlone>

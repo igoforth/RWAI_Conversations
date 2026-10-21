@@ -88,6 +88,7 @@
         <Compile Include="ConversationProfileSection.cs" />
         <Compile Include="ConversationSettings.cs" />
         <Compile Include="Conversations.cs" />
+        <Compile Include="GroupTalk.cs" />
         <Compile Include="HoldPatches.cs" />
         <Compile Include="Outcomes.cs" />
         <Compile Include="SituationPatches.cs" />

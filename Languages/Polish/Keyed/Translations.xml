@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} oświadcza się {1}.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} porusza temat zakończenia związku z {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, strażnik, rozmawia z więźniem {1} o dołączeniu do koloni.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} rozpoczyna luźną rozmowę z {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} i {1} podnoszą się z ziemi po walce na pięści.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} stoi nad postacią {1}, która leży bez sił po ich walce.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} stoi nad postacią {1}, która leży martwa po ich walce.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Wyłączone: nie mogło się uruchomić obok innego moda</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>kwestie dotyczące romansów, oświadczyn i rozstań</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>słowa po walkach, załamaniach psychicznych i rozmowach rekrutacyjnych</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>rozmowy w grupie kilku zebranych koloniastów</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Ostatnie rozmowy</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, rozmawiano z {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, na głos: {1}</RWAI_Conversations_RecentAlone>

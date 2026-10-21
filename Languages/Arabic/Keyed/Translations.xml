@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>يطلب {0} من {1} الزواج.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>يقترح {0} إنهاء العلاقة مع {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}، وهو حارس، يتحدث مع السجين {1} حول الانضمام إلى المستعمرة.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>يبدأ {0} محادثة مع {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>نهض {0} و{1} بعد عراكهما بالأيدي.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>يقف {0} فوق {1}، الذي سقط أرضًا بعد شجارهما.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>يقف {0} فوق {1}، الذي يرقد ميتًا بعد شجارهما.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>متوقف: تعذّر تشغيله مع تعديل آخر</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>كلمات الرومانسية، واقتراحات الزواج، وإنهاء العلاقات</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>الكلمات بعد العراك، والانهيارات الذهنية، ومحادثات التجنيد</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>محادثات بين بضعة مستوطنين مجتمعين</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>المحادثات الأخيرة</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}، مع {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>منذ {0}، بمفرده: {1}</RWAI_Conversations_RecentAlone>

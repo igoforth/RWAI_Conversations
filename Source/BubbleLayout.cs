@@ -57,16 +57,19 @@ internal static class BubbleLayout
     }
 
     // Each box placed over its speaker's head in the order given (the most important first): centred over the head
-    // and lifted clear of it, kept Margin inside the screen, and moved up past any box already placed that it would
-    // overlap, or down below them when that would leave the screen; when neither fits it stays where it sat.
+    // and lifted clear of it, kept Margin inside the screen. A box that would overlap one already placed first slides
+    // sideways, the shorter way, as far as its tail can still reach down to its own head, which keeps pawns sitting
+    // close each under their own words; failing that it moves up past the boxes in its way, or down below them when
+    // that would leave the screen, and loses its tail; when nothing fits it stays where it sat.
     public static IReadOnlyList<BubblePlacement> Place(IReadOnlyList<(Vector2 Head, Vector2 Size)> bubbles, float screenWidth, float screenHeight)
     {
         ArgumentNullException.ThrowIfNull(bubbles);
         var placed = new List<BubblePlacement>(bubbles.Count);
         foreach (var (head, size) in bubbles)
         {
-            var x = Clamp(head.x - (size.x / 2f), Margin, screenWidth - Margin - size.x);
             var natural = Clamp(head.y - Lift - TailHeight - size.y, Margin, screenHeight - Margin - size.y);
+            var x = Clamp(head.x - (size.x / 2f), Margin, screenWidth - Margin - size.x);
+            if (Slid(placed, head.x, x, natural, size, screenWidth) is { } slid) x = slid;
             var y = Stacked(placed, x, natural, size, -1, screenHeight) ?? Stacked(placed, x, natural, size, 1, screenHeight) ?? natural;
             var box = new Rect(x, y, size.x, size.y);
             var attached = Math.Abs(y - (head.y - Lift - TailHeight - size.y)) < 0.5f;
@@ -75,6 +78,35 @@ internal static class BubbleLayout
         }
         return placed;
     }
+
+    // The x a box overlapping a placed one slides to, left or right, whichever moves it less, so it clears every placed
+    // box at its own height while its tail still fits under it above the head and it stays on screen; null when no
+    // such x exists (or nothing is in the way).
+    private static float? Slid(List<BubblePlacement> placed, float headX, float x, float y, Vector2 size, float screenWidth)
+    {
+        if (!placed.Exists(p => Overlaps(p.Box, x, y, size))) return null;
+        float? best = null;
+        foreach (var direction in new[] { -1, 1 })
+        {
+            var at = x;
+            for (var moves = 0; moves <= placed.Count; moves++)
+            {
+                var hit = placed.FirstOrDefault(p => Overlaps(p.Box, at, y, size));
+                if (hit is null)
+                {
+                    if (best is null || Math.Abs(at - x) < Math.Abs(best.Value - x)) best = at;
+                    break;
+                }
+                at = direction < 0 ? hit.Box.xMin - (2 * StackGap) - size.x - 0.01f : hit.Box.xMax + (2 * StackGap) + 0.01f;
+                if (at < Margin || at + size.x > screenWidth - Margin || !TailFits(at, size.x, headX)) break;
+            }
+        }
+        return best;
+    }
+
+    // Whether a box at x of the width still has its tail's whole width over the head, inside its padding.
+    private static bool TailFits(float x, float width, float headX) =>
+        headX - (TailWidth / 2f) >= x + PadX && headX + (TailWidth / 2f) <= x + width - PadX;
 
     // Moves a box from y in the direction (-1 up, 1 down) until it clears every placed box, or null if it leaves the screen.
     private static float? Stacked(List<BubblePlacement> placed, float x, float y, Vector2 size, int direction, float screenHeight)

@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} le pide matrimonio a {1}.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} propone terminar la relación con {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, un alcaide, habla con {1}, un prisionero, sobre unirse a la colonia.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} inicia una conversación con {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} y {1} se levantan después de su pelea a puñetazos.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} se yergue sobre {1}, quien está en el suelo tras su pelea.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} se yergue sobre {1}, quien yace sin vida tras su pelea.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Desactivado: no pudo iniciarse junto con otro mod</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>diálogos para romances, propuestas de matrimonio y rupturas</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>palabras tras peleas, colapsos mentales y charlas de reclutamiento</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>conversaciones entre unos pocos colonos reunidos</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Conversaciones recientes</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, con {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, a solas: {1}</RWAI_Conversations_RecentAlone>

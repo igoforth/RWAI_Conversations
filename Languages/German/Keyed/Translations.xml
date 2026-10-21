@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} macht {1} einen Heiratsantrag.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} spricht die Beendigung der Beziehung mit {1} an.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, ein Aufseher, spricht mit {1}, einem Gefangenen, über einen Beitritt zur Kolonie.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} beginnt ein Gespräch mit {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} und {1} rappeln sich nach ihrer Schlägerei wieder auf.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} steht über {1}, der nach ihrem Kampf am Boden liegt.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} steht über {1}, der nach ihrem Kampf tot am Boden liegt.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Aus: konnte neben einer anderen Mod nicht starten</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>Worte für Romanzen, Anträge und Trennungen</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>Wörter nach Kämpfen, Zusammenbrüchen und Anwerbungsgesprächen</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>Unterhaltungen zwischen einigen versammelten Kolonisten</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Letzte Gespräche</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, mit {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, allein: {1}</RWAI_Conversations_RecentAlone>

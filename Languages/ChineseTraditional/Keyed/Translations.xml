@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0}向{1}求婚。</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0}提出要結束與{1}的情侶關係。</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>典獄長 {0} 正在與囚犯 {1} 交談，試圖勸說其加入殖民地。</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0}與{1}聊起了天。</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} 和 {1} 在肢體衝突後站了起來。</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0}站在{1}身旁，對方在他們的鬥毆結束後倒地不起。</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0}站在剛結束的格鬥中倒地身亡的{1}身旁。</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>已關閉：無法與另一個模組同時啟動</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>浪漫戀情、求婚與分手對話</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>鬥毆後、精神崩潰與招募交談時的對話</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>少數聚集殖民者之間的對話</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>最近的對話</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}，與 {1}：{2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}，獨自一人：{1}</RWAI_Conversations_RecentAlone>

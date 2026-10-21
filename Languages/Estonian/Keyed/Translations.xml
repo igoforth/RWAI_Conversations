@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} palub {1} endale naiseks/meheks.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} võtab teemaks suhtelõpetamise isikuga {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, vangivalvur, räägib vangiga {1} asundusega liitumisest.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} alustab vestlust isikutega {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} ja {1} tõusevad pärast rusikavõitlust püsti.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} seisab {1} kohal, kes vaitles pärast nende kaklust.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} seisab {1} kohal, kes lebab pärast nende kaklust surnuna.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Väljas: ei saanud käivituda koos teise modiga</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>sõnad romansside, abieluettepanekute ja lahkuminekute jaoks</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>sõnad pärast kaklusi, vaimseid murdumisi ja värbamisvestlusi</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>vestlused mõne kogunenu asuniku vahel</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Viimased vestlused</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, isikuga {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, üksinda: {1}</RWAI_Conversations_RecentAlone>

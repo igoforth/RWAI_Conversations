@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0}が{1}に結婚を申し込んでいます。</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0}は{1}との恋愛関係を終わらせることを持ち出しています。</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>看守の{0}は、コロニーへの勧誘のために囚人の{1}と話をしている。</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0}が{1}と雑談を始めています。</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>殴り合いのケンカを終えた{0}と{1}が立ち上がる。</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0}は、殴り合いの末に倒れた{1}を見下ろしている。</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0}は、殴り合いの末に息絶えた{1}を見下ろしています。</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>オフ：別のMODと一緒に開始できませんでした</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>ロマンス、プロポーズ、破局のセリフ</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>殴り合い、精神崩壊、勧誘時の会話の後の言葉</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>集まった数人の入植者間の会話</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>最近の会話</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}、{1}と：{2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}、独り言：{1}</RWAI_Conversations_RecentAlone>

@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} îi cere lui {1} să se căsătorească cu {0}.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} aduce în discuție încheierea relației cu {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, un gardian, vorbește cu {1}, un prizonier, despre alăturarea la colonie.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} începe o conversație cu {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} și {1} se ridică în picioare după lupta lor cu pumnii.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} stă deasupra lui {1}, care este la pământ după lupta lor.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} stă deasupra lui {1}, care zace mort după lupta dintre ei.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Oprit: nu a putut porni alături de un alt mod</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>dialoguri pentru relații romantice, cereri în căsătorie și despărțiri</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>cuvinte după bătai, căderi psihice și discuții de recrutare</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>conversații între câțiva coloniști adunați laolaltă</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Conversații recente</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, cu {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, singur: {1}</RWAI_Conversations_RecentAlone>

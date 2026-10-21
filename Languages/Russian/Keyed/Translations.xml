@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} делает предложение {1} вступить в брак.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} заводит разговор о разрыве отношений с {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, надзиратель, убеждает узника по имени {1} присоединиться к поселению.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} завязывает разговор с {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} и {1} поднимаются на ноги после драки на кулаках.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} стоит над {1}, лежащим без сознания после их драки.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} стоит над {1}, который лежит мертвым после их драки.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Выключено: не удалось запустить вместе с другим модом</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>тексты романтических отношений, предложений руки и сердца и расставаний</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>реплики после драки, при нервном срыве и разговоре надзирателя</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>разговоры нескольких собравшихся поселенцев</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Недавние разговоры</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, с {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, в одиночестве: {1}</RWAI_Conversations_RecentAlone>

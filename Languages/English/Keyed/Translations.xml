@@ -120,6 +120,8 @@
     <RWAI_ConvBeatBreakup>{0} raises ending the relationship with {1}.</RWAI_ConvBeatBreakup>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0}, a warden of the colony, talks with {1}, a prisoner held by the colony, trying to persuade them to join (two people's names). -->
     <RWAI_ConvBeatRecruitAttempt>{0}, a warden, talks with {1}, a prisoner, about joining the colony.</RWAI_ConvBeatRecruitAttempt>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} (one person's name) starts a casual conversation with a few others gathered together, {1} (two to four names already joined as a list, like "Bo, Cy and Dee"). -->
+    <RWAI_ConvBeatGroupChat>{0} gets a conversation going with {1}.</RWAI_ConvBeatGroupChat>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} and {1} (two people's names) get back up just after a fist fight between them. -->
     <RWAI_ConvBeatFightAftermath>{0} and {1} pick themselves up after their fist fight.</RWAI_ConvBeatFightAftermath>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What is happening right now, in the present tense: {0} (a person's name) stands over {1} (another person's name), who was knocked down and out cold in the fist fight between them that just ended. -->
@@ -188,6 +190,8 @@
     <RWAI_Conversations_FeatureRomances>words for romances, proposals and breakups</RWAI_Conversations_FeatureRomances>
     <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the words it writes after fist fights, during mental breaks and when a warden talks with a prisoner. -->
     <RWAI_Conversations_FeatureSituations>words after fights, mental breaks and recruit talks</RWAI_Conversations_FeatureSituations>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the conversations it writes when three to five colonists are gathered together (at a party, a game or a meal). -->
+    <RWAI_Conversations_FeatureGroups>conversations among a few gathered colonists</RWAI_Conversations_FeatureGroups>
     <!-- The heading of a section on a colonist's Profile tab that lists the colonist's latest conversations. -->
     <RWAI_Conversations_Recent>Recent conversations</RWAI_Conversations_Recent>
     <!-- One conversation in the Profile tab's list: {0} how long ago (3 hours ago), {1} the names of who the colonist talked with, {2} what they spoke of in a short phrase. -->

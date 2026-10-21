@@ -8,7 +8,7 @@ using Verse.AI;
 
 namespace AIConversations;
 
-// A reply applied on the game thread (CONVERSATION.md 5.5), for a dyad or a monologue. Every participant is read again
+// A reply applied on the game thread (CONVERSATION.md 5.5), for a dyad, a monologue or a few gathered. Every participant is read again
 // first: a dead speaker's side takes nothing and its escalation is dropped, a speaker on another map drops the
 // escalation. A fight vanilla's roll started is the outcome whatever the reply says; when its preconditions broke
 // (drafted, downed, in another mental state, out of reach, not possible both ways) nothing comes of it and the stored
@@ -70,6 +70,9 @@ internal static class ConversationApply
             default:
                 break;
         }
+
+        // a few gathered get the game's own entry for an interaction with many pawns now that their lines exist
+        if (conversation.Spec.Group && conversation.Entry is null && allAlive) conversation.Entry = GroupTalk.Log(conversation);
 
         var stored = ConversationLines.Tokenize(lines, conversation.Names);
         IReadOnlyList<PawnRef> refs = [.. speakers.Select(Ref)];

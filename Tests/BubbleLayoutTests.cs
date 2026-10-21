@@ -155,6 +155,30 @@ public class BubbleLayoutTests
     }
 
     [Fact]
+    public void Pawns_sitting_close_keep_their_bubbles_over_their_own_heads_by_sliding_sideways()
+    {
+        // two pawns at a table a cell or two apart, short lines: the second box slides clear and still points at its head
+        var first = new Vector2(600f, 600f);
+        var second = new Vector2(670f, 600f);
+        var placed = BubbleLayout.Place([(first, new Vector2(80f, 26f)), (second, new Vector2(70f, 26f))], ScreenWidth, ScreenHeight);
+
+        Assert.False(placed[0].Box.Overlaps(placed[1].Box));
+        Assert.Equal(placed[0].Box.y, placed[1].Box.y, 3);
+        Assert.NotNull(placed[1].Tail);
+        Assert.Equal(second.x, placed[1].Tail!.Value.center.x, 3);
+    }
+
+    [Fact]
+    public void A_bubble_too_wide_to_slide_off_its_neighbour_stacks_and_loses_its_tail()
+    {
+        var placed = BubbleLayout.Place([(new Vector2(600f, 600f), new Vector2(240f, 40f)), (new Vector2(650f, 600f), new Vector2(240f, 40f))], ScreenWidth, ScreenHeight);
+
+        Assert.False(placed[0].Box.Overlaps(placed[1].Box));
+        Assert.Null(placed[1].Tail);
+        Assert.True(placed[1].Box.yMax <= placed[0].Box.yMin);
+    }
+
+    [Fact]
     public void A_bubble_with_no_room_above_stacks_below_instead()
     {
         var placed = BubbleLayout.Place([(new Vector2(600f, 120f), new Vector2(240f, 60f)), (new Vector2(620f, 130f), new Vector2(200f, 60f))], ScreenWidth, ScreenHeight);

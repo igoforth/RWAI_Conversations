@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} demande {1} en mariage.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} aborde la fin de sa relation amoureuse avec {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, un geôlier, discute avec le prisonnier {1} pour le convaincre de rejoindre la colonie.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} entame une conversation avec {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} et {1} se relèvent après leur bagarre à mains nues.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} se tient au-dessus de {1}, qui est à terre après leur combat.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} se tient au-dessus de {1}, qui gît sans vie après leur combat.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Désactivé : n'a pas pu démarrer avec un autre mod</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>les dialogues pour les romances, les demandes en mariage et les ruptures</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>mots après les bagarres, les crises mentales et les discussions de recrutement</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>conversations entre quelques colonisés rassemblés</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Conversations récentes</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, avec {1} : {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, en solo : {1}</RWAI_Conversations_RecentAlone>

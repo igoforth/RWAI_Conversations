@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} vraagt {1} om te trouwen.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} begint over het beëindigen van de relatie met {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, een cipier, praat met {1}, een gevangene, over het aansluiten bij de kolonie.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} brengt een gesprek op gang met {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} en {1} krabbelen weer overeind na hun vuistgevecht.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} staat boven {1}, die op de grond ligt na hun gevecht.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} staat boven {1}, die dood ligt te wezen na hun gevecht.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Uit: kon niet starten naast een andere mod</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>tekst voor romances, huwelijksaanzoeken en relatiebreuken</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>woorden na gevechten, mentale inzinkingen en rekruteringsgesprekken</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>gesprekken tussen een paar verzamelde kolonisten</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Recente gesprekken</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, met {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, alleen: {1}</RWAI_Conversations_RecentAlone>

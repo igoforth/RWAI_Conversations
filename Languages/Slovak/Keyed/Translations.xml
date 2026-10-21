@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} žiada {1} o ruku.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} navrhuje ukončenie vzťahu s {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, dozorca, sa rozpráva s väzňom menom {1} o pridaní sa ku kolónii.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} nadväzuje rozhovor s: {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} a {1} sa po pästnom súboji znova stavajú na nohy.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} stojí nad postavou {1}, ktorá leží na zemi po ich súboji.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} stojí nad postavou {1}, ktorá leží mŕtva po ich súboji.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Vypnuté: nedá sa spustiť spolu s iným modom</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>texty pre romance, žiadosti o ruku a rozchody</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>slová po pästných súbojoch, psychických zrúteniach a rozhovoroch pri nábore</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>konverzácie medzi niekoľkými zhromaždenými kolónmi</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Nedávne konverzácie</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, s {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, osamote: {1}</RWAI_Conversations_RecentAlone>

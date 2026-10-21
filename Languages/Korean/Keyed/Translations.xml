@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0}(이)가 {1}에게 결혼하자고 요청합니다.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0}(이)가 {1}과의 연인 관계를 정리하는 것에 대해 이야기를 꺼냅니다.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>교도관인 {0}(이)가 포로인 {1}에게 정착지 영입을 설득하기 위해 대화를 나누고 있습니다.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} 님이 {1} 님과 가벼운 대화를 시작합니다.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0}(와)과 {1}(이)가 주먹다짐을 마친 후 다시 일어섭니다.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0}(이)가 싸움 끝에 쓰러진 {1} 위에 서 있습니다.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0}(이)가 싸움 끝에 죽어 누워 있는 {1} 위에 서 있습니다.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>꺼짐: 다른 모드와 함께 시작할 수 없었습니다</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>연애, 구혼 및 결별을 위한 대사</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>싸움, 정신적 붕괴, 포로 포섭 대화 후의 대사</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>모여 있는 정착민 몇 명 사이의 대화</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>최근 대화</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, {1}와(과): {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, 혼잣말: {1}</RWAI_Conversations_RecentAlone>

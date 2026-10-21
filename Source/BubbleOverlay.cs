@@ -72,7 +72,8 @@ internal sealed class Playback(string key, IReadOnlyList<Pawn> speakers, IReadOn
 // nothing is saved with the map and removing the mod leaves no trace. A bubble shows over a speaker on the current
 // map, unfogged, in view and at the middle zoom or closer; at most four at once, the selected pawn's first. Each is
 // sized to its whole text and placed clear of the others by BubbleLayout; the text is never cut. A pawn carried off (a
-// downed fighter being rescued) speaks from over its carrier. A thought shows in italics in a paler, cooler, more
+// downed fighter being rescued) speaks from over its carrier. A bubble pushed off its speaker's head (pawns sitting
+// close, several talks at once) names the speaker before its text. A thought shows in italics in a paler, cooler, more
 // see-through bubble with a soft edge, trailing two dots toward the thinker in place of the speech tail.
 internal sealed class BubbleOverlay
 {
@@ -89,7 +90,7 @@ internal sealed class BubbleOverlay
 
     private readonly List<Playback> playing = [];
     private readonly Dictionary<string, Vector2> sized = new(StringComparer.Ordinal);
-    private readonly List<(Thing Anchor, string Text, bool Thought, float Alpha)> shown = [];
+    private readonly List<(Thing Anchor, string Text, bool Thought, float Alpha, string? Name)> shown = [];
     private float sizedForWidth = float.NaN;
     private double lastAdvance = double.NaN;
     // what the last draw passes did, for the Budget readout
@@ -155,13 +156,13 @@ internal sealed class BubbleOverlay
             if (BubbleTimeline.At(playback.Lengths, playback.Clock) is not { } at) { lastSkip = $"no line at {playback.Clock:0.0} s"; continue; }
             var (speaker, text, thought) = playback.Lines[at.Line];
             if (speaker < 0 || speaker >= playback.Speakers.Count || Anchor(playback.Speakers[speaker], map) is not { } anchor) { lastSkip = "speaker not visible"; continue; }
-            shown.Add((anchor, thought ? $"<i>{text}</i>" : text, thought, at.Alpha));
+            shown.Add((anchor, thought ? $"<i>{text}</i>" : text, thought, at.Alpha, playback.Speakers[speaker].LabelShort));
         }
         foreach (var (pawn, seconds) in waiting)
         {
             if (shown.Count == MaxBubbles) break;
             if (seconds > WaitingSeconds || Anchor(pawn, map) is not { } anchor) continue;
-            shown.Add((anchor, new string('.', BubbleTimeline.Dots(seconds)) + " ", false, 1f));
+            shown.Add((anchor, new string('.', BubbleTimeline.Dots(seconds)) + " ", false, 1f, null));
         }
         if (shown.Count == 0) return;
         DrawShown();
@@ -187,8 +188,17 @@ internal sealed class BubbleOverlay
             Text.WordWrap = true;
             var screenWidth = (float)UI.screenWidth;
             if (screenWidth != sizedForWidth) { sized.Clear(); sizedForWidth = screenWidth; }
-            var boxes = shown.Select(s => (GenMapUI.LabelDrawPosFor(s.Anchor, HeadOffset), SizeOf(s.Text, screenWidth))).ToList();
-            var placed = BubbleLayout.Place(boxes, screenWidth, UI.screenHeight);
+            var heads = shown.Select(s => GenMapUI.LabelDrawPosFor(s.Anchor, HeadOffset)).ToList();
+            var placed = BubbleLayout.Place([.. shown.Select((s, i) => (heads[i], SizeOf(s.Text, screenWidth)))], screenWidth, UI.screenHeight);
+            // a line pushed off its speaker's head, with no tail to point down, says who speaks it
+            if (placed.Any(p => p.Tail is null))
+            {
+                for (var i = 0; i < shown.Count; i++)
+                {
+                    if (placed[i].Tail is null && shown[i].Name is { } name) shown[i] = shown[i] with { Text = $"<b>{name}:</b> {shown[i].Text}", Name = null };
+                }
+                placed = BubbleLayout.Place([.. shown.Select((s, i) => (heads[i], SizeOf(s.Text, screenWidth)))], screenWidth, UI.screenHeight);
+            }
             for (var i = 0; i < shown.Count; i++)
             {
                 DrawBubble(placed[i], shown[i].Text, shown[i].Thought, shown[i].Alpha);

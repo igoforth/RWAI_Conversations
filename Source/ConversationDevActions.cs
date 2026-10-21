@@ -11,7 +11,8 @@ namespace AIConversations;
 
 // The Actions tab's Conversations group (Debug builds): force a dyad between the two selected pawns with a def picked
 // from a menu (a romance, proposal or breakup rolled or with the ending picked), a fight's aftermath for the pair, a
-// break line for one pawn, a recruit talk between a warden and a prisoner; dump the game's conversations to
+// break line for one pawn, a recruit talk between a warden and a prisoner, a group talk among the selected pawns and
+// a readout of who the group scan finds gathered; dump the game's conversations to
 // RWAI/logs/, and read out the scheduler's budget.
 internal static class ConversationDevActions
 {
@@ -82,6 +83,17 @@ internal static class ConversationDevActions
             },
             DevActions.Throttled(() => SelectedPair() is { } pair ? $"{pair.A.LabelShort} -> {pair.B.LabelShort}" : "select warden then prisoner", StatusInterval),
             () => SelectedPair() is not null && AICoreMod.Ledger?.Session is not null));
+        handles.Add(DevActions.Register("Conversations", "Group talk: selected pawns",
+            () =>
+            {
+                var group = SelectedGroup() ?? throw new InvalidOperationException($"select {GroupRules.MinSpeakers} to {GroupRules.MaxSpeakers} pawns first; the first selected starts");
+                Report("group talk", GroupTalk.Offer(conversations, group, forced: true));
+            },
+            DevActions.Throttled(() => SelectedGroup() is { } group ? string.Join(", ", group.Select(p => p.LabelShort)) : $"select {GroupRules.MinSpeakers} to {GroupRules.MaxSpeakers} pawns", StatusInterval),
+            () => SelectedGroup() is not null && AICoreMod.Ledger?.Session is not null));
+        handles.Add(DevActions.Register("Conversations", "Group talk: who is gathered",
+            () => Conversations.Feed.Info($"{Gathered(conversations)}"),
+            enabled: () => Current.ProgramState == ProgramState.Playing && Find.CurrentMap is not null));
         handles.Add(DevActions.Register("Conversations", "Dump conversations",
             () =>
             {
@@ -185,6 +197,38 @@ internal static class ConversationDevActions
         if (Current.ProgramState != ProgramState.Playing || Find.Selector is not { } selector) return null;
         var pawns = selector.SelectedObjects.OfType<Pawn>().Where(p => p.RaceProps.Humanlike).ToList();
         return pawns.Count == 1 ? pawns[0] : null;
+    }
+
+    // The selected humanlike pawns in the order they were selected, when there are as many as a group takes.
+    private static List<Pawn>? SelectedGroup()
+    {
+        if (Current.ProgramState != ProgramState.Playing || Find.Selector is not { } selector) return null;
+        var pawns = selector.SelectedObjects.OfType<Pawn>().Where(p => p.RaceProps.Humanlike).ToList();
+        return pawns.Count is >= GroupRules.MinSpeakers and <= GroupRules.MaxSpeakers ? pawns : null;
+    }
+
+    // Each colonist of the map in view as the group scan reads it, and the group it would pick now (its pacing aside).
+    private static string Gathered(Conversations conversations)
+    {
+        var map = Find.CurrentMap;
+        var text = new StringBuilder("group scan:");
+        var members = new List<GroupMember>();
+        var pawns = new Dictionary<int, Pawn>();
+        foreach (var pawn in map.mapPawns.FreeColonistsSpawned)
+        {
+            var free = GroupTalk.Free(conversations, pawn);
+            var (gathering, table) = GroupTalk.Gathered(pawn);
+            text.Append("\n  ").Append(pawn.LabelShort).Append(": ").Append(free ? gathering.ToString() : "not free").Append(table is { } id ? $" at table {id}" : "")
+                .Append(", ").Append(pawn.interactions?.CurrentSocialMode.ToString() ?? "no social mode").Append(", ").Append(pawn.CurJobDef?.defName ?? "no job");
+            if (!free || gathering == Gathering.None) continue;
+            pawns[pawn.thingIDNumber] = pawn;
+            members.Add(new GroupMember(pawn.thingIDNumber, pawn.Position.x, pawn.Position.z, gathering, table));
+        }
+        var tick = (long)Find.TickManager.TicksGame;
+        var group = GroupRules.Pick(members, (a, b) => SocialInteractionUtility.IsGoodPositionForInteraction(pawns[a.Pawn], pawns[b.Pawn]), (int)(tick / GenTicks.TickRareInterval));
+        text.Append("\n  pick: ").Append(group is null ? "none" : string.Join(", ", group.Select(id => pawns[id].LabelShort)));
+        if (group is not null && conversations.Scheduler.PairHeld(ConversationKeys.Group(ConversationCatalog.GroupChat.Def, group), tick)) text.Append(" (held by its throttle)");
+        return text.ToString();
     }
 
     private static (Pawn A, Pawn B)? SelectedPair()

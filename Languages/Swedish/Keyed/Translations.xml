@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} ber {1} att gifta sig med hen.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} tar upp att avsluta relationen med {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, en fångvaktare, pratar med {1}, en fånge, om att gå med i kolonin.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} startar ett samtal med {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} och {1} reser sig upp igen efter sitt slagsmål.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} står över {1}, som har däckats efter deras slagsmål.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} står över {1}, som ligger död efter deras slagsmål.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Av: kunde inte starta tillsammans med en annan mod</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>ord för romanser, frierier och uppbrott</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>ord efter slagsmål, sammanbrott och rekryteringssamtal</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>konversationer mellan ett fåtal samlade kolonisatörer</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Senaste konversationer</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, med {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, ensam: {1}</RWAI_Conversations_RecentAlone>

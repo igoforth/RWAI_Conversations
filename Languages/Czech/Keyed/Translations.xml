@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} žádá {1} o ruku.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} nadhazuje ukončení vztahu s {1}.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, dozorce, mluví s vězněm jménem {1} o připojení ke kolonii.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} navazuje rozhovor s {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} a {1} se zvedají na nohy po vzájemné pěstní potyčce.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} stojí nad postavou {1}, která leží na zemi po jejich pěstním souboji.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} stojí nad postavou {1}, která leží mrtvá po jejich souboji.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Vypnuto: nelze spustit spolu s jiným modem</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>slova pro romance, žádosti o ruku a rozchody</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>slova po pěstních soubojích, psychických zhrouceních a rozhovorech s vězni</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>konverzace mezi několika shromážděnými kolonisty</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Nedávné konverzace</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, s uživatelem {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, o samotě: {1}</RWAI_Conversations_RecentAlone>

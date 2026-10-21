@@ -105,6 +105,7 @@ internal sealed class Conversations(ConversationSettings settings)
     private readonly Dictionary<(int Low, int High), long> aftermaths = [];
     private readonly List<(long Due, Action Run)> deferred = [];
     private readonly Stopwatch real = Stopwatch.StartNew();
+    private readonly GroupPacer groups = new();
     private ConversationScheduler? scheduler;
     private (ModelProvider, ModelSize)? schedulerFor;
     private LedgerSession? session;
@@ -248,22 +249,34 @@ internal sealed class Conversations(ConversationSettings settings)
 
     private string NextKey(Pawn a, Pawn b) => string.Create(CultureInfo.InvariantCulture, $"c{++counter}:{a.thingIDNumber}:{b.thingIDNumber}");
 
+    // A group's throttle holds its whole set of pawns, and it waits like chitchat for a speaker in view and a bucket over
+    // half full; it follows no event, so its speakers' cooldowns hold it back.
     private static ConversationCandidate Candidate(string key, TriggerSpec spec, IReadOnlyList<Pawn> speakers, bool intercepted, bool forced)
     {
         var (a, b) = (speakers[0], speakers.Count > 1 ? speakers[1] : speakers[0]);
+        var pairKey = spec.Group
+            ? ConversationKeys.Group(spec.Def, speakers.Select(p => p.thingIDNumber))
+            : ConversationKeys.Pair(spec.Def, a.thingIDNumber, b.thingIDNumber);
         return new ConversationCandidate(
             key, spec.Tier, spec.Severity, [.. speakers.Select(p => p.thingIDNumber)],
             Intercepted: intercepted,
             Chitchat: spec.IsChitchat,
             OnScreen: speakers.Any(SituationReader.OnScreen),
             Selected: speakers.Any(SituationReader.Selected),
-            History: a != b && SituationReader.History(a, b),
-            PairKey: spec.PairThrottleTicks > 0 ? ConversationKeys.Pair(spec.Def, a.thingIDNumber, b.thingIDNumber) : null,
+            History: !spec.Group && a != b && SituationReader.History(a, b),
+            PairKey: spec.PairThrottleTicks > 0 ? pairKey : null,
             PairThrottleTicks: spec.PairThrottleTicks,
             Forced: forced,
             // a situation voices what the game just did, which the talk before it may have led to
-            FollowsEvent: !intercepted);
+            FollowsEvent: !intercepted && !spec.Group,
+            Ambient: spec.Group);
     }
+
+    // Whether the pawn speaks in a conversation on its way: written, or queued for the budget.
+    public bool Busy(Pawn pawn) => pending.Values.Concat(waiting.Values).Any(c => !c.Done && c.Speakers.Contains(pawn));
+
+    // Whether a group talk could be admitted at all now: the gate's switches, before the scan reads the map.
+    public bool GroupsOn => Gate() is { Online: true, LimitOk: true, Recording: true, Enabled: true };
 
     // An admitted situation begins: pending from now, with its real-time clock started now.
     private void Start(PendingConversation conversation)
@@ -315,7 +328,7 @@ internal sealed class Conversations(ConversationSettings settings)
         var ids = speakers.Select(p => p.thingIDNumber).ToList();
         var listeners = initiator.Spawned ? Witnesses.Around(initiator.Map, initiator.Position, PerceptionKind.Speech, ids) : [];
         conversation.Listeners = listeners;
-        var listenerPawns = listeners.Take(SituationReader.MaxListeners)
+        var listenerPawns = listeners.Take(spec.Group ? SituationReader.MaxGroupListeners : SituationReader.MaxListeners)
             .Select(l => initiator.Map?.mapPawns.AllHumanlikeSpawned.FirstOrDefault(p => p.thingIDNumber == l.Pawn))
             .OfType<Pawn>()
             .ToList();
@@ -323,16 +336,23 @@ internal sealed class Conversations(ConversationSettings settings)
         var rolled = conversation.FightRoll == true;
         // vanilla's fight roll skips the worker, so a consequential talk the roll took over ends in the fight alone
         if (rolled) conversation.Ending = ConversationEnding.SocialFight;
-        conversation.Sides = spec.Monologue ? [] : spec.DyadSides();
+        conversation.Sides = spec.Sides(speakers.Count);
         conversation.Escalations = ConversationCatalog.Offered(spec, lower, rolled);
-        conversation.Lines = ConversationCatalog.Lines(spec, rolled);
+        conversation.Lines = ConversationCatalog.Lines(spec, rolled, speakers.Count);
         List<NamedText> names = [.. speakers.SelectMany(GameNames.Of), .. listenerPawns.SelectMany(GameNames.Of), .. GameNames.Colony()];
         conversation.Names = new NameSet(names);
-        var facts = speakers.Select(p => SituationReader.Speaker(p, speakers.Concat(listenerPawns))).ToList();
+        // in a group each speaker's stances name the other speakers only, which keeps five of them inside the local context
+        var facts = speakers.Select(p => SituationReader.Speaker(p, spec.Group ? speakers : speakers.Concat(listenerPawns))).ToList();
         var wire = speakers.Select((p, i) => Speaker(p, facts[i])).ToList();
         IReadOnlyList<TopicPlan> plans = [];
         IReadOnlyList<string> talked = [];
-        if (recipient is not null)
+        if (spec.Group)
+        {
+            var counts = TopicSampler.GroupCounts(speakers.Count, Small);
+            plans = [.. speakers.Select((p, i) => TopicReader.Plan(i, p, i == 0 ? speakers[1] : initiator, counts[i], facts[i], conversation.Session, tick, TopicSampler.Seed(logId, tick, p.thingIDNumber)))];
+            talked = TopicReader.Talked(Topics, speakers, tick);
+        }
+        else if (recipient is not null)
         {
             var (initiatorCount, recipientCount) = conversation.VanillaTopic is null ? TopicSampler.Counts(spec.Def, Small, TopicSampler.Seed(logId, tick, recipient.thingIDNumber)) : (0, 0);
             plans =
@@ -343,11 +363,15 @@ internal sealed class Conversations(ConversationSettings settings)
             talked = TopicReader.Talked(Topics, initiator, recipient, tick);
         }
         var label = conversation.Def?.label ?? spec.Def;
+        // a group's reply fills only the sides it has a choice in; the fixed ones (an initiator's chitchat) apply as offered
+        IReadOnlyList<SideOptions> asked = spec.Group ? [.. conversation.Sides.Where(s => s.HasChoice)] : conversation.Sides;
         var trigger = new ConversationTrigger(spec.Trigger, conversation.Def?.defName, label, spec.Tier, ConversationSeverity.Base(spec, conversation.Ending), seed, null,
-            conversation.Sides, conversation.Escalations, conversation.Ending);
+            asked, conversation.Escalations, conversation.Ending);
         var phrases = SituationReader.Phrases;
         var sceneText = SituationText.Scene(scene, phrases);
-        var sharedSeqs = recipient is null ? [] : SituationReader.SharedSeqs(conversation.Session, initiator, recipient, conversation.TriggerTick);
+        var sharedSeqs = recipient is null ? [] : spec.Group
+            ? SituationReader.SharedSeqs(conversation.Session, speakers, conversation.TriggerTick)
+            : SituationReader.SharedSeqs(conversation.Session, initiator, recipient, conversation.TriggerTick);
         var listenerWire = listenerPawns.Select(p => new ConversationListener(p.thingIDNumber, p.LabelShort, SituationReader.Activity(p) ?? KeyedText.Text("RWAI_ConvNearby") ?? "nearby")).ToList();
         var lines = conversation.Lines;
         var request = new TopicRequest(plans, talked, Topics, TopicReader.Phrases);
@@ -487,6 +511,7 @@ internal sealed class Conversations(ConversationSettings settings)
         var tick = (long)(Current.Game?.tickManager?.TicksGame ?? 0);
         RunDeferred(tick);
         if (waiting.Count > 0) TakeWaiting(now, tick);
+        GroupTalk.Scan(this, groups, now, tick);
         if (pending.Count == 0) return;
         var timeout = Hosted ? HostedTimeoutSeconds : LocalTimeoutSeconds;
         foreach (var conversation in pending.Values.Where(c => now - c.StartedReal >= timeout || tick - c.TriggerTick >= TimeoutTicks).ToList())
@@ -581,6 +606,7 @@ internal sealed class Conversations(ConversationSettings settings)
         deferred.Clear();
         Overlay.Clear();
         scheduler?.Reset();
+        groups.Reset();
         session = current;
         if (current is not null) LoadLogIndex(current);
     }

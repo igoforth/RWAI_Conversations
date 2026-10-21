@@ -182,10 +182,16 @@ internal static class TopicReader
 
     // The pair's last few talks for the "already talked about" line, newest first: each gist with how long ago, or,
     // for a talk from before gists, its kind.
-    public static List<string> Talked(TopicLedger ledger, Pawn a, Pawn b, long tick)
+    public static List<string> Talked(TopicLedger ledger, Pawn a, Pawn b, long tick) => Talked(ledger.Talks(a.thingIDNumber, b.thingIDNumber, tick), tick);
+
+    // A group's last few talks: any two of them talked, each conversation once.
+    public static List<string> Talked(TopicLedger ledger, IReadOnlyList<Pawn> group, long tick) =>
+        Talked(ledger.GroupTalks([.. group.Select(p => p.thingIDNumber)], tick), tick);
+
+    private static List<string> Talked(IEnumerable<PairTalk> talks, long tick)
     {
         List<string> talked = [];
-        foreach (var talk in ledger.Talks(a.thingIDNumber, b.thingIDNumber, tick))
+        foreach (var talk in talks)
         {
             var what = talk.Gist is { Length: > 0 } gist
                 ? GameNames.Render(gist)

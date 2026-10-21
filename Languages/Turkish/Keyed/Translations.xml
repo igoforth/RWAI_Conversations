@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0}, {1} kişisine evlenme teklif ediyor.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0}, {1} ile olan ilişkiyi bitirme konusunu açıyor.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>Bir gardiyan olan {0}, koloniye katılması hakkında bir mahkûm olan {1} ile konuşuyor.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0}, {1} ile muhabbet başlatıyor.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} ve {1} yumruk kavgasından sonra ayağa kalkıyor.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0}, aralarındaki dövüşün ardından yere serilen {1} başında dikiliyor.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0}, aralarında çıkan kavganın ardından ölü olarak yatan {1}'in başında dikiliyor.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Kapalı: başka bir modla birlikte başlatılamadı</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>romantik ilişkiler, evlilik teklifleri ve ayrılıklar için diyaloglar</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>Dövüşler, zihinsel çöküşler ve ikna konuşmaları sonrası sözler</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>toplanmış birkaç koloni sakini arasındaki konuşmalar</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Son konuşmalar</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, {1} ile: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, yalnızken: {1}</RWAI_Conversations_RecentAlone>

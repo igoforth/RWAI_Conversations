@@ -20,6 +20,8 @@ internal static class SituationReader
     public const int SharedEvents = 3;
     public const float PainThreshold = 0.2f;
     public const int MaxListeners = 4;
+    // a group names fewer of those around it: its speakers already fill the prompt
+    public const int MaxGroupListeners = 2;
 
     private static LoadedLanguage? phrasesLanguage;
     private static SituationPhrases phrases = SituationPhrases.English;
@@ -321,6 +323,21 @@ internal static class SituationReader
         var theirs = session.Projection.EventsForPawn(b.thingIDNumber, since, 100).Select(e => e.Seq).ToHashSet();
         var shared = session.Projection.EventsForPawn(a.thingIDNumber, since, 100)
             .Where(e => e.Kind != EventKind.Conversation && theirs.Contains(e.Seq))
+            .Take(SharedEvents)
+            .Select(e => e.Seq);
+        return [.. shared];
+    }
+
+    // The newest events, within two in-game days, that two or more of a group took part in, the initiator among them;
+    // their past conversations are left to the "already talked about" line.
+    public static IReadOnlyList<long> SharedSeqs(LedgerSession session, IReadOnlyList<Pawn> speakers, long tick)
+    {
+        var since = Math.Max(0, tick - SharedWindowTicks);
+        var others = speakers.Skip(1)
+            .SelectMany(p => session.Projection.EventsForPawn(p.thingIDNumber, since, 100).Select(e => e.Seq))
+            .ToHashSet();
+        var shared = session.Projection.EventsForPawn(speakers[0].thingIDNumber, since, 100)
+            .Where(e => e.Kind != EventKind.Conversation && others.Contains(e.Seq))
             .Take(SharedEvents)
             .Select(e => e.Seq);
         return [.. shared];

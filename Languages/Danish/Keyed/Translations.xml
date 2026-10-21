@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} frier til {1}.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} bringer det at afslutte forholdet med {1} på banen.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, en fangevogter, taler med {1}, en fange, om at tilslutte sig kolonien.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} starter en samtale med {1}.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} og {1} rejser sig op igen efter deres nævekamp.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} står over {1}, som er slået ud efter deres slagsmål.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} står over {1}, som ligger død efter deres kamp.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Slået fra: kunne ikke starte sammen med en anden mod</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>ord til romancer, frierier og brud</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>ord efter slagsmål, sammenbrud og rekrutteringssamtaler</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>samtaler mellem nogle få samlede kolonister</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Seneste samtaler</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, med {1}: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, alene: {1}</RWAI_Conversations_RecentAlone>

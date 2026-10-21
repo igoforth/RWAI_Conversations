@@ -64,6 +64,7 @@
     <RWAI_ConvBeatMarriageProposal>{0} kosii henkilöä {1}.</RWAI_ConvBeatMarriageProposal>
     <RWAI_ConvBeatBreakup>{0} ottaa puheeksi suhteen lopettamisen henkilön {1} kanssa.</RWAI_ConvBeatBreakup>
     <RWAI_ConvBeatRecruitAttempt>{0}, vanginvartija, keskustelee {1}:n, vangin, kanssa siirtokuntaan liittymisestä.</RWAI_ConvBeatRecruitAttempt>
+    <RWAI_ConvBeatGroupChat>{0} aloittaa keskustelun henkilöiden {1} kanssa.</RWAI_ConvBeatGroupChat>
     <RWAI_ConvBeatFightAftermath>{0} ja {1} nousevat ylös nyrkkitappelunsa jälkeen.</RWAI_ConvBeatFightAftermath>
     <RWAI_ConvBeatFightAftermathOver>{0} seisoo henkeään vetävän henkilön {1} yläpuolella, joka on maassa heidän tappelunsa jälkeen.</RWAI_ConvBeatFightAftermathOver>
     <RWAI_ConvBeatFightAftermathDead>{0} seisoo henkilön {1} yläpuolella, joka makaa kuolleena heidän tappelunsa jälkeen.</RWAI_ConvBeatFightAftermathDead>
@@ -98,6 +99,7 @@
     <RWAI_Conversations_StatusPatchFailed>Pois päältä: ei voinut käynnistyä toisen modin rinnalla</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>sanat romansseille, kosinnoille ja eroille</RWAI_Conversations_FeatureRomances>
     <RWAI_Conversations_FeatureSituations>sanat tappeluiden, mielenterveysromahdusten ja rekrytointikeskustelujen jälkeen</RWAI_Conversations_FeatureSituations>
+    <RWAI_Conversations_FeatureGroups>muutaman kokoontuneen siirtolaisen väliset keskustelut</RWAI_Conversations_FeatureGroups>
     <RWAI_Conversations_Recent>Viimeisimmät keskustelut</RWAI_Conversations_Recent>
     <RWAI_Conversations_RecentWith>{0}, henkilön {1} kanssa: {2}</RWAI_Conversations_RecentWith>
     <RWAI_Conversations_RecentAlone>{0}, yksin: {1}</RWAI_Conversations_RecentAlone>
