@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>Postava {0} zemřela ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>Postava {0} byla neschopná pohybu</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>Postava {0} byla neschopna pohybu ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>Postava {0} byla zabita postavou {1}</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>Postava {0} byla zabita postavou {1} ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>{0} byl k zemi sražen postavou {1}</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>Postavu {0} srazil k zemi {1} ({2})</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>Dříve, dokud nebezpečí trvalo: {0} Teď už je po všem.</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>rozhovory kolonistů</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Vypnuto: nelze spustit spolu s jiným modem</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>slova pro romance, žádosti o ruku a rozchody</RWAI_Conversations_FeatureRomances>

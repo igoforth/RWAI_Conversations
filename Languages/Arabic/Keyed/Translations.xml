@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>مات {0} ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>سقط {0} عاجزًا عن الحركة</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>عَجَزَ {0} عَنِ الحَرَكَةِ ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>قُتل {0} على يد {1}</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>قُتل {0} على يد {1} ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>تم إسقاط {0} بواسطة {1}</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>تم إسقاط {0} بواسطة {1} ({2})</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>في وقت سابق، بينما كان الخطر قائماً: {0} لقد انتهى الأمر الآن.</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>محادثات المستعمرين</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>متوقف: تعذّر تشغيله مع تعديل آخر</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>كلمات الرومانسية، واقتراحات الزواج، وإنهاء العلاقات</RWAI_Conversations_FeatureRomances>

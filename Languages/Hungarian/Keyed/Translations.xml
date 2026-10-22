@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>{0} meghalt ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} cselekvőképtelenné vált</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} cselekvőképtelenné vált ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>{0} meghalt, megölte: {1}</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>{0} lényt megölte: {1} ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>{1} harcképtelenné tette őt: {0}</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>{1} harcképtelenné tette őt: {0} ({2})</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>Korábban, amíg a veszély tartott: {0} Most már vége van.</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>a telepesek beszélgetései</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Kikapcsolva: nem tudott elindulni egy másik mod mellett</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>szövegek a románcokhoz, lánykérésekhez és szakításokhoz</RWAI_Conversations_FeatureRomances>

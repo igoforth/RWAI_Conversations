@@ -29,6 +29,11 @@ internal sealed class PendingConversation
     public bool Forced { get; init; }
     // the beat the situation wrote ("Ada and Bo pick themselves up after their fist fight."), else the def's own
     public string? Seed { get; init; }
+    // a remark's speakers' senses of its event, and the pawns it happened to (their stances join each speaker's)
+    public IReadOnlyList<PerceivedBy>? Perceived { get; init; }
+    public IReadOnlyList<Pawn> About { get; init; } = [];
+    // the one of them the prompt carries a card of and the event stores as talked about (a remark's victim or subject)
+    public Pawn? AboutPawn { get; set; }
     // whether the situation's moment still holds (a break line's break goes on); null when nothing but the speakers'
     // being together decides
     public Func<bool>? Holds { get; init; }
@@ -107,6 +112,7 @@ internal sealed class Conversations(ConversationSettings settings)
     private readonly Stopwatch real = Stopwatch.StartNew();
     private readonly GroupPacer groups = new();
     private ConversationScheduler? scheduler;
+    private Remarks? remarks;
     private (ModelProvider, ModelSize)? schedulerFor;
     private LedgerSession? session;
     private int counter;
@@ -117,6 +123,9 @@ internal sealed class Conversations(ConversationSettings settings)
     public static TraceCategory Feed { get; } = DevLog.Category("Conversations");
 
     public BubbleOverlay Overlay { get; } = new();
+
+    // Event remarks: what the feed's events make colonists say (CONVERSATION.md 26).
+    public Remarks Remarks => remarks ??= new Remarks(this);
 
     public double Now => real.Elapsed.TotalSeconds;
 
@@ -213,7 +222,8 @@ internal sealed class Conversations(ConversationSettings settings)
     // once a token and the lane allow; it starts with the speakers as they are then. Returns the verdict for the dev
     // feed.
     public SchedulerVerdict? Situation(TriggerSpec spec, IReadOnlyList<Pawn> speakers, string seed, ConversationEnding? ending = null,
-        InteractionDef? def = null, PlayLogEntry_Interaction? entry = null, bool forced = false, Func<bool>? holds = null)
+        InteractionDef? def = null, PlayLogEntry_Interaction? entry = null, bool forced = false, Func<bool>? holds = null,
+        IReadOnlyList<PerceivedBy>? perceived = null, IReadOnlyList<Pawn>? about = null)
     {
         var what = $"{spec.Def} {string.Join(", ", speakers.Select(p => p.LabelShort))}";
         if (AICoreMod.Ledger?.Session is not { } current || speakers.Count == 0) return Situations.Skipped(what, "no ledger session");
@@ -241,6 +251,8 @@ internal sealed class Conversations(ConversationSettings settings)
             Ending = ending,
             Entry = entry,
             Holds = holds,
+            Perceived = perceived,
+            About = about ?? [],
         };
         if (verdict.Admitted) Start(conversation);
         else waiting[key] = conversation;
@@ -249,8 +261,8 @@ internal sealed class Conversations(ConversationSettings settings)
 
     private string NextKey(Pawn a, Pawn b) => string.Create(CultureInfo.InvariantCulture, $"c{++counter}:{a.thingIDNumber}:{b.thingIDNumber}");
 
-    // A group's throttle holds its whole set of pawns, and it waits like chitchat for a speaker in view and a bucket over
-    // half full; it follows no event, so its speakers' cooldowns hold it back.
+    // A group's throttle holds its whole set of pawns. A group and a remark wait like chitchat for a speaker in view and a
+    // bucket over half full; they follow no event, so their speakers' cooldowns hold them back.
     private static ConversationCandidate Candidate(string key, TriggerSpec spec, IReadOnlyList<Pawn> speakers, bool intercepted, bool forced)
     {
         var (a, b) = (speakers[0], speakers.Count > 1 ? speakers[1] : speakers[0]);
@@ -268,8 +280,8 @@ internal sealed class Conversations(ConversationSettings settings)
             PairThrottleTicks: spec.PairThrottleTicks,
             Forced: forced,
             // a situation voices what the game just did, which the talk before it may have led to
-            FollowsEvent: !intercepted && !spec.Group,
-            Ambient: spec.Group);
+            FollowsEvent: !intercepted && !spec.Ambient,
+            Ambient: spec.Ambient);
     }
 
     // Whether the pawn speaks in a conversation on its way: written, or queued for the budget.
@@ -339,13 +351,17 @@ internal sealed class Conversations(ConversationSettings settings)
         conversation.Sides = spec.Sides(speakers.Count);
         conversation.Escalations = ConversationCatalog.Offered(spec, lower, rolled);
         conversation.Lines = ConversationCatalog.Lines(spec, rolled, speakers.Count);
-        List<NamedText> names = [.. speakers.SelectMany(GameNames.Of), .. listenerPawns.SelectMany(GameNames.Of), .. GameNames.Colony()];
+        conversation.AboutPawn = spec.Remark ? conversation.About.FirstOrDefault(p => !speakers.Contains(p)) : null;
+        List<NamedText> names = [.. speakers.SelectMany(GameNames.Of), .. listenerPawns.SelectMany(GameNames.Of), .. conversation.About.SelectMany(GameNames.Of), .. GameNames.Colony()];
         conversation.Names = new NameSet(names);
         // in a group each speaker's stances name the other speakers only, which keeps five of them inside the local context
-        var facts = speakers.Select(p => SituationReader.Speaker(p, spec.Group ? speakers : speakers.Concat(listenerPawns))).ToList();
+        // a remark's speakers also stand toward the ones its event happened to
+        IEnumerable<Pawn> others = spec.Group ? speakers : speakers.Concat(listenerPawns).Concat(conversation.About.Where(p => !speakers.Contains(p)));
+        var facts = speakers.Select(p => SituationReader.Speaker(p, others)).ToList();
         // a dyad's card tells what its speaker would tell the other; a group's what it would tell the least close of
-        // everyone present, listeners included, its origin held to the group's share (GroupRules.OriginChars)
-        IReadOnlyList<Pawn> audience = spec.Group ? [.. speakers, .. listenerPawns] : speakers;
+        // everyone present, listeners included, its origin held to the group's share (GroupRules.OriginChars); a remark
+        // is a public moment, so only what its speaker would tell anyone
+        IReadOnlyList<Pawn> audience = spec.Group ? [.. speakers, .. listenerPawns] : spec.Remark ? [] : speakers;
         var maxOrigin = spec.Group ? GroupRules.OriginChars(speakers.Count) : ProfileLimits.MaxOrigin;
         var wire = speakers.Select((p, i) => Speaker(p, facts[i], audience, maxOrigin)).ToList();
         IReadOnlyList<TopicPlan> plans = [];
@@ -356,7 +372,7 @@ internal sealed class Conversations(ConversationSettings settings)
             plans = [.. speakers.Select((p, i) => TopicReader.Plan(i, p, i == 0 ? speakers[1] : initiator, counts[i], facts[i], conversation.Session, tick, TopicSampler.Seed(logId, tick, p.thingIDNumber), audience))];
             talked = TopicReader.Talked(Topics, speakers, tick);
         }
-        else if (recipient is not null)
+        else if (recipient is not null && !spec.Remark)
         {
             var (initiatorCount, recipientCount) = conversation.VanillaTopic is null ? TopicSampler.Counts(spec.Def, Small, TopicSampler.Seed(logId, tick, recipient.thingIDNumber)) : (0, 0);
             plans =
@@ -369,11 +385,15 @@ internal sealed class Conversations(ConversationSettings settings)
         var label = conversation.Def?.label ?? spec.Def;
         // a group's reply fills only the sides it has a choice in; the fixed ones (an initiator's chitchat) apply as offered
         IReadOnlyList<SideOptions> asked = spec.Group ? [.. conversation.Sides.Where(s => s.HasChoice)] : conversation.Sides;
-        var trigger = new ConversationTrigger(spec.Trigger, conversation.Def?.defName, label, spec.Tier, ConversationSeverity.Base(spec, conversation.Ending), seed, null,
-            asked, conversation.Escalations, conversation.Ending);
+        var about = conversation.AboutPawn is { } aboutPawn
+            ? new ConversationAbout(aboutPawn.thingIDNumber, aboutPawn.LabelShort, SituationReader.PublicCard(aboutPawn), aboutPawn.gender == Gender.None ? null : aboutPawn.gender.GetLabel())
+            : null;
+        var trigger = new ConversationTrigger(spec.Trigger, conversation.Def?.defName, label, spec.Tier, ConversationSeverity.Base(spec, conversation.Ending), seed, about,
+            asked, conversation.Escalations, conversation.Ending, conversation.Perceived);
         var phrases = SituationReader.Phrases;
         var sceneText = SituationText.Scene(scene, phrases);
-        var sharedSeqs = recipient is null ? [] : spec.Group
+        // a remark's own event is its seed, so it reads no other
+        var sharedSeqs = recipient is null || spec.Remark ? [] : spec.Group
             ? SituationReader.SharedSeqs(conversation.Session, speakers, conversation.TriggerTick)
             : SituationReader.SharedSeqs(conversation.Session, initiator, recipient, conversation.TriggerTick);
         var listenerWire = listenerPawns.Select(p => new ConversationListener(p.thingIDNumber, p.LabelShort, SituationReader.Activity(p) ?? KeyedText.Text("RWAI_ConvNearby") ?? "nearby")).ToList();
@@ -465,7 +485,9 @@ internal sealed class Conversations(ConversationSettings settings)
         }
         try
         {
-            if (!ConversationApply.Apply(this, conversation, result)) Fallback(conversation, "the reply held no lines");
+            if (ConversationApply.Apply(this, conversation, result)) return;
+            if (conversation.Spec.Remark) Remarks.Dropped(conversation, "the reply held no lines");
+            Fallback(conversation, "the reply held no lines");
         }
         catch (Exception ex)
         {
@@ -482,6 +504,7 @@ internal sealed class Conversations(ConversationSettings settings)
         if (reason.Contains("429", StringComparison.Ordinal) || reason.Contains("limit", StringComparison.OrdinalIgnoreCase) || reason.Contains("throttl", StringComparison.OrdinalIgnoreCase))
             Scheduler.Throttled(Now);
         if (!ReferenceEquals(AICoreMod.Ledger?.Session, conversation.Session)) return;
+        if (conversation.Spec.Remark) Remarks.Dropped(conversation, reason);
         Fallback(conversation, reason);
     }
 
@@ -528,6 +551,7 @@ internal sealed class Conversations(ConversationSettings settings)
         RunDeferred(tick);
         if (waiting.Count > 0) TakeWaiting(now, tick);
         GroupTalk.Scan(this, groups, now, tick);
+        Remarks.Tick(now, tick);
         if (pending.Count == 0) return;
         var timeout = Hosted ? HostedTimeoutSeconds : LocalTimeoutSeconds;
         foreach (var conversation in pending.Values.Where(c => now - c.StartedReal >= timeout || tick - c.TriggerTick >= TimeoutTicks).ToList())
@@ -560,7 +584,10 @@ internal sealed class Conversations(ConversationSettings settings)
     // or let expire are forgotten.
     private void TakeWaiting(double now, long tick)
     {
-        foreach (var key in waiting.Keys.Where(k => !Scheduler.IsQueued(k)).ToList()) _ = waiting.Remove(key);
+        foreach (var key in waiting.Keys.Where(k => !Scheduler.IsQueued(k)).ToList())
+        {
+            if (waiting.Remove(key, out var gone) && gone.Spec.Remark) Remarks.Dropped(gone, "the queue let it expire");
+        }
         while (waiting.Count > 0 && Scheduler.TakeQueued(Gate(), now, tick) is { } candidate)
         {
             if (!waiting.Remove(candidate.Key, out var conversation))
@@ -570,7 +597,9 @@ internal sealed class Conversations(ConversationSettings settings)
             }
             if (!conversation.Speakers.All(Alive) || conversation.Holds?.Invoke() == false)
             {
-                Feed.Debug($"{conversation.Key}: {conversation.Spec.Def} dropped from the queue, {(conversation.Speakers.All(Alive) ? "its moment passed" : "a speaker died")}");
+                var why = conversation.Speakers.All(Alive) ? "its moment passed" : "a speaker died";
+                Feed.Debug($"{conversation.Key}: {conversation.Spec.Def} dropped from the queue, {why}");
+                if (conversation.Spec.Remark) Remarks.Dropped(conversation, why);
                 Scheduler.Withdraw(candidate.Key, tick);
                 continue;
             }
@@ -623,6 +652,7 @@ internal sealed class Conversations(ConversationSettings settings)
         Overlay.Clear();
         scheduler?.Reset();
         groups.Reset();
+        Remarks.Reset();
         session = current;
         if (current is not null) LoadLogIndex(current);
     }

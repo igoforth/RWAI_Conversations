@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>{0} 사망({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0}(이)가 쓰러졌습니다</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0}(이)가 무력화됨({1})</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>{0}이(가) {1}에게 죽임을 당했습니다.</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>{0}(이)가 {1}에게 죽임을 당했습니다 ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>{0}(이)가 {1}(에) 의해 쓰러졌습니다.</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>{0}(이)가 {1}의 {2}(으)로 인해 쓰러졌습니다.</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>조금 전, 위험이 이어지는 동안: {0} 이제 상황이 종료되었습니다.</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>정착민 간의 대화</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>꺼짐: 다른 모드와 함께 시작할 수 없었습니다</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>연애, 구혼 및 결별을 위한 대사</RWAI_Conversations_FeatureRomances>

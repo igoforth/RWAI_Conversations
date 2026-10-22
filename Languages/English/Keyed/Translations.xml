@@ -187,6 +187,16 @@
     <RWAI_ConvEventDowned>{0} went down</RWAI_ConvEventDowned>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} is a person who was incapacitated, {1} the cause. -->
     <RWAI_ConvEventDownedBy>{0} went down ({1})</RWAI_ConvEventDownedBy>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Something that just happened: {0} is the person or animal who died, {1} the one who killed them. -->
+    <RWAI_ConvEventKilledBy>{0} was killed by {1}</RWAI_ConvEventKilledBy>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Something that just happened: {0} is the person or animal who died, {1} the one who killed them, {2} the cause (a gunshot, a cut). -->
+    <RWAI_ConvEventKilledByWith>{0} was killed by {1} ({2})</RWAI_ConvEventKilledByWith>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Something that just happened: {0} is the person or animal knocked down and unable to move, {1} the one who did it. -->
+    <RWAI_ConvEventDownedByAttacker>{0} was brought down by {1}</RWAI_ConvEventDownedByAttacker>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Something that just happened: {0} is the person or animal knocked down and unable to move, {1} the one who did it, {2} the cause (a gunshot, a cut). -->
+    <RWAI_ConvEventDownedByAttackerWith>{0} was brought down by {1} ({2})</RWAI_ConvEventDownedByAttackerWith>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A colonist reacts to something that happened while the colony was under attack, now that the attack is over: {0} is that event, already a whole sentence ending in a full stop. -->
+    <RWAI_ConvRemarkEarlier>Earlier, while the danger lasted: {0} It is over now.</RWAI_ConvRemarkEarlier>
     <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the conversations it writes between colonists. -->
     <RWAI_Conversations_FeatureTalk>colonists' conversations</RWAI_Conversations_FeatureTalk>
     <!-- The status line on the mod's settings card when its changes to the game could not be applied at startup, most likely because of another mod; colonists then talk as in the base game. -->

@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>{0} suri ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} langes rivist välja</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} teovõimetustati ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>{1} tappis isiku {0}</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>{1} tappis isiku {0} ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>{1} lükkas tegelase {0} pikali</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>{1} tegi isiku {0} võitlusvõimetuks ({2})</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>Varem, kui oht veel kestis: {0} Nüüdseks on see läbi.</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>kolonistide vestlused</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Väljas: ei saanud käivituda koos teise modiga</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>sõnad romansside, abieluettepanekute ja lahkuminekute jaoks</RWAI_Conversations_FeatureRomances>

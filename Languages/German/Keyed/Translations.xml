@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>{0} ist gestorben ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} wurde kampfunfähig</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} wurde kampfunfähig ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>{0} wurde von {1} getötet</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>{0} wurde von {1} getötet ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>{0} wurde von {1} zu Boden gebracht</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>{0} wurde von {1} zu Boden gestreckt ({2})</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>Vorhin, während die Gefahr noch andauerte: {0} Jetzt ist es vorbei.</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>Gespräche der Kolonisten</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Aus: konnte neben einer anderen Mod nicht starten</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>Worte für Romanzen, Anträge und Trennungen</RWAI_Conversations_FeatureRomances>

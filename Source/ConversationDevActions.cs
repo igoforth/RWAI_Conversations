@@ -14,7 +14,8 @@ namespace AIConversations;
 // from a menu (a romance, proposal or breakup rolled or with the ending picked), a fight's aftermath for the pair, a
 // break line for one pawn, a recruit talk between a warden and a prisoner, a group talk among the selected pawns and
 // a readout of who the group scan finds gathered; show what a pair knows of each other; dump the game's conversations
-// to RWAI/logs/, and read out the scheduler's budget.
+// to RWAI/logs/; read out the session's remark counts and remark on the last witnessed event on demand; and read out the
+// scheduler's budget.
 internal static class ConversationDevActions
 {
     private static readonly TimeSpan StatusInterval = TimeSpan.FromSeconds(1);
@@ -129,9 +130,26 @@ internal static class ConversationDevActions
             },
             DevActions.Throttled(() => SelectedPair() is { } pair ? $"{pair.A.LabelShort} and {pair.B.LabelShort}{(PairKnowledge.Enabled ? "" : " (setting off)")}" : "select two pawns", StatusInterval),
             () => SelectedPair() is not null && AICoreMod.Ledger?.Session is not null));
+        InstallRemarks(conversations);
         handles.Add(DevActions.Register("Conversations", "Budget",
             () => Conversations.Feed.Info($"{conversations.Readout()}"),
             DevActions.Throttled(conversations.Readout, StatusInterval)));
+    }
+
+    // The remark counts of the session and a remark on the newest event someone saw or heard, forced past the pacing.
+    private static void InstallRemarks(Conversations conversations)
+    {
+        handles.Add(DevActions.Register("Conversations", "Remarks: session counts",
+            () => Conversations.Feed.Info($"Remarks: {conversations.Remarks.Readout()}"),
+            DevActions.Throttled(conversations.Remarks.Readout, StatusInterval)));
+        handles.Add(DevActions.Register("Conversations", "Remark: last witnessed event",
+            () =>
+            {
+                var last = conversations.Remarks.Last ?? throw new InvalidOperationException("no event with witnesses yet this session");
+                Report(last.Label, conversations.Remarks.Consider(last, afterThreat: false, forced: true));
+            },
+            DevActions.Throttled(() => conversations.Remarks.Last is { } last ? $"{last.Label}, severity {last.Envelope.Severity}, {last.Envelope.Pawns.Count(p => p.Role is PawnRole.Witness or PawnRole.Heard)} perceived" : "none yet", StatusInterval),
+            () => conversations.Remarks.Last is not null && AICoreMod.Ledger?.Session is not null));
     }
 
     // The endings the dev action can ask for in place of the roll.

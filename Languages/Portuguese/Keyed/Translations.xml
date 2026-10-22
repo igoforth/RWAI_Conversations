@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>{0} morreu ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} ficou incapacitado</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} ficou incapacitado/a ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>{0} foi morto por {1}</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>{0} foi morto por {1} ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>{0} foi derrubado(a) por {1}</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>{0} foi derrubado(a) por {1} ({2})</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>Mais cedo, enquanto o perigo durava: {0} Já passou.</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>as conversas dos colonos</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Desligado: não pôde arrancar juntamente com outro mod</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>diálogos para romances, propostas e dezoitamentos</RWAI_Conversations_FeatureRomances>

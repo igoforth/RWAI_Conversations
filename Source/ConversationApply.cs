@@ -15,7 +15,8 @@ namespace AIConversations;
 // ending is void, and when the game already set the two fighting it stands without a second start. The lines are
 // stored whatever happened; they play over the pawns while the moment holds (ConversationPlayback: an interaction's
 // reply only near each other and inside its late cut, a situation's wherever the speakers are, whenever it lands before
-// the timeout), and a fight then starts once the last line has played. A romance, proposal or breakup applies the
+// the timeout; a remark's only near and inside the late cut, as a reaction), and a fight then starts once the last
+// line has played. A romance, proposal or breakup applies the
 // outcome the game rolled through its held worker (Outcomes), and the worker's letter arrives with the lines on its log
 // entry.
 internal static class ConversationApply
@@ -42,7 +43,9 @@ internal static class ConversationApply
             if (!sameMap) escalation = ConversationEscalation.None;
         }
         var tick = (long)Find.TickManager.TicksGame;
-        var notPlayed = ConversationPlayback.NotPlayed(conversation.Accompanies, service.Now - conversation.StartedReal, allAlive, sameMap, near, conversation.Holds?.Invoke() ?? true);
+        // a remark is a reaction: like an interaction's reply it plays only near and in time, else the moment is gone
+        var accompanies = conversation.Accompanies && !conversation.Spec.Remark;
+        var notPlayed = ConversationPlayback.NotPlayed(accompanies, service.Now - conversation.StartedReal, allAlive, sameMap, near, conversation.Holds?.Invoke() ?? true);
         var played = notPlayed is null;
 
         foreach (var side in sides)
@@ -89,7 +92,7 @@ internal static class ConversationApply
             conversation.TriggerTick,
             refs[0],
             refs,
-            null,
+            conversation.AboutPawn is { } about ? Ref(about) : null,
             conversation.Place,
             stored,
             storedSides,
@@ -119,6 +122,7 @@ internal static class ConversationApply
                 Finished = escalation == ConversationEscalation.SocialFight && !fighting ? () => FightAfterLines(conversation) : null,
             });
         }
+        if (conversation.Spec.Remark) service.Remarks.Applied(conversation, notPlayed);
         Conversations.Feed.Info($"{conversation.Key} event {seq}: {conversation.Spec.Def} {string.Join(" and ", speakers.Select(p => p.LabelShort))}, {lines.Count} lines, {string.Join(", ", storedSides.Select(s => $"{s.From}->{s.To} {s.Thought} {s.Opinion}"))}, {ConversationWords.Of(escalation)}{(fighting ? " (already fighting)" : "")}{(ending is { } word ? $", {word}" : "")}{(notPlayed is null ? "" : $", not played ({notPlayed})")}, gist {result.Gist ?? "none"}, used {string.Join(", ", topics.Select(t => $"{t.Speaker}:{t.Kind}:{t.Key}"))}");
         return true;
     }

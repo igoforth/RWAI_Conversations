@@ -40,7 +40,8 @@ internal static class PairKnowledge
     public static Plan? For(PendingConversation conversation, TopicPhrases phrases)
     {
         var speakers = conversation.Speakers;
-        if (!Enabled || speakers.Count < 2) return null;
+        // a remark is a reaction in passing, not a talk that teaches anything
+        if (!Enabled || speakers.Count < 2 || conversation.Spec.Remark) return null;
         var language = UpdateLanguage.ActiveLanguage;
         var asks = AcquaintanceRules.Asks(true, Conversations.Hosted, speakers.Count);
         asked.AddOrUpdate(conversation, new Asked(language, asks));

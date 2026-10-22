@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What colonists never remark on: messages the game re-sends as routine, by their translation key, and defs by name.
+       Another mod adds its own with a RemarkDenyDef of any defName, or marks its def with
+       <li Class="AICore.RWAIEventExtension"><remark>false</remark></li>. -->
+  <AIConversations.RemarkDenyDef>
+    <defName>RWAI_RemarkDenyVanilla</defName>
+    <messageKeys>
+      <!-- a critical alert announcing itself again ("Critical alert: Colonist needs rescue") -->
+      <li>MessageCriticalAlert</li>
+      <!-- "... is fully healed." -->
+      <li>MessageFullyHealed</li>
+      <!-- "... is no longer incapable of walking." -->
+      <li>MessageNoLongerDowned</li>
+      <!-- a caravan leaving the map -->
+      <li>MessageFormedCaravan</li>
+      <li>MessageCaravanArrivedAtDestination</li>
+    </messageKeys>
+  </AIConversations.RemarkDenyDef>
+</Defs>

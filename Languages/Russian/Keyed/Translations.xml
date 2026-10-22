@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>{0} погибает ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} теряет способность двигаться</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>Персонаж {0} потерял(а) способность двигаться ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>Персонаж {0} был убит {1}</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>{0} убит(а): {1} ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>{1} сбивает с ног {0}</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>{1} сбивает с ног: {0} ({2})</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>Ранее, пока грозила опасность: {0} Теперь всё позади.</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>разговоры колонистов</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Выключено: не удалось запустить вместе с другим модом</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>тексты романтических отношений, предложений руки и сердца и расставаний</RWAI_Conversations_FeatureRomances>

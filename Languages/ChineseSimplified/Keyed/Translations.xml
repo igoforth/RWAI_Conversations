@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>{0}已死亡（死因：{1}）</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0}倒下了</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0}倒下了（{1}）</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>{0}被{1}杀害了</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>{0}被{1}杀死了（{2}）</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>{0}被{1}击倒了</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>{0}被{1}击倒了（{2}）</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>早些时候，当危险尚未过去时：{0}现已化险为夷。</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>殖民者之间的对话</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>已关闭：无法与另一个模组同时启动</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>恋爱、求婚与分手的对话文本</RWAI_Conversations_FeatureRomances>

@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>{0}已死亡（死因：{1}）</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0}倒下了</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0}倒下了（{1}）</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>{0}被{1}殺害了</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>{0}被{1}殺死了 ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>{0}被{1}擊倒了</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>{0}被{1}擊倒了（{2}）</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>早前在危險持續期間：{0}現在已經結束了。</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>殖民者之間的對話</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>已關閉：無法與另一個模組同時啟動</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>浪漫戀情、求婚與分手對話</RWAI_Conversations_FeatureRomances>

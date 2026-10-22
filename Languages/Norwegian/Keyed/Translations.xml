@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>{0} døde ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} gikk i bakken</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} ble satt ut av spill ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>{0} ble drept av {1}</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>{0} ble drept av {1} ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>{0} ble slått ut av {1}</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>{0} ble felt av {1} ({2})</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>Tidligere, mens faren pågikk: {0} Det er over nå.</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>kolonistenes samtaler</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Av: kunne ikke starte sammen med en annen mod</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>ord for romanser, frierier og brudd</RWAI_Conversations_FeatureRomances>

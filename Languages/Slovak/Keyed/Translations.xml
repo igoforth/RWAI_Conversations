@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>Postava {0} zomrela ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} bol(a) incapacitovaný(á)</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} bol(a) neschopný(á) pohybu ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>Postavu {0} zabil {1}</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>Postava {0} bola zabitá postavou {1} ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>Postavu {0} zrazil k zemi {1}</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>Postava {0} bola zrazená k zemi postavou {1} ({2})</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>Skôr, kým trvalo nebezpečenstvo: {0} Už je po všetkom.</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>rozhovory kolonistov</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Vypnuté: nedá sa spustiť spolu s iným modom</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>texty pre romance, žiadosti o ruku a rozchody</RWAI_Conversations_FeatureRomances>

@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>{0} is overleden ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} raakte uitgeschakeld</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} raakte uitgeschakeld ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>{0} is gedood door {1}</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>{0} is gedood door {1} ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>{0} is neergehaald door {1}</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>{0} is neergehaald door {1} ({2})</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>Eerder, terwijl het gevaar voortduurde: {0} Het is nu voorbij.</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>gesprekken tussen kolonisten</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Uit: kon niet starten naast een andere mod</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>tekst voor romances, huwelijksaanzoeken en relatiebreuken</RWAI_Conversations_FeatureRomances>

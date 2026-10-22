@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>{0} è morto ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} è a terra</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} è finito a terra ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>{0} è stato ucciso da {1}</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>{0} è stato ucciso da {1} ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>{0} è stato atterrato da {1}</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>{0} è stato atterrato da {1} ({2})</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>Prima, mentre durava il pericolo: {0} Ora è finita.</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>le conversazioni dei coloni</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Disattivata: non è riuscita ad avviarsi insieme a un'altra mod</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>dialoghi per storie d'amore, proposte di matrimonio e rotture</RWAI_Conversations_FeatureRomances>

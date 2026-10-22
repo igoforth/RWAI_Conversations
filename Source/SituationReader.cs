@@ -317,6 +317,10 @@ internal static class SituationReader
         return ThinCard(pawn);
     }
 
+    // The card of a pawn spoken of in public (a remark's victim): what it would tell anyone, else the thin card; a pawn
+    // without a profile is not offered one for it (a raider who fell is no one to write a life for).
+    public static string PublicCard(Pawn pawn) => AICoreMod.Profiles?.VoiceCard(pawn.thingIDNumber, 0) ?? ThinCard(pawn);
+
     // The newest events, within two in-game days, that both pawns took part in, from the session's projection; their
     // own past conversations are left to the "already talked about" line (TopicReader.Talked).
     public static IReadOnlyList<long> SharedSeqs(LedgerSession session, Pawn a, Pawn b, long tick)
@@ -351,7 +355,9 @@ internal static class SituationReader
         What(stored) is { } what ? Frame("RWAI_ConvLabeled", "{0}: {1}", TopicReader.Ago(nowTick - stored.Tick).CapitalizeFirst(), what) : null;
 
     // What an event was, without when: the same line Describe dates.
-    public static string? What(StoredEvent stored) => stored.DecodePayload() switch
+    public static string? What(StoredEvent stored) => stored.DecodePayload() is { } payload ? What(payload) : null;
+
+    public static string? What(EventPayload payload) => payload switch
     {
         EventPayload.Conversation c => Talked(c),
         EventPayload.Interaction i => Frame("RWAI_ConvLabeled", "{0}: {1}", i.Recipient is { } r ? Names([i.Initiator, r]) : i.Initiator.Name, i.Label),
@@ -364,6 +370,37 @@ internal static class SituationReader
         EventPayload.Thought t => Frame("RWAI_ConvLabeled", "{0}: {1}", t.Pawn.Name, t.Label),
         _ => null,
     };
+
+    // What a remark reacts to, as a sentence: who did a death or a downing when the payload names them, an incident's or
+    // a letter's label with the opening of its text (where a raid came from, who arrived), else What's line.
+    public static string? Remarked(EventPayload payload)
+    {
+        var what = payload switch
+        {
+            EventPayload.Death { Killer: { } killer } d when killer.Id != d.Pawn.Id => d.Cause is null
+                ? Frame("RWAI_ConvEventKilledBy", "{0} was killed by {1}", d.Pawn.Name, killer.Name)
+                : Frame("RWAI_ConvEventKilledByWith", "{0} was killed by {1} ({2})", d.Pawn.Name, killer.Name, d.Cause),
+            EventPayload.Downed { Attacker: { } attacker } d when attacker.Id != d.Pawn.Id => d.Cause is null
+                ? Frame("RWAI_ConvEventDownedByAttacker", "{0} was brought down by {1}", d.Pawn.Name, attacker.Name)
+                : Frame("RWAI_ConvEventDownedByAttackerWith", "{0} was brought down by {1} ({2})", d.Pawn.Name, attacker.Name, d.Cause),
+            EventPayload.Incident { LetterText: { Length: > 0 } text } i => Frame("RWAI_ConvLabeled", "{0}: {1}", i.LetterLabel ?? i.Label, RemarkText.Opening(text)),
+            EventPayload.Letter { Text: { Length: > 0 } text } l when !string.Equals(text, l.Label, StringComparison.Ordinal) => Frame("RWAI_ConvLabeled", "{0}: {1}", l.Label, RemarkText.Opening(text)),
+            _ => What(payload),
+        };
+        return what is null ? null : Sentence(what);
+    }
+
+    // A remark's seed: what happened, said as just now; one held through a threat and let go after it, as earlier.
+    public static string? RemarkSeed(EventPayload payload, bool afterThreat) => Remarked(payload) is not { } what ? null
+        : afterThreat ? Frame("RWAI_ConvRemarkEarlier", "Earlier, while the danger lasted: {0} It is over now.", what)
+        : what;
+
+    // The text closed as a sentence, with the language's full stop unless it already ends on a mark.
+    private static string Sentence(string text)
+    {
+        var trimmed = text.TrimEnd();
+        return trimmed.Length > 0 && ".!?…。！？؟".Contains(trimmed[^1], StringComparison.Ordinal) ? trimmed : trimmed + Phrases.FullStop;
+    }
 
     // Never a line of what was said: a quoted line reads as a template, and the next talk opens with it again.
     private static string Talked(EventPayload.Conversation c)

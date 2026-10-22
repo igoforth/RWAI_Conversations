@@ -92,6 +92,7 @@
         <Compile Include="HoldPatches.cs" />
         <Compile Include="Outcomes.cs" />
         <Compile Include="PairKnowledge.cs" />
+        <Compile Include="Remarks.cs" />
         <Compile Include="SituationPatches.cs" />
         <Compile Include="SituationReader.cs" />
         <Compile Include="TopicCapture.cs" />
@@ -107,6 +108,7 @@
          these and nothing else. The assembly is named so a stray DLL under Assemblies/ never ships. -->
     <ItemGroup Label="Workshop">
         <ModShip Include="About" />
+        <ModShip Include="Defs" />
         <ModShip Include="$(RimWorldVersion)/Assemblies/$(AssemblyName).dll" />
         <ModShip Include="Languages" />
         <ModShip Include="LoadFolders.xml" />

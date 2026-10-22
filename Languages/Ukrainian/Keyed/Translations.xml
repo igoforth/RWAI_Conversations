@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>{0} помер(ла) ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} втратив(ла) здатність рухатися</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} втратив(ла) спроможність рухатися ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>{0} був убитий {1}</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>{0} було вбито {1} ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>{1} збиває з ніг {0}</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>{0} знерухомлений(-а): {1} ({2})</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>Раніше, поки тривала небезпека: {0} Тепер усе минулося.</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>розмови колоністів</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Вимкнено: не вдалося запустити разом з іншим модом</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>слова для романів, пропозицій і розривів стосунків</RWAI_Conversations_FeatureRomances>

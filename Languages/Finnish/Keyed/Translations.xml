@@ -98,6 +98,11 @@
     <RWAI_ConvEventDiedOf>{0} kuoli ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventDowned>{0} tuupertui</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} tuupertui ({1})</RWAI_ConvEventDownedBy>
+    <RWAI_ConvEventKilledBy>{1} tappoi henkilön {0}</RWAI_ConvEventKilledBy>
+    <RWAI_ConvEventKilledByWith>{1} tappoi hahmon {0} ({2})</RWAI_ConvEventKilledByWith>
+    <RWAI_ConvEventDownedByAttacker>{1} kaatoi hahmon {0}</RWAI_ConvEventDownedByAttacker>
+    <RWAI_ConvEventDownedByAttackerWith>{1} kaatoi hahmon {0} maahan ({2})</RWAI_ConvEventDownedByAttackerWith>
+    <RWAI_ConvRemarkEarlier>Aiemmin, vaaran vielä kestäessä: {0} Se on nyt ohi.</RWAI_ConvRemarkEarlier>
     <RWAI_Conversations_FeatureTalk>siirtolaisten keskustelut</RWAI_Conversations_FeatureTalk>
     <RWAI_Conversations_StatusPatchFailed>Pois päältä: ei voinut käynnistyä toisen modin rinnalla</RWAI_Conversations_StatusPatchFailed>
     <RWAI_Conversations_FeatureRomances>sanat romansseille, kosinnoille ja eroille</RWAI_Conversations_FeatureRomances>
