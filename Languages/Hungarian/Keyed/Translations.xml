@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>épp ezzel foglalatoskodik</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>valami a közelben</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>{0} kapcsán ismert:</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>épp most történik</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} a közelben fekszik magatehetetlenül és vérzik: körülbelül {1} van hátra ellátás nélkül.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} magatehetetlenül fekszik a közelben.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} meghalt {1}.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Ellenségek vannak a közelben; a kolónia veszélyben van.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>a közelben</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>gyerekkora: {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} beszélgetett ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0} meghalt</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} meghalt ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{1} elhurcolta {0}-t</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} cselekvőképtelenné vált</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} cselekvőképtelenné vált ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} meghalt, megölte: {1}</RWAI_ConvEventKilledBy>

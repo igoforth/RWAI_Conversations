@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>zajęte czymś</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>coś w pobliżu</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>wiedza o: {0}</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>dzieje się teraz</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} leży ranny obok i krwawi: zostało około {1} bez udzielenia pomocy.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} leży ranny i bezsilny w pobliżu.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} zmarł(a) {1}.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Wrogowie są w pobliżu; kolonia jest w niebezpieczeństwie.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>obok</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>wychowywał(a) się jako {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} rozmawiali ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>Postać {0} zginęła</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} zmarł/a ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{0} został(a) porwany(a) przez {1}</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} padł(a) na ziemię</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} został(a) powalony/a ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} został(a) zabity(a) przez {1}</RWAI_ConvEventKilledBy>

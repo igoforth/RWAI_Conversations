@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>impegnato in</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>qualcosa lì vicino</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>cosa sa di {0}</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>in corso ora</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} giace a terra nelle vicinanze, sanguinando: restano circa {1} senza cure.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} giace a terra ferito nelle vicinanze.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} è morto/a {1}.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>I nemici sono vicini; la colonia è in pericolo.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>nelle vicinanze</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>è cresciuto/a come {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} hanno parlato ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0} è morto/a</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} è morto ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{0} è stato portato via da {1}</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} è a terra</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} è finito a terra ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} è stato ucciso da {1}</RWAI_ConvEventKilledBy>

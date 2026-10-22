@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>bezig met</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>iets in de buurt</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>bekend over {0}</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>speelt zich nu af</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} ligt dichtbij neergeveld te bloeden: nog ongeveer {1} zonder verzorging.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} ligt gewond en hulpeloos dichtbij.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} is {1} overleden.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Er zijn vijanden in de buurt; de kolonie is in gevaar.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>in de buurt</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>groeide op als {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} spraken ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0} is overleden</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} is overleden ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{0} is ontvoerd door {1}</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} raakte uitgeschakeld</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} raakte uitgeschakeld ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} is gedood door {1}</RWAI_ConvEventKilledBy>

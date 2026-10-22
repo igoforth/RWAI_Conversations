@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>şununla meşgul</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>yakında bir şey</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>{0} hakkında bilinenler</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>şu anda yaşanıyor</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} yakında yaralı ve çaresiz halde yatıyor, kan kaybediyor: müdahale edilmezse yaklaşık {1} kaldı.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} yakınlarda yaralı ve çaresizce yatıyor.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0}, {1} öldü.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Düşmanlar yakında; koloni tehlikede.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>yakınlarda</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>{0} olarak büyüdü</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} konuştu ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0} öldü</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} öldü ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{0}, {1} tarafından kaçırıldı</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} yere serildi</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} iş göremez hale geldi ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0}, {1} tarafından öldürüldü</RWAI_ConvEventKilledBy>

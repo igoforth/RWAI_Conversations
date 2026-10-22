@@ -54,8 +54,8 @@ internal static class BubbleTimeline
 }
 
 // One conversation playing over the map: the speakers in line order's index space, the lines' rendered text with
-// whether each is an unspoken thought, and what follows once the last line has played (a fight that waited for the
-// words).
+// whether each is an unspoken thought, what follows once the last line has played (a fight that waited for the words),
+// and whether a remark may stop it (PendingConversation.Yields).
 internal sealed class Playback(string key, IReadOnlyList<Pawn> speakers, IReadOnlyList<(int Speaker, string Text, bool Thought)> lines, int priority)
 {
     public string Key { get; } = key;
@@ -64,6 +64,7 @@ internal sealed class Playback(string key, IReadOnlyList<Pawn> speakers, IReadOn
     public int Priority { get; } = priority;
     public double Clock { get; set; }
     public Action? Finished { get; init; }
+    public bool Yields { get; init; }
     public IReadOnlyList<int> Lengths { get; } = [.. lines.Select(l => BubbleTimeline.Length(l.Text))];
     public bool Done => Clock >= BubbleTimeline.Total(Lengths);
 }
@@ -108,6 +109,18 @@ internal sealed class BubbleOverlay
         _ = playing.RemoveAll(replaced.Contains);
         playing.Add(playback);
         foreach (var cut in replaced) Finish(cut);
+    }
+
+    // Stops every playing conversation that yields and has one of these speakers (a remark takes the moment); what
+    // follows each runs now. Returns their keys.
+    public IReadOnlyList<string> Cut(IReadOnlyList<Pawn> speakers)
+    {
+        ArgumentNullException.ThrowIfNull(speakers);
+        var cut = playing.Where(p => p.Yields && p.Speakers.Any(speakers.Contains)).ToList();
+        if (cut.Count == 0) return [];
+        _ = playing.RemoveAll(cut.Contains);
+        foreach (var playback in cut) Finish(playback);
+        return [.. cut.Select(p => p.Key)];
     }
 
     public void Clear()

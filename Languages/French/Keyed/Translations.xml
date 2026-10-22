@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>occupé à</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>quelque chose à proximité</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>ce qu'on sait sur {0}</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>se déroule actuellement</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} gît à terre à proximité et saigne : environ {1} restant sans soins.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} gît à terre sans défense à proximité.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} est mort(e) il y a {1}.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Des ennemis sont à proximité ; la colonie est en danger.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>à proximité</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>a grandi en tant que {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} ont discuté ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0} est mort(e)</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} est mort(e) ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{0} a été emporté(e) par {1}</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} s'est effondré(e)</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} s'est effondré(e) ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} a été tué par {1}</RWAI_ConvEventKilledBy>

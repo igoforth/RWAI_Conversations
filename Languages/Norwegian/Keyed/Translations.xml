@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>i gang med</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>noe i nærheten</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>kjent om {0}</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>skjer nå</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} ligger nede i nærheten og blør: omtrent {1} igjen uten behandling.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} ligger skadet og hjelpeløs på bakken i nærheten.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} døde for {1}.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Fiender er i nærheten; kolonien er i fare.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>i nærheten</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>vokste opp som {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} snakket sammen ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0} døde</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} døde ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{0} ble båret vekk av {1}</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} gikk i bakken</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} ble satt ut av spill ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} ble drept av {1}</RWAI_ConvEventKilledBy>

@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>parajasti ametis</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>midagi lähedal</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>teada olev teave isiku {0} kohta</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>praegu toimumas</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} lamab läheduses maas ja veritseb: ilma ravita on jäänud umbes {1}.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} lamab läheduses abitult maas.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} suri {1}.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Vaenlased on lähedal; asundus on ohus.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>lähedal</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>kasvas üles kui {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} rääkisid ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0} suri</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} suri ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{1} viis isiku {0} vägisi minema</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} langes rivist välja</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} teovõimetustati ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{1} tappis isiku {0}</RWAI_ConvEventKilledBy>

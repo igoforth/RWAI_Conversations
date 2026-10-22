@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>取り組んでいること</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>近くにあるもの</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>{0}について知っていること</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>現在起きていること</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0}が近くで倒れて出血しています。手当てをしなければ残り約{1}です。</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>すぐ近くで{0}が倒れて動けなくなっています。</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{1}に{0}が死亡しました。</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>敵が接近しています。コロニーが危険に晒されています。</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0}（{1}）</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>近くにたたずんでいる</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>{0}として育った</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0}が話しました（{1}）</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0}が死亡した</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0}が死亡しました（原因: {1}）</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{0}は{1}に連れ去られた</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0}が倒れました</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0}が倒れました（{1}）</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0}は{1}によって殺害されました</RWAI_ConvEventKilledBy>

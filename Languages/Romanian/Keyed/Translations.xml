@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>ocupat cu</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>ceva în apropiere</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>știut despre {0}</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>se întâmplă acum</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} zace prăbușit(ă) în apropiere și sângerează: mai are aproximativ {1} fără îngrijiri.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} zace la pământ în apropiere.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} a murit {1}.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Dușmanii sunt aproape; colonia este în pericol.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>în apropiere</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>a crescut ca {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} au vorbit ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0} a murit</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} a murit ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{0} a fost răpit(ă) și cărat(ă) de {1}</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} a fost incapacitat</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} a fost incapacitat ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} a fost ucis de {1}</RWAI_ConvEventKilledBy>

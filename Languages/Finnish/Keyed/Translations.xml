@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>puuhaa nyt</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>jotain lähellä</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>tietoa henkilöstä {0}</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>tapahtuu juuri nyt</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} makaa toimintakyvyttömänä lähistöllä ja vuotaa verta: noin {1} jäljellä ilman hoitoa.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} makaa toimintakyvyttömänä lähistöllä.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} kuoli {1}.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Vihollisia on lähellä; siirtokunta on vaarassa.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>lähistöllä</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>kasvoi nimikkeellä {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} keskustelivat ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0} kuoli</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} kuoli ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{1} kaappasi henkilön {0} mukaansa</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} tuupertui</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} tuupertui ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{1} tappoi henkilön {0}</RWAI_ConvEventKilledBy>

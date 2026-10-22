@@ -363,6 +363,7 @@ internal static class SituationReader
         EventPayload.Interaction i => Frame("RWAI_ConvLabeled", "{0}: {1}", i.Recipient is { } r ? Names([i.Initiator, r]) : i.Initiator.Name, i.Label),
         EventPayload.Death d => d.Cause is null ? Frame("RWAI_ConvEventDied", "{0} died", d.Pawn.Name) : Frame("RWAI_ConvEventDiedOf", "{0} died ({1})", d.Pawn.Name, d.Cause),
         EventPayload.Downed d => d.Cause is null ? Frame("RWAI_ConvEventDowned", "{0} went down", d.Pawn.Name) : Frame("RWAI_ConvEventDownedBy", "{0} went down ({1})", d.Pawn.Name, d.Cause),
+        EventPayload.CarriedOff c => Frame("RWAI_ConvEventCarriedOff", "{0} was carried off by {1}", c.Pawn.Name, c.Carrier.Name),
         EventPayload.MentalState m => Frame("RWAI_ConvLabeled", "{0}: {1}", m.Pawn.Name, m.Label),
         EventPayload.Incident i => i.LetterLabel ?? i.Label,
         EventPayload.Tale t => Frame("RWAI_ConvLabeled", "{0}: {1}", t.Label, Names(t.Pawns)),

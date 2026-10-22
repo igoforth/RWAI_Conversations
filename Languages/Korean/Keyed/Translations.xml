@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>지금 하고 있는 일</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>근처에 있는 것</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>{0}에 대해 알고 있는 사실</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>현재 일어나는 일</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0}(이)가 근처에 쓰러져 피를 흘리고 있습니다. 치료하지 않으면 약 {1} 남았습니다.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>근처에 {0}(이)가 쓰러져 있습니다.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0}이(가) {1} 전에 사망했습니다.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>적이 근처에 있습니다. 정착지가 위험에 처했습니다.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>근처에 있음</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>{0}(으)로 성장함</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0}이(가) 대화를 나눴습니다 ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0}(이)가 사망했습니다</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} 사망({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{0}(이)가 {1}에게 납치당함</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0}(이)가 쓰러졌습니다</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0}(이)가 무력화됨({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0}이(가) {1}에게 죽임을 당했습니다.</RWAI_ConvEventKilledBy>

@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>gerade beschäftigt mit</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>etwas in der Nähe</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>bekannt über {0}</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>Aktuelles Geschehen</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} liegt verwundet in der Nähe und blutet: ungefähr {1} verbleiben ohne Behandlung.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} liegt ganz in der Nähe verwundet am Boden.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} ist vor {1} gestorben.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Feinde sind in der Nähe; die Kolonie ist in Gefahr.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>in der Nähe</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>wuchs als {0} auf</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} haben gesprochen ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0} ist gestorben</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} ist gestorben ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{0} wurde von {1} verschleppt</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} wurde kampfunfähig</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} wurde kampfunfähig ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} wurde von {1} getötet</RWAI_ConvEventKilledBy>

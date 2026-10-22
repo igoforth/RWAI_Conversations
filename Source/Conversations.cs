@@ -78,6 +78,9 @@ internal sealed class PendingConversation
 
     // nothing of vanilla's waits on it: words only, and a failure means no words
     public bool Accompanies => Def is null || !ConversationCatalog.Held.Contains(Spec);
+
+    // a remark may cut it short (TriggerSpec.Yields), unless vanilla's roll made it a fight
+    public bool Yields => Spec.Yields && FightRoll != true;
 }
 
 // What a log entry shows under vanilla's sentence: the speakers as the event named them and the stored lines.
@@ -281,11 +284,45 @@ internal sealed class Conversations(ConversationSettings settings)
             Forced: forced,
             // a situation voices what the game just did, which the talk before it may have led to
             FollowsEvent: !intercepted && !spec.Ambient,
-            Ambient: spec.Ambient);
+            Ambient: spec.Ambient,
+            Yields: spec.Yields,
+            Interrupts: spec.Remark);
     }
 
     // Whether the pawn speaks in a conversation on its way: written, or queued for the budget.
     public bool Busy(Pawn pawn) => pending.Values.Concat(waiting.Values).Any(c => !c.Done && c.Speakers.Contains(pawn));
+
+    // The conversation on its way that keeps the pawn from remarking (one that does not yield), and whether it is queued
+    // rather than written; null when there is none.
+    public (PendingConversation Conversation, bool Queued)? Blocking(Pawn pawn)
+    {
+        if (pending.Values.FirstOrDefault(c => !c.Done && !c.Yields && c.Speakers.Contains(pawn)) is { } written) return (written, false);
+        return waiting.Values.FirstOrDefault(c => !c.Done && !c.Yields && c.Speakers.Contains(pawn)) is { } queued ? (queued, true) : null;
+    }
+
+    // The deaths the feed wrote lately, per map, for the urgent topics (UrgentTopics).
+    public RecentDeaths Deaths { get; } = new();
+
+    // A remark begins: every talk that yields and shares a speaker with it is cut short. One written is cancelled and
+    // fails (a held chitchat runs vanilla's parts, a group talk leaves no words), one queued leaves the queue, and one
+    // playing stops (its lines stay stored).
+    private void CutShort(PendingConversation remark)
+    {
+        var speakers = remark.Speakers;
+        foreach (var talk in pending.Values.Where(c => c != remark && !c.Done && c.Yields && c.Speakers.Any(speakers.Contains)).ToList())
+        {
+            if (talk.JobId is { } id) AICoreMod.Client.Cancel(id);
+            Feed.Debug($"{talk.Key}: {talk.Spec.Def} cut short by {remark.Key}");
+            Failed(talk, $"cut short by a remark ({remark.Key})");
+        }
+        foreach (var talk in waiting.Values.Where(c => c.Yields && c.Speakers.Any(speakers.Contains)).ToList())
+        {
+            _ = waiting.Remove(talk.Key);
+            _ = Scheduler.Unqueue(talk.Key);
+            Feed.Debug($"{talk.Key}: {talk.Spec.Def} taken from the queue for {remark.Key}");
+        }
+        foreach (var key in Overlay.Cut(speakers)) Feed.Debug($"{key}: stopped playing for {remark.Key}");
+    }
 
     // Whether a group talk could be admitted at all now: the gate's switches, before the scan reads the map.
     public bool GroupsOn => Gate() is { Online: true, LimitOk: true, Recording: true, Enabled: true };
@@ -294,6 +331,7 @@ internal sealed class Conversations(ConversationSettings settings)
     private void Start(PendingConversation conversation)
     {
         conversation.StartedReal = Now;
+        if (conversation.Spec.Remark) CutShort(conversation);
         pending[conversation.Key] = conversation;
         try
         {
@@ -329,7 +367,13 @@ internal sealed class Conversations(ConversationSettings settings)
         var tick = conversation.TriggerTick;
         var logId = conversation.Entry?.LogID;
         if (conversation.Ordered) Outcomes.OrderedRomanceStarted(initiator);
-        if (spec.IsChitchat && recipient is not null && TopicSampler.VanillaTopicTurn(logId, tick))
+        // vanilla's roll made this talk a fight: it no longer yields to a remark
+        if (conversation.FightRoll == true && spec.Yields) Scheduler.Firm(conversation.Key, Now);
+        // what cannot wait, per speaker (a remark draws nothing, so it reads none)
+        var urgentNamed = new List<Pawn>();
+        IReadOnlyList<IReadOnlyList<TopicSituation>> urgent = spec.Remark ? [] : [.. speakers.Select(p => TopicReader.Urgent(p, speakers, Deaths, tick, urgentNamed))];
+        var anyUrgent = urgent.Any(u => u.Count > 0);
+        if (spec.IsChitchat && recipient is not null && TopicSampler.VanillaTopicTurn(logId, tick, anyUrgent))
             conversation.VanillaTopic = TopicReader.VanillaTopic(conversation.Entry, initiator, logId, tick);
         var seed = conversation.Seed
             ?? (conversation.VanillaTopic is { } topic && recipient is not null
@@ -352,7 +396,9 @@ internal sealed class Conversations(ConversationSettings settings)
         conversation.Escalations = ConversationCatalog.Offered(spec, lower, rolled);
         conversation.Lines = ConversationCatalog.Lines(spec, rolled, speakers.Count);
         conversation.AboutPawn = spec.Remark ? conversation.About.FirstOrDefault(p => !speakers.Contains(p)) : null;
-        List<NamedText> names = [.. speakers.SelectMany(GameNames.Of), .. listenerPawns.SelectMany(GameNames.Of), .. conversation.About.SelectMany(GameNames.Of), .. GameNames.Colony()];
+        List<NamedText> names = [.. speakers.SelectMany(GameNames.Of), .. listenerPawns.SelectMany(GameNames.Of), .. conversation.About.SelectMany(GameNames.Of),
+            .. urgentNamed.SelectMany(GameNames.Of), .. GameNames.Colony(),
+        ];
         conversation.Names = new NameSet(names);
         // in a group each speaker's stances name the other speakers only, which keeps five of them inside the local context
         // a remark's speakers also stand toward the ones its event happened to
@@ -369,7 +415,7 @@ internal sealed class Conversations(ConversationSettings settings)
         if (spec.Group)
         {
             var counts = TopicSampler.GroupCounts(speakers.Count, Small);
-            plans = [.. speakers.Select((p, i) => TopicReader.Plan(i, p, i == 0 ? speakers[1] : initiator, counts[i], facts[i], conversation.Session, tick, TopicSampler.Seed(logId, tick, p.thingIDNumber), audience))];
+            plans = [.. speakers.Select((p, i) => TopicReader.Plan(i, p, i == 0 ? speakers[1] : initiator, counts[i], facts[i], conversation.Session, tick, TopicSampler.Seed(logId, tick, p.thingIDNumber), urgent[i], audience))];
             talked = TopicReader.Talked(Topics, speakers, tick);
         }
         else if (recipient is not null && !spec.Remark)
@@ -377,8 +423,8 @@ internal sealed class Conversations(ConversationSettings settings)
             var (initiatorCount, recipientCount) = conversation.VanillaTopic is null ? TopicSampler.Counts(spec.Def, Small, TopicSampler.Seed(logId, tick, recipient.thingIDNumber)) : (0, 0);
             plans =
             [
-                TopicReader.Plan(0, initiator, recipient, initiatorCount, facts[0], conversation.Session, tick, TopicSampler.Seed(logId, tick, initiator.thingIDNumber)),
-                TopicReader.Plan(1, recipient, initiator, recipientCount, facts[1], conversation.Session, tick, TopicSampler.Seed(logId, tick, recipient.thingIDNumber)),
+                TopicReader.Plan(0, initiator, recipient, initiatorCount, facts[0], conversation.Session, tick, TopicSampler.Seed(logId, tick, initiator.thingIDNumber), urgent[0]),
+                TopicReader.Plan(1, recipient, initiator, recipientCount, facts[1], conversation.Session, tick, TopicSampler.Seed(logId, tick, recipient.thingIDNumber), urgent[1]),
             ];
             talked = TopicReader.Talked(Topics, initiator, recipient, tick);
         }
@@ -463,7 +509,12 @@ internal sealed class Conversations(ConversationSettings settings)
                 result => GameThread.Perform(() => Answered(conversation, result)),
                 (outcome, reason) => _ = GameThread.Perform(() => Failed(conversation, $"{outcome}: {reason}")));
             if (id is null) _ = GameThread.Perform(() => Failed(conversation, "the job backlog is full"));
-            else conversation.JobId = id;
+            else
+            {
+                conversation.JobId = id;
+                // cut short (a remark) while it was being sent
+                if (conversation.Done) AICoreMod.Client.Cancel(id.Value);
+            }
         }
         catch (Exception ex)
         {
@@ -653,6 +704,7 @@ internal sealed class Conversations(ConversationSettings settings)
         scheduler?.Reset();
         groups.Reset();
         Remarks.Reset();
+        Deaths.Clear();
         session = current;
         if (current is not null) LoadLogIndex(current);
     }

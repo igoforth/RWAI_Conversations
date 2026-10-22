@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>正在忙的</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>附近的東西</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>已知關於 {0} 的事</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>正在發生的事：</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0}倒在附近流血不止：若未受到治療，大約還剩 {1}。</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0}倒在附近。</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0}在{1}死亡。</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>敵人就在附近；殖民地正處於危險之中。</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0}（{1}）</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>在附近</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>成長背景為{0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0}進行了交談（{1}）</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0}已死亡</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0}已死亡（死因：{1}）</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{0} 被 {1} 擄走</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0}倒下了</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0}倒下了（{1}）</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0}被{1}殺害了</RWAI_ConvEventKilledBy>

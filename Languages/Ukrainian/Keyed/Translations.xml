@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>зараз зайнятий</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>щось поруч</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>відомо про {0}</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>відбувається зараз</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>Поруч лежить поранений {0}, у нього кровотеча: без допомоги залишилося близько {1}.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>Поруч лежить безпорадний(-а) {0}.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} помер(-ла) {1}.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Вороги поруч; колонія у небезпеці.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>поруч</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>зростання: {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} спілкувалися ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0} помер(ла)</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} помер(ла) ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{1} викрадає {0}</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} втратив(ла) здатність рухатися</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} втратив(ла) спроможність рухатися ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} був убитий {1}</RWAI_ConvEventKilledBy>

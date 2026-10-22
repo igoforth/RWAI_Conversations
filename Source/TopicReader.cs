@@ -75,6 +75,7 @@ internal static class TopicReader
             Gear = Word("RWAI_ConvTopicGear", e.Gear),
             Job = Word("RWAI_ConvTopicJob", e.Job),
             Nearby = Word("RWAI_ConvTopicNearby", e.Nearby),
+            Urgent = Word("RWAI_ConvTopicUrgent", e.Urgent),
             KnownOf = KeyedText.Frame("RWAI_ConvTopicKnownOf", e.KnownOf),
             ClauseSeparator = SituationReader.Phrases.ClauseSeparator,
         };
@@ -124,16 +125,66 @@ internal static class TopicReader
     public static double LeastClose(Pawn pawn, IEnumerable<Pawn> audience) =>
         TopicWeights.LeastClose(audience.Where(other => other != pawn).Select(other => Closeness(pawn, other)));
 
-    // The speaker's plan for one listener: count items under seed. In a group everyone present hears what it brings up,
-    // so how willing it is goes by the least close of the audience rather than by the listener alone.
+    // The speaker's plan for one listener: count items under seed, what cannot wait (Urgent) among the situational ones.
+    // In a group everyone present hears what it brings up, so how willing it is goes by the least close of the audience
+    // rather than by the listener alone.
     public static TopicPlan Plan(int speaker, Pawn pawn, Pawn listener, int count, SpeakerFacts facts, LedgerSession session, long tick, int seed,
-        IEnumerable<Pawn>? audience = null)
+        IReadOnlyList<TopicSituation> urgent, IEnumerable<Pawn>? audience = null)
     {
         var records = count > 0 && AICoreMod.Profiles is { } profiles ? profiles.PromptRecords(pawn.thingIDNumber) : new PawnRecords(null, null, null, null);
         var closeness = audience is null ? Closeness(pawn, listener) : LeastClose(pawn, audience);
         return new TopicPlan(speaker, pawn.thingIDNumber, listener.thingIDNumber, records,
-            count > 0 ? Situation(pawn, facts) : [], count > 0 ? SawSeq(session, pawn, listener, tick) : null, closeness, count, seed);
+            count > 0 ? [.. urgent, .. Situation(pawn, facts)] : [], count > 0 ? SawSeq(session, pawn, listener, tick) : null, closeness, count, seed);
     }
+
+    // What cannot wait around the pawn (UrgentTopics), most pressing first: someone it cares for lying downed (not in a
+    // bed) within UrgentTopics.Radius on its map, with the time until it bleeds out when that is under a day; a death on
+    // its map in the last hours of someone it knew (a fellow of its faction, a relation, anyone it holds an opinion of);
+    // enemies about (GenHostility.AnyHostileActiveThreatToPlayer). The talk's own speakers are never the subject. The
+    // pawns named are added to `named`, for the job's names.
+    public static IReadOnlyList<TopicSituation> Urgent(Pawn pawn, IReadOnlyList<Pawn> speakers, RecentDeaths deaths, long tick, ICollection<Pawn> named)
+    {
+        if (pawn.MapHeld is not { } map) return [];
+        var at = pawn.PositionHeld;
+        var moments = new List<UrgentMoment>();
+        var subjects = new Dictionary<int, Pawn>();
+        foreach (var other in map.mapPawns.AllPawnsSpawned)
+        {
+            if (other == pawn || !other.RaceProps.Humanlike || other.Dead || !other.Downed || other.InBed() || speakers.Contains(other)) continue;
+            if (!other.Position.InHorDistOf(at, UrgentTopics.Radius) || !UrgentTopics.Cares(Closeness(pawn, other))) continue;
+            var deathless = ModsConfig.BiotechActive && other.genes?.HasActiveGene(GeneDefOf.Deathless) == true;
+            moments.Add(new UrgentMoment(UrgentKind.Downed, other.thingIDNumber, deathless ? null : UrgentTopics.Bleeding(HealthUtility.TicksUntilDeathDueToBloodLoss(other))));
+            subjects[other.thingIDNumber] = other;
+        }
+        foreach (var (id, died) in deaths.On(map.uniqueID, tick))
+        {
+            if (PawnLookup.Find(id) is not { } dead || speakers.Contains(dead) || !Knew(pawn, dead)) continue;
+            moments.Add(new UrgentMoment(UrgentKind.Died, id, Ago: tick - died));
+            subjects[id] = dead;
+        }
+        if (GenHostility.AnyHostileActiveThreatToPlayer(map)) moments.Add(new UrgentMoment(UrgentKind.Threat, map.uniqueID));
+        var items = new List<TopicSituation>();
+        foreach (var moment in UrgentTopics.Pick(moments))
+        {
+            if (moment.Kind != UrgentKind.Threat && subjects.TryGetValue(moment.Subject, out var subject) && !named.Contains(subject)) named.Add(subject);
+            var text = moment.Kind switch
+            {
+                UrgentKind.Downed when moment.TicksLeft is { } left => SituationReader.Frame("RWAI_ConvUrgentBleeding", "{0} lies downed nearby, bleeding: about {1} left without tending.",
+                    subjects[moment.Subject].LabelShort, left.ToStringTicksToPeriod()),
+                UrgentKind.Downed => SituationReader.Frame("RWAI_ConvUrgentDowned", "{0} lies downed nearby.", subjects[moment.Subject].LabelShort),
+                UrgentKind.Died => SituationReader.Frame("RWAI_ConvUrgentDied", "{0} died {1}.", subjects[moment.Subject].LabelShort, Ago(moment.Ago)),
+                _ => KeyedText.Text("RWAI_ConvUrgentThreat") ?? "Enemies are near; the colony is in danger.",
+            };
+            items.Add(new TopicSituation(TopicKind.Urgent, UrgentTopics.Key(moment), text));
+        }
+        return items;
+    }
+
+    // Whether the pawn knew the dead: one of its own faction, a relation, or anyone it holds an opinion of.
+    private static bool Knew(Pawn pawn, Pawn dead) =>
+        (dead.Faction is { } faction && faction == pawn.Faction)
+        || pawn.relations?.DirectRelations.Exists(r => r.otherPawn == dead) == true
+        || (pawn.relations?.OpinionOf(dead) ?? 0) != 0;
 
     // What stands out about the pawn now: how it feels (its needs past their thresholds, else a strong mood thought),
     // its weapon or finest garment, what it is doing, and the finest thing near it in the same room.

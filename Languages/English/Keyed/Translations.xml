@@ -165,6 +165,16 @@
     <RWAI_ConvTopicNearby>something nearby</RWAI_ConvTopicNearby>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: a thing the colonist learned earlier about the other colonist in the talk. {0} is that other colonist's name. -->
     <RWAI_ConvTopicKnownOf>known of {0}</RWAI_ConvTopicKnownOf>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A label before something a colonist might bring up in a conversation: something pressing that is happening around them right now (a friend lying wounded, a death just now, enemies about). -->
+    <RWAI_ConvTopicUrgent>happening now</RWAI_ConvTopicUrgent>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Something pressing a colonist might bring up: {0} (a person's name) lies wounded and helpless on the ground nearby and is losing blood; {1} is how long until they bleed to death if nobody tends their wounds (a period like "5 hours"). -->
+    <RWAI_ConvUrgentBleeding>{0} lies downed nearby, bleeding: about {1} left without tending.</RWAI_ConvUrgentBleeding>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Something pressing a colonist might bring up: {0} (a person's name) lies wounded and helpless on the ground nearby. -->
+    <RWAI_ConvUrgentDowned>{0} lies downed nearby.</RWAI_ConvUrgentDowned>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Something pressing a colonist might bring up: {0} (a person's name) died; {1} is how long ago, already worded with "ago" (3 hours ago). -->
+    <RWAI_ConvUrgentDied>{0} died {1}.</RWAI_ConvUrgentDied>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Something pressing a colonist might bring up: hostile raiders or enemies are at the colony right now and it is in danger. -->
+    <RWAI_ConvUrgentThreat>Enemies are near; the colony is in danger.</RWAI_ConvUrgentThreat>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. One thing two colonists already talked about in an earlier conversation: {0} what they talked about (a short phrase), {1} how long ago (3 hours ago). -->
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. What a bystander is doing when the game reports nothing: just standing nearby. -->
@@ -183,6 +193,8 @@
     <RWAI_ConvEventDied>{0} died</RWAI_ConvEventDied>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} is the person who died, {1} the cause of death. -->
     <RWAI_ConvEventDiedOf>{0} died ({1})</RWAI_ConvEventDiedOf>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Something that happened, as a short phrase without a final full stop: {0} (a person's name) was picked up and carried away against their will by {1} (another person's name, usually a raider or enemy). -->
+    <RWAI_ConvEventCarriedOff>{0} was carried off by {1}</RWAI_ConvEventCarriedOff>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} is a person who was incapacitated (fell, knocked down, unable to move). -->
     <RWAI_ConvEventDowned>{0} went down</RWAI_ConvEventDowned>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} is a person who was incapacitated, {1} the cause. -->

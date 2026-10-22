@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>právě zaměstnán</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>něco poblíž</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>co ví o kolonistovi {0}</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>právě se děje</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} leží nedaleko na zemi a krvácí: bez ošetření zbývá přibližně {1}.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} leží bezmocně poblíž.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>Osobnost {0} zemřela před {1}.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Nepřátelé jsou blízko, kolonie je v nebezpečí.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>poblíž</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>vyrůstal jako {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} probírali ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>Postava {0} zemřela</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>Postava {0} zemřela ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>Postavu {0} odnesl(a) {1}</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>Postava {0} byla neschopná pohybu</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>Postava {0} byla neschopna pohybu ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>Postava {0} byla zabita postavou {1}</RWAI_ConvEventKilledBy>

@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>сейчас занят</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>что-то рядом</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>известно о {0}</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>происходит прямо сейчас</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} лежит без сознания неподалёку и истекает кровью: без оказания помощи осталось около {1}.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>Рядом лежит беспомощный(ая) {0}.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} скончался (скончалась) {1}.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Враги близко, колония в опасности.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>поблизости</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>Детство: {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>Произошел разговор ({1}) между {0}</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>Персонаж {0} умер</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} погибает ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{1} уносит персонажа по имени {0}</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} теряет способность двигаться</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>Персонаж {0} потерял(а) способность двигаться ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>Персонаж {0} был убит {1}</RWAI_ConvEventKilledBy>

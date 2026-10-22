@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>upptagen med</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>något i närheten</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>känt om {0}</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>händer just nu</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} ligger skadad på marken i närheten och blöder: cirka {1} kvar utan vård.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} ligger skadad och hjälplös i närheten.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} dog för {1}.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Fiender är i närheten; kolonin är i fara.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>i närheten</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>växte upp som {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} pratade ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0} dog</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} dog ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{0} bärs bort av {1}</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} däckade</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} blev oskadliggjord ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} dödades av {1}</RWAI_ConvEventKilledBy>

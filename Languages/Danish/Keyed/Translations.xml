@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>i gang med</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>noget i nærheden</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>viden om {0}</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>sker lige nu</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} ligger såret på jorden i nærheden og bløder: cirka {1} tilbage uden behandling.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} ligger hjælpeløs på jorden i nærheden.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} døde for {1}.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Fjender er nær; kolonien er i fare.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>i nærheden</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>voksede op som {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} talte sammen ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0} døde</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} døde ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{0} blev båret væk af {1}</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} blev sat ud af spillet</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} blev sat ud af spillet ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} blev dræbt af {1}</RWAI_ConvEventKilledBy>

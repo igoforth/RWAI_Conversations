@@ -117,9 +117,12 @@ internal static class ConversationApply
         resolved.Letter?.Send(conversation);
         if (played)
         {
+            // a remark's lines take the moment from any small talk its speakers are still playing
+            if (conversation.Spec.Remark) _ = service.Overlay.Cut(speakers);
             service.Overlay.Play(new Playback(conversation.Key, speakers, [.. stored.Select(l => (l.Speaker, GameNames.Render(l.Text), l.Thought == true))], conversation.Priority)
             {
                 Finished = escalation == ConversationEscalation.SocialFight && !fighting ? () => FightAfterLines(conversation) : null,
+                Yields = conversation.Yields,
             });
         }
         if (conversation.Spec.Remark) service.Remarks.Applied(conversation, notPlayed);

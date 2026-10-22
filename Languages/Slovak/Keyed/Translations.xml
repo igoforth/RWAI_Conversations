@@ -87,6 +87,11 @@
     <RWAI_ConvTopicJob>práve zamestnaný</RWAI_ConvTopicJob>
     <RWAI_ConvTopicNearby>niečo neďaleko</RWAI_ConvTopicNearby>
     <RWAI_ConvTopicKnownOf>poznatky o postave {0}</RWAI_ConvTopicKnownOf>
+    <RWAI_ConvTopicUrgent>Práve sa deje</RWAI_ConvTopicUrgent>
+    <RWAI_ConvUrgentBleeding>{0} leží zranený(-á) neďaleko a krváca: bez ošetrenia mu/jej zostáva približne {1}.</RWAI_ConvUrgentBleeding>
+    <RWAI_ConvUrgentDowned>{0} leží bezvládne neďaleko.</RWAI_ConvUrgentDowned>
+    <RWAI_ConvUrgentDied>{0} zomrel/a pred {1}.</RWAI_ConvUrgentDied>
+    <RWAI_ConvUrgentThreat>Nepriatelia sú blízko; kolónia je v nebezpečenstve.</RWAI_ConvUrgentThreat>
     <RWAI_ConvTalkedItem>{0} ({1})</RWAI_ConvTalkedItem>
     <RWAI_ConvNearby>neďaleko</RWAI_ConvNearby>
     <RWAI_ConvCardGrewUp>vyrastala ako {0}</RWAI_ConvCardGrewUp>
@@ -96,6 +101,7 @@
     <RWAI_ConvEventTalked>{0} mala rozhovor ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>Postava {0} zomrela</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>Postava {0} zomrela ({1})</RWAI_ConvEventDiedOf>
+    <RWAI_ConvEventCarriedOff>{0} bol unesený postavou {1}</RWAI_ConvEventCarriedOff>
     <RWAI_ConvEventDowned>{0} bol(a) incapacitovaný(á)</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} bol(a) neschopný(á) pohybu ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>Postavu {0} zabil {1}</RWAI_ConvEventKilledBy>
