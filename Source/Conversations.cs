@@ -303,6 +303,9 @@ internal sealed class Conversations(ConversationSettings settings)
     // The deaths the feed wrote lately, per map, for the urgent topics (UrgentTopics).
     public RecentDeaths Deaths { get; } = new();
 
+    // What pawns did lately to the colony's people (deaths, downings, carry-offs), for a remark's about card.
+    public RecentDeeds Deeds { get; } = new();
+
     // A remark begins: every talk that yields and shares a speaker with it is cut short. One written is cancelled and
     // fails (a held chitchat runs vanilla's parts, a group talk leaves no words), one queued leaves the queue, and one
     // playing stops (its lines stay stored).
@@ -431,8 +434,10 @@ internal sealed class Conversations(ConversationSettings settings)
         var label = conversation.Def?.label ?? spec.Def;
         // a group's reply fills only the sides it has a choice in; the fixed ones (an initiator's chitchat) apply as offered
         IReadOnlyList<SideOptions> asked = spec.Group ? [.. conversation.Sides.Where(s => s.HasChoice)] : conversation.Sides;
+        // the one a remark is about: its public card, who it is to the colony and what it did to the speakers' people just before
         var about = conversation.AboutPawn is { } aboutPawn
-            ? new ConversationAbout(aboutPawn.thingIDNumber, aboutPawn.LabelShort, SituationReader.PublicCard(aboutPawn), aboutPawn.gender == Gender.None ? null : aboutPawn.gender.GetLabel())
+            ? new ConversationAbout(aboutPawn.thingIDNumber, aboutPawn.LabelShort, SituationReader.PublicCard(aboutPawn), aboutPawn.gender == Gender.None ? null : aboutPawn.gender.GetLabel(),
+                SituationReader.Side(aboutPawn), [.. Deeds.By(aboutPawn.thingIDNumber, ids, tick).Select(d => SituationReader.Deed(d, tick))])
             : null;
         var trigger = new ConversationTrigger(spec.Trigger, conversation.Def?.defName, label, spec.Tier, ConversationSeverity.Base(spec, conversation.Ending), seed, about,
             asked, conversation.Escalations, conversation.Ending, conversation.Perceived);
@@ -705,6 +710,7 @@ internal sealed class Conversations(ConversationSettings settings)
         groups.Reset();
         Remarks.Reset();
         Deaths.Clear();
+        Deeds.Clear();
         session = current;
         if (current is not null) LoadLogIndex(current);
     }

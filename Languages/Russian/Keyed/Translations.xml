@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>Персонаж {0} умер</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} погибает ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>{1} уносит персонажа по имени {0}</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>членом поселения</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>поселенческий(-ая) {1}</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>пленником поселения</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>рабом поселения</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>гостем колонии</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>враг поселения, из фракции «{0}»</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>врагом поселения</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>враждебное поселению животное ({1})</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>гость из фракции «{0}»</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>гостем</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>незнакомцем для поселения</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>дикое животное ({1})</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0} ({1})</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>убил(а) {0} {1}</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>повалил(а) {0} {1}</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>утащил(а) {0} {1}</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>{0} теряет способность двигаться</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>Персонаж {0} потерял(а) способность двигаться ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>Персонаж {0} был убит {1}</RWAI_ConvEventKilledBy>

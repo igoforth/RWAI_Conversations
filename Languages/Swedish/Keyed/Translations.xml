@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>{0} dog</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} dog ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>{0} bärs bort av {1}</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>en del av kolonin</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>kolonins {1}</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>fånge i kolonin</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>en slav i kolonin</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>en gäst i kolonin</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>en fiende till kolonin, från {0}</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>en fiende till kolonin</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>{1}, fientlig mot kolonin</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>en besökare från {0}</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>en besökare</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>en främling för kolonin</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>{1}, ett vilt djur</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0} ({1})</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>dödade {0} för {1}</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>slog ner {0} för {1}</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>bár bort {0} för {1}</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>{0} däckade</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} blev oskadliggjord ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} dödades av {1}</RWAI_ConvEventKilledBy>

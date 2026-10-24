@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>{0} помер(ла)</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} помер(ла) ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>{1} викрадає {0}</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>членом колонії</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>колоніальна тварина ({1})</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>в'язнем колонії</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>рапом поселення</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>гостем колонії</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>ворог поселення, який належить до фракції «{0}»</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>ворогом поселення</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>{1}, ворожий до колонії</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>гість фракції «{0}»</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>гостем</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>незнайомець для колонії</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>{1}, дика тварина</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0} ({1})</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>вбив {0} {1}</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>повалено {0} {1}</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>захопив(ла) {0} і поніс(ла) геть {1}</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>{0} втратив(ла) здатність рухатися</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} втратив(ла) спроможність рухатися ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} був убитий {1}</RWAI_ConvEventKilledBy>

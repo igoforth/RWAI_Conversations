@@ -372,23 +372,54 @@ internal static class SituationReader
         _ => null,
     };
 
-    // What a remark reacts to, as a sentence: who did a death or a downing when the payload names them, an incident's or
-    // a letter's label with the opening of its text (where a raid came from, who arrived), else What's line.
+    // What a remark reacts to, as a sentence: who did a death, a downing or a carry-off when the payload names them, with
+    // their side (Side: "Skeeder (the colony's husky)"), an incident's or a letter's label with the opening of its text
+    // (where a raid came from, who arrived), else What's line.
     public static string? Remarked(EventPayload payload)
     {
         var what = payload switch
         {
             EventPayload.Death { Killer: { } killer } d when killer.Id != d.Pawn.Id => d.Cause is null
-                ? Frame("RWAI_ConvEventKilledBy", "{0} was killed by {1}", d.Pawn.Name, killer.Name)
-                : Frame("RWAI_ConvEventKilledByWith", "{0} was killed by {1} ({2})", d.Pawn.Name, killer.Name, d.Cause),
+                ? Frame("RWAI_ConvEventKilledBy", "{0} was killed by {1}", d.Pawn.Name, WithSide(killer))
+                : Frame("RWAI_ConvEventKilledByWith", "{0} was killed by {1} ({2})", d.Pawn.Name, WithSide(killer), d.Cause),
             EventPayload.Downed { Attacker: { } attacker } d when attacker.Id != d.Pawn.Id => d.Cause is null
-                ? Frame("RWAI_ConvEventDownedByAttacker", "{0} was brought down by {1}", d.Pawn.Name, attacker.Name)
-                : Frame("RWAI_ConvEventDownedByAttackerWith", "{0} was brought down by {1} ({2})", d.Pawn.Name, attacker.Name, d.Cause),
+                ? Frame("RWAI_ConvEventDownedByAttacker", "{0} was brought down by {1}", d.Pawn.Name, WithSide(attacker))
+                : Frame("RWAI_ConvEventDownedByAttackerWith", "{0} was brought down by {1} ({2})", d.Pawn.Name, WithSide(attacker), d.Cause),
+            EventPayload.CarriedOff c => Frame("RWAI_ConvEventCarriedOff", "{0} was carried off by {1}", c.Pawn.Name, WithSide(c.Carrier)),
             EventPayload.Incident { LetterText: { Length: > 0 } text } i => Frame("RWAI_ConvLabeled", "{0}: {1}", i.LetterLabel ?? i.Label, RemarkText.Opening(text)),
             EventPayload.Letter { Text: { Length: > 0 } text } l when !string.Equals(text, l.Label, StringComparison.Ordinal) => Frame("RWAI_ConvLabeled", "{0}: {1}", l.Label, RemarkText.Opening(text)),
             _ => What(payload),
         };
         return what is null ? null : Sentence(what);
+    }
+
+    // A doer's name with its side when the game still knows the pawn ("Skeeder (the colony's husky)").
+    private static string WithSide(PawnRef doer) =>
+        PawnLookup.Find(doer.Id) is { } pawn ? Frame("RWAI_ConvNamedSide", "{0} ({1})", doer.Name, Side(pawn)) : doer.Name;
+
+    // Who the pawn is to the colony, in the game's language (SideWords): one of the colony, the colony's husky, an enemy
+    // of the colony of the Filth Slickers, a visitor, a prisoner.
+    public static string Side(Pawn pawn)
+    {
+        var player = Faction.OfPlayer;
+        var faction = pawn.Faction == player ? null : pawn.Faction;
+        var prisoner = pawn.IsPrisonerOfColony;
+        var side = SideWords.Of(!pawn.RaceProps.Humanlike, pawn.Faction == player, prisoner, pawn.IsSlaveOfColony, !prisoner && pawn.HostFaction == player,
+            pawn.HostileTo(player), faction is not null);
+        var (key, english) = SideWords.Frame(side, faction is not null);
+        return Frame(key, english, faction?.Name ?? "", pawn.KindLabel);
+    }
+
+    // A deed of the one a remark is about, as a verb phrase with how long ago ("brought down Lester 2 hours ago").
+    public static string Deed(Deed deed, long tick)
+    {
+        var ago = TopicReader.Ago(tick - deed.Tick);
+        return deed.Kind switch
+        {
+            EventKind.Death => Frame("RWAI_ConvDeedKilled", "killed {0} {1}", deed.VictimName, ago),
+            EventKind.CarriedOff => Frame("RWAI_ConvDeedCarriedOff", "carried {0} off {1}", deed.VictimName, ago),
+            _ => Frame("RWAI_ConvDeedDowned", "brought down {0} {1}", deed.VictimName, ago),
+        };
     }
 
     // A remark's seed: what happened, said as just now; one held through a threat and let go after it, as earlier.

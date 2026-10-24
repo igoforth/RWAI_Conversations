@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>توفي {0}</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>مات {0} ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>تم اختطاف {0} وحمله بعيدًا بواسطة {1}</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>عضو في المستعمرة</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>حيوان {1} الخاص بالمستعمرة</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>سجين لدى المستعمرة</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>عبداً لدى المستعمرة</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>ضيفًا على المستعمرة</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>عدو للمستعمرة، من {0}</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>عدو للمستعمرة</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>حيوان {1}، معادٍ للمستعمرة</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>زائر من {0}</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>زائر</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>غريب عن المستعمرة</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>{1}، حيوان بري</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0} ({1})</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>قتل {0} منذ {1}</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>أسقط {0} منذ {1}</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>حمل {0} بعيدًا منذ {1}</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>سقط {0} عاجزًا عن الحركة</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>عَجَزَ {0} عَنِ الحَرَكَةِ ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>قُتل {0} على يد {1}</RWAI_ConvEventKilledBy>

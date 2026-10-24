@@ -195,6 +195,38 @@
     <RWAI_ConvEventDiedOf>{0} died ({1})</RWAI_ConvEventDiedOf>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Something that happened, as a short phrase without a final full stop: {0} (a person's name) was picked up and carried away against their will by {1} (another person's name, usually a raider or enemy). -->
     <RWAI_ConvEventCarriedOff>{0} was carried off by {1}</RWAI_ConvEventCarriedOff>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Who a person or animal is to the player's colony, as a phrase that follows "... is" (Tombstone is an enemy of the colony) and may also stand in brackets after a name. Here: a member of the colony. -->
+    <RWAI_ConvSideColonist>one of the colony</RWAI_ConvSideColonist>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Who a person or animal is to the player's colony, as a phrase that follows "... is" (Tombstone is an enemy of the colony) and may also stand in brackets after a name. Here: an animal that belongs to the colony; {1} is the kind of animal (husky). -->
+    <RWAI_ConvSideColonyAnimal>the colony's {1}</RWAI_ConvSideColonyAnimal>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Who a person or animal is to the player's colony, as a phrase that follows "... is" (Tombstone is an enemy of the colony) and may also stand in brackets after a name. Here: held prisoner by the colony. -->
+    <RWAI_ConvSidePrisoner>a prisoner of the colony</RWAI_ConvSidePrisoner>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Who a person or animal is to the player's colony, as a phrase that follows "... is" (Tombstone is an enemy of the colony) and may also stand in brackets after a name. Here: a slave the colony keeps. -->
+    <RWAI_ConvSideSlave>a slave of the colony</RWAI_ConvSideSlave>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Who a person or animal is to the player's colony, as a phrase that follows "... is" (Tombstone is an enemy of the colony) and may also stand in brackets after a name. Here: staying with the colony as a guest. -->
+    <RWAI_ConvSideGuest>a guest of the colony</RWAI_ConvSideGuest>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Who a person or animal is to the player's colony, as a phrase that follows "... is" (Tombstone is an enemy of the colony) and may also stand in brackets after a name. Here: an enemy attacking the colony; {0} is the name of the enemy's faction (the Filth Slickers). -->
+    <RWAI_ConvSideEnemyOf>an enemy of the colony, of {0}</RWAI_ConvSideEnemyOf>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Who a person or animal is to the player's colony, as a phrase that follows "... is" (Tombstone is an enemy of the colony) and may also stand in brackets after a name. Here: an enemy attacking the colony, of no faction. -->
+    <RWAI_ConvSideEnemy>an enemy of the colony</RWAI_ConvSideEnemy>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Who a person or animal is to the player's colony, as a phrase that follows "... is" (Tombstone is an enemy of the colony) and may also stand in brackets after a name. Here: an animal attacking the colony; {1} is the kind of animal (warg). -->
+    <RWAI_ConvSideHostileAnimal>{1}, hostile to the colony</RWAI_ConvSideHostileAnimal>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Who a person or animal is to the player's colony, as a phrase that follows "... is" (Tombstone is an enemy of the colony) and may also stand in brackets after a name. Here: a friendly or neutral visitor; {0} is the name of the visitor's faction. -->
+    <RWAI_ConvSideVisitorOf>a visitor, of {0}</RWAI_ConvSideVisitorOf>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Who a person or animal is to the player's colony, as a phrase that follows "... is" (Tombstone is an enemy of the colony) and may also stand in brackets after a name. Here: a friendly or neutral visitor of no faction. -->
+    <RWAI_ConvSideVisitor>a visitor</RWAI_ConvSideVisitor>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Who a person or animal is to the player's colony, as a phrase that follows "... is" (Tombstone is an enemy of the colony) and may also stand in brackets after a name. Here: someone the colony does not know, of no faction. -->
+    <RWAI_ConvSideStranger>a stranger to the colony</RWAI_ConvSideStranger>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Who a person or animal is to the player's colony, as a phrase that follows "... is" (Tombstone is an enemy of the colony) and may also stand in brackets after a name. Here: a wild animal; {1} is the kind of animal (boar). -->
+    <RWAI_ConvSideWildAnimal>{1}, a wild animal</RWAI_ConvSideWildAnimal>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A name with who that is to the colony after it in brackets: {0} a name, {1} a phrase like "the colony's husky" or "an enemy of the colony". -->
+    <RWAI_ConvNamedSide>{0} ({1})</RWAI_ConvNamedSide>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Something a person or animal did, as a verb phrase without a subject that follows their name: killed {0} (a person's name); {1} is how long ago, already worded with "ago" (2 hours ago). -->
+    <RWAI_ConvDeedKilled>killed {0} {1}</RWAI_ConvDeedKilled>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Something a person or animal did, as a verb phrase without a subject that follows their name: wounded {0} (a person's name) until they collapsed and could not move; {1} is how long ago, already worded with "ago" (2 hours ago). -->
+    <RWAI_ConvDeedDowned>brought down {0} {1}</RWAI_ConvDeedDowned>
+    <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. Something a person or animal did, as a verb phrase without a subject that follows their name: picked up {0} (a person's name) and carried them away against their will; {1} is how long ago, already worded with "ago" (2 hours ago). -->
+    <RWAI_ConvDeedCarriedOff>carried {0} off {1}</RWAI_ConvDeedCarriedOff>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} is a person who was incapacitated (fell, knocked down, unable to move). -->
     <RWAI_ConvEventDowned>{0} went down</RWAI_ConvEventDowned>
     <!-- Written into a prompt that tells a language model, in the game's language, about a moment in a RimWorld colony. A past event: {0} is a person who was incapacitated, {1} the cause. -->

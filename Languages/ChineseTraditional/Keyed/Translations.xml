@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>{0}已死亡</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0}已死亡（死因：{1}）</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>{0} 被 {1} 擄走</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>殖民地的一員</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>殖民地的{1}</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>殖民地的囚犯</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>殖民地的奴隸</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>殖民地的客人</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>殖民地的敵人，來自{0}</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>殖民地的敵人</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>對殖民地懷有敵意的{1}</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>來自 {0} 的訪客</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>一名訪客</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>殖民地的陌生人</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>一隻野生動物（{1}）</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0}（{1}）</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>在 {1}殺死了 {0}</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>在 {1}擊倒了 {0}</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>在 {1}強行帶走 {0}</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>{0}倒下了</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0}倒下了（{1}）</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0}被{1}殺害了</RWAI_ConvEventKilledBy>

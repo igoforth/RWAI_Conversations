@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>{0} is overleden</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} is overleden ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>{0} is ontvoerd door {1}</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>lid van de kolonie</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>het {1} van de kolonie</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>een gevangene van de kolonie</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>een slaaf van de kolonie</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>een gast van de kolonie</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>een vijand van de kolonie, van {0}</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>een vijand van de kolonie</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>{1}, vijandig tegenover de kolonie</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>een bezoeker van {0}</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>een bezoeker</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>een vreemde voor de kolonie</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>{1}, een wild dier</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0} ({1})</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>heeft {0} {1} gedood</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>{0} neerhaalde {1}</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>heeft {0} {1} ontvoerd</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>{0} raakte uitgeschakeld</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} raakte uitgeschakeld ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} is gedood door {1}</RWAI_ConvEventKilledBy>

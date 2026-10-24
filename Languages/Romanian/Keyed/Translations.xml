@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>{0} a murit</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} a murit ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>{0} a fost răpit(ă) și cărat(ă) de {1}</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>un membru al coloniei</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>animalul {1} al coloniei</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>un prizonier al coloniei</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>un sclav al coloniei</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>un oaspete al coloniei</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>un inamic al coloniei, din {0}</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>un inamic al coloniei</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>{1}, ostil coloniei</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>un vizitator din facțiunea {0}</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>un vizitator</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>un străin pentru colonie</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>{1}, un animal sălbatic</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0} ({1})</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>a ucis pe {0} acum {1}</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>l-a doborât pe {0} în urmă cu {1}</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>l-a răpit pe {0} acum {1}</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>{0} a fost incapacitat</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} a fost incapacitat ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} a fost ucis de {1}</RWAI_ConvEventKilledBy>

@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>{0} öldü</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} öldü ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>{0}, {1} tarafından kaçırıldı</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>koloninin bir üyesi</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>koloninin {1} türü hayvanı</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>koloninin bir tutsağı</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>koloninin bir kölesi</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>koloninin bir konuğu</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>koloninin bir düşmanı ({0} üyesi)</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>koloninin bir düşmanı</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>koloniye düşman bir {1}</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>{0} grubundan bir ziyaretçi</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>bir ziyaretçi</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>koloni için bir yabancı</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>vahşi bir hayvan olan {1}</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0} ({1})</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>{1} {0} kişisini öldürdü</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>{1} {0} kişisini yere serdi</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>{1} {0} kişisini zorla alıp götürdü</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>{0} yere serildi</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} iş göremez hale geldi ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0}, {1} tarafından öldürüldü</RWAI_ConvEventKilledBy>

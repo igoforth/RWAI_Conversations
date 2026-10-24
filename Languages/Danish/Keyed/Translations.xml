@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>{0} døde</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} døde ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>{0} blev båret væk af {1}</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>et medlem af kolonien</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>koloniens {1}</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>fange hos kolonien</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>en slave af kolonien</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>en gæst hos kolonien</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>en fjende af kolonien, fra {0}</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>en fjende af kolonien</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>{1}, fjendtlig over for kolonien</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>en besøgende fra {0}</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>en besøgende</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>en fremmed for kolonien</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>{1}, et vildt dyr</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0} ({1})</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>dræbte {0} for {1}</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>nedlagde {0} for {1}</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>bærte {0} væk for {1}</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>{0} blev sat ud af spillet</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} blev sat ud af spillet ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} blev dræbt af {1}</RWAI_ConvEventKilledBy>

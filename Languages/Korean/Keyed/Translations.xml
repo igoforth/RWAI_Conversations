@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>{0}(이)가 사망했습니다</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} 사망({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>{0}(이)가 {1}에게 납치당함</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>정착지 구성원 중 한 명</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>정착지의 {1}</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>정착지의 죄수</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>정착지의 노예</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>정착지의 손님</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>정착지의 적({0})</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>정착지의 적</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>정착지에 적대적인 {1}</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>{0} 소속 방문객</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>방문객</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>정착지에서 낯선 사람</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>야생 동물인 {1}</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0}({1})</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>{1} 전 {0}을(를) 죽였음</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>{1} 전에 {0}을(를) 쓰러뜨렸음</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>{1} 전에 {0}을(를) 납치함</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>{0}(이)가 쓰러졌습니다</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0}(이)가 무력화됨({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0}이(가) {1}에게 죽임을 당했습니다.</RWAI_ConvEventKilledBy>

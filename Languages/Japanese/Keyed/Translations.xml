@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>{0}が死亡した</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0}が死亡しました（原因: {1}）</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>{0}は{1}に連れ去られた</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>入植地の一員</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>入植地の{1}</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>コロニーの囚人</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>コロニーの奴隷</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>コロニーのゲスト</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>入植地の敵、{0}所属</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>コロニーの敵</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>コロニーに敵対的な{1}</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>{0}からの訪問者</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>コロニーへの訪問者</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>入植地にとって見知らぬ者</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>野生動物の{1}</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0}（{1}）</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>{1}に{0}を殺害した</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>{1}に{0}を倒した</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>{1}前に{0}を無理やり連れ去った</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>{0}が倒れました</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0}が倒れました（{1}）</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0}は{1}によって殺害されました</RWAI_ConvEventKilledBy>

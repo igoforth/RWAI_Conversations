@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>{0} meghalt</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} meghalt ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>{1} elhurcolta {0}-t</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>a kolónia egy tagja</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>a kolónia {1}-a</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>a kolónia foglya</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>a kolónia rabszolgája</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>a kolónia vendége</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>a kolónia ellensége, akinek a frakciója: {0}</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>a kolónia ellensége</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>a kolóniára támadó {1}</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>a(z) {0} frakció egyik látogatója</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>egy látogató</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>egy idegen a kolónia számára</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>{1}, egy vadállat</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0} ({1})</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>megölte őt: {0} ({1})</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>teperte le {0}-t {1}</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>elhurcolta {0}-t {1}</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>{0} cselekvőképtelenné vált</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} cselekvőképtelenné vált ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} meghalt, megölte: {1}</RWAI_ConvEventKilledBy>

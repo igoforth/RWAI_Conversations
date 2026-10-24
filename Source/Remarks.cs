@@ -66,6 +66,9 @@ internal sealed class Remarks(Conversations conversations)
     {
         // a death is remembered for the urgent topics whether or not anyone remarks on it
         if (envelope.Payload is EventPayload.Death death && envelope.Place is { } at) conversations.Deaths.Died(at.Map, death.Pawn.Id, envelope.Tick);
+        // and every harm with a doer, for what the doer is said to have done when a remark is about it
+        if (Harmed(envelope.Payload) is { } victim && envelope.Pawns.FirstOrDefault(p => p.Role == PawnRole.Doer) is { Role: PawnRole.Doer } doer)
+            conversations.Deeds.Add(new Deed(envelope.Kind, doer.Pawn, victim.Id, victim.Name, PawnLookup.Find(victim.Id)?.Faction == Faction.OfPlayer, envelope.Tick));
         // a talk never answers a talk, and is not counted among the events seen
         if (envelope.Kind == EventKind.Conversation || !Situations.Live || AIConversationsMod.Settings?.ColonistsTalk != true) return;
         var label = $"remark on {envelope.Kind} {seq}";
@@ -113,18 +116,19 @@ internal sealed class Remarks(Conversations conversations)
             perceivers.Add(new RemarkPerceiver(pawn.thingIDNumber, seen.Role == PawnRole.Witness, hold, closeness, pawn.Position.x, pawn.Position.z, talk));
         }
         if (perceivers.Count == 0) return Skip(what, witnessed.Felt ? "the thinker is not on the map now" : "no witness is on the map now");
-        // a death or a severe event is not held back by the map's pacing
+        // outside a threat the map's windows pace it (not a death or a severe event); during one only the combat interval,
+        // and what that holds back waits as the map's hold candidate
         var severe = RemarkRules.Severe(witnessed.Envelope.Kind, witnessed.Envelope.Severity);
-        if (!forced && !severe && pacer.MapHeld(map.uniqueID, witnessed.Bucket, tick) is { } held) return Skip(what, $"throttled ({held})");
         var threat = !afterThreat && GenHostility.AnyHostileActiveThreatToPlayer(map);
-        if (threat && !forced && !pacer.CombatReady(map.uniqueID, tick))
+        var mapHeld = threat ? null : pacer.MapHeld(map.uniqueID, witnessed.Bucket, tick);
+        switch (RemarkRules.Pacing(threat, severe, forced, mapHeld, threat && pacer.CombatReady(map.uniqueID, tick)))
         {
-            var replaced = holds.Hold(map.uniqueID, witnessed, witnessed.Envelope.Severity, witnessed.Envelope.Tick);
-            if (ReferenceEquals(replaced, witnessed)) return Skip(what, "a threat is active and a stronger remark waits");
-            if (replaced is not null) _ = Skip(replaced.Label, "a threat is active and a stronger remark took its place");
-            Counts.Skipped("held while a threat is active");
-            Conversations.Feed.Debug($"{what}: held while a threat is active");
-            return null;
+            case RemarkPacing.Throttled:
+                return Skip(what, $"throttled ({mapHeld})");
+            case RemarkPacing.Hold:
+                return HoldThroughThreat(map, witnessed, "held while a threat is active");
+            default:
+                break;
         }
         var ids = RemarkRules.Speakers(perceivers, witnessed.Place.X, witnessed.Place.Z);
         if (ids.Count == 0)
@@ -142,6 +146,8 @@ internal sealed class Remarks(Conversations conversations)
                     return null;
                 }
             }
+            // during a threat a remark no one was free for may still be the one said once it is over
+            if (threat && !forced) return HoldThroughThreat(map, witnessed, $"held while a threat is active, {RemarkCounts.NoneFree} ({why})");
             Counts.NoneWasFree(perceivers);
             return Situations.Skipped(what, $"{RemarkCounts.NoneFree} ({why})");
         }
@@ -157,6 +163,7 @@ internal sealed class Remarks(Conversations conversations)
         }
         if (verdict.Admission == Admission.Decline)
         {
+            if (threat && !forced) return HoldThroughThreat(map, witnessed, $"held while a threat is active, declined ({verdict.Reason})");
             Counts.Skipped($"declined ({verdict.Reason})");
             return verdict;
         }
@@ -165,6 +172,18 @@ internal sealed class Remarks(Conversations conversations)
         Counts.Offer();
         Conversations.Feed.Debug($"{what}: {verdict.Admission} for {string.Join(" and ", speakers.Select(p => p.LabelShort))} ({string.Join(", ", perceived.Select(p => p.Sense))}){(afterThreat ? ", after the threat" : threat ? ", during a threat" : "")}{(severe ? ", severe" : "")}{(waited is null ? "" : ", after waiting")}");
         return verdict;
+    }
+
+    // A remark not said during a threat is the map's hold candidate: kept if it is the strongest, let go once the threat
+    // ends (Tick); a weaker one, or the one it replaces, is dropped.
+    private SchedulerVerdict? HoldThroughThreat(Map map, WitnessedEvent witnessed, string why)
+    {
+        var replaced = holds.Hold(map.uniqueID, witnessed, witnessed.Envelope.Severity, witnessed.Envelope.Tick);
+        if (ReferenceEquals(replaced, witnessed)) return Skip(witnessed.Label, "a threat is active and a stronger remark waits");
+        if (replaced is not null) _ = Skip(replaced.Label, "a threat is active and a stronger remark took its place");
+        Counts.Skipped("held while a threat is active");
+        Conversations.Feed.Debug($"{witnessed.Label}: {why}");
+        return null;
     }
 
     // Each frame: the remarks waiting for a free witness that are due try again; every few real seconds, the maps holding
@@ -261,6 +280,14 @@ internal sealed class Remarks(Conversations conversations)
         map.mapPawns.AllPawns.Find(p => p.thingIDNumber == id)
         ?? map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse).OfType<Corpse>().Select(c => c.InnerPawn).FirstOrDefault(p => p?.thingIDNumber == id)
         ?? PawnLookup.Find(id);
+
+    private static PawnRef? Harmed(EventPayload payload) => payload switch
+    {
+        EventPayload.Death d => d.Pawn,
+        EventPayload.Downed d => d.Pawn,
+        EventPayload.CarriedOff c => c.Pawn,
+        _ => null,
+    };
 
     // The def's own say (RWAIEventExtension.remark) on the def that made the event, or null.
     private static bool? Declared(EventPayload payload) => DefOf(payload)?.GetModExtension<RWAIEventExtension>()?.remark;

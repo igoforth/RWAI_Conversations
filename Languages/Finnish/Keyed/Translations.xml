@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>{0} kuoli</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} kuoli ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>{1} kaappasi henkilön {0} mukaansa</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>yksi siirtokunnan jäsenistä</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>siirtokunnan {1}</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>siirtokunnan vangitsema</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>siirtokunnan orja</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>siirtokunnan vieras</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>siirtokunnan vihollinen ryhmittymästä {0}</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>siirtokunnan vihollinen</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>{1}, hyökkäävä siirtokuntaa kohtaan</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>vierailija ryhmittymästä {0}</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>vierailija</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>siirtokunnalle tuntematon henkilö</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>{1}, villieläin</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0} ({1})</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>tappoi henkilön {0} {1}</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>kaatoi henkilön {0} maahan {1}</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>kantoi kohteen {0} pois {1}</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>{0} tuupertui</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} tuupertui ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{1} tappoi henkilön {0}</RWAI_ConvEventKilledBy>

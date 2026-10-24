@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>{0} suri</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} suri ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>{1} viis isiku {0} vägisi minema</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>üks asunduse liikmetest</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>koloonia {1}</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>koloonia vang</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>koloonia ori</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>koloonia külaline</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>koloonia vaenlane, fraktsioonist {0}</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>asunduse vaenlane</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>{1}, asundusele vaenulik</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>külaline fraktsioonist {0}</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>külaline</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>kolooniale võõras</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>{1}, metsloom</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0} ({1})</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>tappis isiku {0} {1}</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>alistas tegelase {0} {1}</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>kandis isiku {0} minema {1}</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>{0} langes rivist välja</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} teovõimetustati ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{1} tappis isiku {0}</RWAI_ConvEventKilledBy>

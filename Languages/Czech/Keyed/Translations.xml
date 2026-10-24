@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>Postava {0} zemřela</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>Postava {0} zemřela ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>Postavu {0} odnesl(a) {1}</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>členem kolonie</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>koloniální {1}</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>vězněm kolonie</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>otrok kolonie</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>hostem kolonie</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>nepřítel kolonie z frakce {0}</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>nepřítel kolonie</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>{1}, nepřátelský vůči kolonii</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>návštěvník z frakce {0}</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>návštěvník</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>cizinec pro kolonií</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>divoké zvíře ({1})</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0} ({1})</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>zabil/a {0} před {1}</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>srazil(a) k zemi postavu {0} před {1}</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>odnesl(a) {0} pryč před {1}</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>Postava {0} byla neschopná pohybu</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>Postava {0} byla neschopna pohybu ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>Postava {0} byla zabita postavou {1}</RWAI_ConvEventKilledBy>

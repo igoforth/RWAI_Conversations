@@ -102,6 +102,22 @@
     <RWAI_ConvEventDied>{0} morreu</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} morreu ({1})</RWAI_ConvEventDiedOf>
     <RWAI_ConvEventCarriedOff>{0} foi carregado(a) por {1}</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvSideColonist>um membro da colônia</RWAI_ConvSideColonist>
+    <RWAI_ConvSideColonyAnimal>o(a) {1} da colônia</RWAI_ConvSideColonyAnimal>
+    <RWAI_ConvSidePrisoner>um prisioneiro da colônia</RWAI_ConvSidePrisoner>
+    <RWAI_ConvSideSlave>um escravo da colônia</RWAI_ConvSideSlave>
+    <RWAI_ConvSideGuest>um hóspede da colônia</RWAI_ConvSideGuest>
+    <RWAI_ConvSideEnemyOf>um inimigo da colônia, de {0}</RWAI_ConvSideEnemyOf>
+    <RWAI_ConvSideEnemy>um inimigo da colônia</RWAI_ConvSideEnemy>
+    <RWAI_ConvSideHostileAnimal>um(a) {1}, hostil à colônia</RWAI_ConvSideHostileAnimal>
+    <RWAI_ConvSideVisitorOf>um(a) visitante de {0}</RWAI_ConvSideVisitorOf>
+    <RWAI_ConvSideVisitor>um(a) visitante</RWAI_ConvSideVisitor>
+    <RWAI_ConvSideStranger>um estranho para a colônia</RWAI_ConvSideStranger>
+    <RWAI_ConvSideWildAnimal>{1}, um animal selvagem</RWAI_ConvSideWildAnimal>
+    <RWAI_ConvNamedSide>{0} ({1})</RWAI_ConvNamedSide>
+    <RWAI_ConvDeedKilled>matou {0} há {1}</RWAI_ConvDeedKilled>
+    <RWAI_ConvDeedDowned>derrubou {0} há {1}</RWAI_ConvDeedDowned>
+    <RWAI_ConvDeedCarriedOff>carregou {0} embora {1}</RWAI_ConvDeedCarriedOff>
     <RWAI_ConvEventDowned>{0} caiu</RWAI_ConvEventDowned>
     <RWAI_ConvEventDownedBy>{0} ficou incapacitado(a) ({1})</RWAI_ConvEventDownedBy>
     <RWAI_ConvEventKilledBy>{0} foi morto por {1}</RWAI_ConvEventKilledBy>
