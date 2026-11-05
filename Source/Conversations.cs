@@ -7,6 +7,7 @@ using AICore.Diagnostics;
 using AICore.Ledger;
 using AICore.Perception;
 using AICore.Profiles;
+using AICore.Providers;
 using RimWorld;
 using Verse;
 
@@ -156,10 +157,10 @@ internal sealed class Conversations(ConversationSettings settings)
     {
         var board = AICoreMod.Client.Monitor.Board;
         static bool Other(JobEntry e) => !string.Equals(e.Kind, "Conversation", StringComparison.Ordinal);
-        var limit = AICoreMod.Server?.Transport?.Provider?.Limit;
+        var limit = AICoreMod.Hosts?.Active?.Status.Limit ?? ProviderLimit.Ok;
         return new SchedulerGate(
             AICoreMod.Runtime?.Snapshot.Status == ServerStatus.Online,
-            limit is null || string.Equals(limit, "ok", StringComparison.Ordinal),
+            limit == ProviderLimit.Ok,
             AICoreMod.Settings?.RecordEvents ?? true,
             settings.ColonistsTalk && AIConversationsMod.CoreVersionProblem is null,
             board.Queued.Count(Other),
@@ -450,7 +451,7 @@ internal sealed class Conversations(ConversationSettings settings)
         var listenerWire = listenerPawns.Select(p => new ConversationListener(p.thingIDNumber, p.LabelShort, SituationReader.Activity(p) ?? KeyedText.Text("RWAI_ConvNearby") ?? "nearby")).ToList();
         var lines = conversation.Lines;
         var request = new TopicRequest(plans, talked, Topics, TopicReader.Phrases, PairKnowledge.For(conversation, TopicReader.Phrases));
-        _ = Task.Run(() => Submit(conversation, trigger, wire, listenerWire, sceneText, sharedSeqs, lines, names, tick, phrases, request));
+        _ = Task.Run(() => Submit(conversation, trigger, wire, listenerWire, sceneText, sharedSeqs, lines, tick, phrases, request));
     }
 
     // The local 2B draws fewer topics (CONVERSATION.md 16.8).
@@ -471,7 +472,7 @@ internal sealed class Conversations(ConversationSettings settings)
     // On a worker: the shared events' payloads and the topics, then the job. A conversation the timeout already settled
     // is not sent.
     private void Submit(PendingConversation conversation, ConversationTrigger trigger, List<ConversationSpeaker> speakers, List<ConversationListener> listeners,
-        string scene, IReadOnlyList<long> sharedSeqs, LineBounds lines, List<NamedText> names, long tick, SituationPhrases phrases, TopicRequest topics)
+        string scene, IReadOnlyList<long> sharedSeqs, LineBounds lines, long tick, SituationPhrases phrases, TopicRequest topics)
     {
         try
         {
@@ -508,7 +509,7 @@ internal sealed class Conversations(ConversationSettings settings)
                 Feed.Debug($"{conversation.Key}: topics {TopicReader.Describe(drawn)}{(conversation.VanillaTopic is { } vanilla ? $", vanilla's {vanilla}" : "")}");
             if (conversation.Done) return;
             var offers = drawn.Select(d => new TopicOffer(d.Speaker, d.Item.Label, d.Item.Text)).ToList();
-            var job = new Job.Conversation(conversation.Key, trigger, speakers, listeners, scene, shared, lines, names, topics.Talked, offers,
+            var job = new Job.Conversation(conversation.Key, trigger, speakers, listeners, scene, shared, lines, topics.Talked, offers,
                 known.Impressions, topics.Knowledge?.Asks ?? []);
             var id = AICoreMod.Client.Submit<JobResult.Conversation>(job,
                 result => GameThread.Perform(() => Answered(conversation, result)),
@@ -601,7 +602,7 @@ internal sealed class Conversations(ConversationSettings settings)
         }
         var current = AICoreMod.Ledger?.Session;
         if (!ReferenceEquals(current, session)) Sync(current);
-        if (AICoreMod.Server?.Transport?.Provider?.Limit is { } limit) Scheduler.Limit(limit);
+        if (AICoreMod.Hosts?.Active?.Status.Limit is { } limit) Scheduler.Limit(limit);
         var now = Now;
         var tick = (long)(Current.Game?.tickManager?.TicksGame ?? 0);
         RunDeferred(tick);
