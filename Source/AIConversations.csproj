@@ -84,7 +84,6 @@
         <Compile Include="BubbleLayout.cs" />
         <Compile Include="BubbleOverlay.cs" />
         <Compile Include="ConversationApply.cs" />
-        <Compile Include="ConversationDevActions.cs" />
         <Compile Include="ConversationProfileSection.cs" />
         <Compile Include="ConversationSettings.cs" />
         <Compile Include="Conversations.cs" />
@@ -97,6 +96,10 @@
         <Compile Include="SituationReader.cs" />
         <Compile Include="TopicCapture.cs" />
         <Compile Include="TopicReader.cs" />
+    </ItemGroup>
+
+    <ItemGroup Condition="$(DefineConstants.Contains('DEVLOG'))">
+        <Compile Include="ConversationDevActions.cs" />
     </ItemGroup>
 
     <ItemGroup>

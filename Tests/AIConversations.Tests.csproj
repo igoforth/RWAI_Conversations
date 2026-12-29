@@ -28,6 +28,11 @@
         <ProjectReference Include="..\..\AICore\Source\AICore.csproj" />
     </ItemGroup>
 
+    <!-- ConversationDevActions (and BreakMenu) compile into AIConversations only in its Debug configuration. -->
+    <ItemGroup Condition="'$(Configuration)' != 'Debug'">
+        <Compile Remove="BreakMenuTests.cs" />
+    </ItemGroup>
+
     <ItemGroup Label="Game">
         <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldAssemblyDir)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
         <Reference Include="UnityStubs"><HintPath>$(RimWorldAssemblyDir)/UnityStubs.dll</HintPath><Private>false</Private></Reference>

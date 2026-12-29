@@ -276,8 +276,7 @@ internal static class ConversationDevActions
 
     private static string WriteLog(string name, string text)
     {
-        var root = AICoreMod.Layout?.Root ?? throw new InvalidOperationException("no RWAI folder");
-        var dir = Path.Combine(root, "logs");
+        var dir = AICoreMod.Layout?.Logs ?? throw new InvalidOperationException("no RWAI folder");
         _ = Directory.CreateDirectory(dir);
         var path = Path.Combine(dir, $"{name}-{DateTime.UtcNow.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture)}.txt");
         File.WriteAllText(path, text);

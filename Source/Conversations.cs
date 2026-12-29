@@ -158,11 +158,15 @@ internal sealed class Conversations(ConversationSettings settings)
         var board = AICoreMod.Client.Monitor.Board;
         static bool Other(JobEntry e) => !string.Equals(e.Kind, "Conversation", StringComparison.Ordinal);
         var limit = AICoreMod.Hosts?.Active?.Status.Limit ?? ProviderLimit.Ok;
+        var recording = AICoreMod.Settings?.RecordEvents ?? true;
+        var enabled = settings.ColonistsTalk && AIConversationsMod.CoreVersionProblem is null;
+        var online = AICoreMod.Runtime?.Snapshot.Status == ServerStatus.Online
+            && (!enabled || !recording || AICoreMod.NoticeRead(ProviderNotice.ConversationsVersion));
         return new SchedulerGate(
-            AICoreMod.Runtime?.Snapshot.Status == ServerStatus.Online,
+            online,
             limit == ProviderLimit.Ok,
-            AICoreMod.Settings?.RecordEvents ?? true,
-            settings.ColonistsTalk && AIConversationsMod.CoreVersionProblem is null,
+            recording,
+            enabled,
             board.Queued.Count(Other),
             board.InFlight.Count(Other));
     }

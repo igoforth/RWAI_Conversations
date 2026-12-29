@@ -72,7 +72,7 @@
     <RWAI_ConvBeatFightAftermathDead>{0} stojí nad postavou {1}, která leží mrtvá po jejich souboji.</RWAI_ConvBeatFightAftermathDead>
     <RWAI_ConvAftermathCathartic>Postava {0} má pocit, že se tím bojem pročistil vzduch.</RWAI_ConvAftermathCathartic>
     <RWAI_ConvAftermathAngering>{0} se kvůli tátce stále zlobí.</RWAI_ConvAftermathAngering>
-    <RWAI_ConvBeatMentalBreak>{0} ztrácí kontrolu ({1}) a mluví nahlas, aniž by se obracel{0_gender ? a : } na nikoho konkrétního.</RWAI_ConvBeatMentalBreak>
+    <RWAI_ConvBeatMentalBreak>{0} ztrácí kontrolu ({1}) a mluví nahlas, aniž by se obracel(a) na nikoho konkrétního.</RWAI_ConvBeatMentalBreak>
     <RWAI_ConvTopicDeny>ruleta|blackjack|craps|cereálie|počítačov|delfín|narval|klokan|koala|tučňák|skafandr|kšiltovk|buřinka|suspenzor|kravat|motýlek|dovolen</RWAI_ConvTopicDeny>
     <RWAI_ConvTopicShared>společně prožité, {0}</RWAI_ConvTopicShared>
     <RWAI_ConvTopicToTell>k vyprávění, {0}</RWAI_ConvTopicToTell>

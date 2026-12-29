@@ -101,7 +101,7 @@
     <RWAI_ConvEventTalked>{0} hablaron ({1})</RWAI_ConvEventTalked>
     <RWAI_ConvEventDied>{0} murió</RWAI_ConvEventDied>
     <RWAI_ConvEventDiedOf>{0} murió ({1})</RWAI_ConvEventDiedOf>
-    <RWAI_ConvEventCarriedOff>{0} fue llevad{0_gender ? o : a} a la fuerza por {1}</RWAI_ConvEventCarriedOff>
+    <RWAI_ConvEventCarriedOff>{1} se llevó a {0} a la fuerza</RWAI_ConvEventCarriedOff>
     <RWAI_ConvSideColonist>un miembro de la colonia</RWAI_ConvSideColonist>
     <RWAI_ConvSideColonyAnimal>un {1} de la colonia</RWAI_ConvSideColonyAnimal>
     <RWAI_ConvSidePrisoner>un prisionero de la colonia</RWAI_ConvSidePrisoner>
